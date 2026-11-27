@@ -231,7 +231,7 @@ inspect_selected_paths() {
 }
 ```
 
-来源：[Release 附件替换](<../../JobsGenesis/JobsCommand@Gits/MacOS/【MacOS】🔄替换GitHub Release附件.command/【MacOS】🔄替换GitHub Release附件.command>) 的 `normalize_directory`。它先接受真实路径，必要时才用 zsh 分词及解引号，并拒绝多个词和控制字符；这种策略与只去掉一层首尾引号的简单输入不是同一能力。
+来源：[Release 附件替换](<../../JobsGenesis/JobsCommand@Gits/Gits@MacOS/【MacOS】🔄替换GitHub Release附件.command/【MacOS】🔄替换GitHub Release附件.command>) 的 `normalize_directory`。它先接受真实路径，必要时才用 zsh 分词及解引号，并拒绝多个词和控制字符；这种策略与只去掉一层首尾引号的简单输入不是同一能力。
 
 ### 1.3、🎯 <span id="logging-and-exit">纯文本日志与管道真实退出码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -398,7 +398,7 @@ inspect_file_tree() {
 }
 ```
 
-来源：[全文搜索替换](<../../JobsGenesis/JobsCommand@Others/MacOS/【MacOS】全文件搜索文字替换.command/【MacOS】全文件搜索文字替换.command>) 的 `replace_in_target`。第三方、生成源码和归属不明文件排除；只维护 Jobs 自有或明确接管的内容。
+来源：[全文搜索替换](<../../JobsGenesis/JobsCommand@Others/Others@MacOS/【MacOS】全文件搜索文字替换.command/【MacOS】全文件搜索文字替换.command>) 的 `replace_in_target`。第三方、生成源码和归属不明文件排除；只维护 Jobs 自有或明确接管的内容。
 
 ### 1.8、🎯 <span id="transactional-write">备份、候选、并发核对和恢复</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -433,7 +433,7 @@ publish_checked_candidate() {
 - 清理注册本轮临时文件、私有目录、子进程和锁；按反向依赖顺序清理，保留业务退出码。清理前重新校验路径、非链接、设备／inode 或 owner；不能只检查一个字符串以临时目录开头。
 - `SIGKILL`、断电与终端崩溃不能承诺由 trap 恢复；持久恢复材料必须可供下次启动核验。
 
-来源：[子模块下载](<../../JobsGenesis/JobsCommand@Gits/MacOS/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command>) 的 `acquire_download_lock`、`TRAPEXIT`、`release_download_runtime`；[Finder 部署事务](<../../JobsGenesis/OS@Extension/MacOS@Extension/JobsFileHasher/Scripts/【MacOS】AppDeployment.zsh/【MacOS】AppDeployment.zsh>) 的 `jobs_deployment_validate_transaction`、`jobs_deployment_release_transaction`；[学术平台部署](<../../学术服务平台/部署/MacOS/【MacOS】部署.command/【MacOS】部署.command>) 的 `lc_release_lock`、`lc_stop_recorded`；[JobsIM 部署](<../../JobsIM/部署/MacOS/部署运行.command/部署运行.command>) 的 `assert_owner`、`process_matches`。
+来源：[子模块下载](<../../JobsGenesis/JobsCommand@Gits/Gits@MacOS/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command>) 的 `acquire_download_lock`、`TRAPEXIT`、`release_download_runtime`；[Finder 部署事务](<../../JobsGenesis/OS@Extension/MacOS@Extension/JobsFileHasher/Scripts/【MacOS】AppDeployment.zsh/【MacOS】AppDeployment.zsh>) 的 `jobs_deployment_validate_transaction`、`jobs_deployment_release_transaction`；[学术平台部署](<../../学术服务平台/部署/MacOS/【MacOS】部署.command/【MacOS】部署.command>) 的 `lc_release_lock`、`lc_stop_recorded`；[JobsIM 部署](<../../JobsIM/部署/MacOS/部署运行.command/部署运行.command>) 的 `assert_owner`、`process_matches`。
 
 ### 1.10、🎯 <span id="deployment-state">部署与反部署成对，恢复只处理本次归属</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -455,7 +455,7 @@ publish_checked_candidate() {
 - 非 TTY、`TERM` 空／`dumb`、`NO_COLOR`（含空值）及应用纯文本输出降级；能力不明或读写恢复无法可靠验证时保持原状态。控制序列只发终端，不写日志。
 - 自述标题和正文、仅回车与任意字符选项按真实交互突出；固定词 `YES` 不属于“仅回车”。颜色不改变输入含义与默认值。
 - [**Sourcetree**](https://www.sourcetreeapp.com/) 动作必须明确识别来源，第一屏即纯文本；需交互的业务转交独立终端，参数安全引用并保留最终退出码。非 TTY 本身不是应用身份。
-- [Git 动态代理](<../../JobsGenesis/JobsCommand@Gits/MacOS/【MacOS】🌐双击配置Git动态代理.command/【MacOS】🌐双击配置Git动态代理.command>) 的 `execute_selected_command`、`execute_network_policy` 展示另一项边界：代理限定本任务／子进程，尊重显式设置，不写全局配置，真实业务最多执行一次。网络探测失败不能盲目重放远端写操作。
+- [Git 动态代理](<../../JobsGenesis/JobsCommand@Gits/Gits@MacOS/【MacOS】🌐双击配置Git动态代理.command/【MacOS】🌐双击配置Git动态代理.command>) 的 `execute_selected_command`、`execute_network_policy` 展示另一项边界：代理限定本任务／子进程，尊重显式设置，不写全局配置，真实业务最多执行一次。网络探测失败不能盲目重放远端写操作。
 
 ### 1.12、🎯 <span id="verification-boundary">验证小片段，避免用真实业务验证框架</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

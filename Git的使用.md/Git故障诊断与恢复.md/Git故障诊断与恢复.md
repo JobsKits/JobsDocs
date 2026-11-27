@@ -210,7 +210,7 @@ fi
 终端独立运行时，不要把 `~` 放进单引号；使用明确安装根目录：
 
 ```shell
-source_tree_actions_root='/path/to/SourceTree.command'
+source_tree_actions_root='/path/to/JobsCommand@SourceTree'
 "${source_tree_actions_root}/【MacOS@SourceTree】📥修复Git无法Commit.command/【MacOS@SourceTree】📥修复Git无法Commit.command" \
   '/path/to/repository'
 ```
@@ -291,7 +291,7 @@ Git 引用名映射为层级路径。远端从 `release` 迁移到 `release/v2` 
 终端运行：
 
 ```shell
-source_tree_actions_root='/path/to/SourceTree.command'
+source_tree_actions_root='/path/to/JobsCommand@SourceTree'
 "${source_tree_actions_root}/【MacOS@SourceTree】📥修复Git无法Fetch.command/【MacOS@SourceTree】📥修复Git无法Fetch.command" \
   '/path/to/repository'
 ```
@@ -299,7 +299,7 @@ source_tree_actions_root='/path/to/SourceTree.command'
 指定其它远端：
 
 ```shell
-source_tree_actions_root='/path/to/SourceTree.command'
+source_tree_actions_root='/path/to/JobsCommand@SourceTree'
 "${source_tree_actions_root}/【MacOS@SourceTree】📥修复Git无法Fetch.command/【MacOS@SourceTree】📥修复Git无法Fetch.command" \
   '/path/to/repository' \
   'upstream'

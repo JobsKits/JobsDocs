@@ -77,13 +77,13 @@ bookCollapseSection: false
 
 | 标记 | 真实来源 | 可复用的职责 |
 | --- | --- | --- |
-| W01 | [Others 公共工具](../../JobsGenesis/JobsCommand@Others/WindowsOS/Common/JobsTools.ps1) | `Read-JobsText`、`Invoke-JobsNative`、`Assert-JobsPathAncestors`、`Get-JobsFiles`、`Read-JobsUtf8`、`Invoke-JobsReplace`：EOF、退出码、路径边界、跳过目录、保 BOM、并发检查。 |
-| W02 | [Git 工具模块](../../JobsGenesis/JobsCommand@Gits/WindowsOS/GitTools.psm1) | [**Git**](https://git-scm.com/) 的 `Invoke-JobsNative` 返回 `Code / Lines / Text`；`Invoke-JobsGit` 用参数数组和进程级 `-c`，不改全局配置。 |
-| W03 | [Flutter 工具模块](../../JobsGenesis/JobsCommand@Flutter/WindowsOS/Scripts/FlutterTools.psm1) | [**Flutter**](https://flutter.dev/) / [**FVM**](https://fvm.app/) 的 `Resolve-JobsProject`、`Get-JobsFlutter`、`Invoke-JobsFlutter`：工程身份、项目 FVM 优先、工作目录恢复。 |
-| W04 | [SDK 获取与选路](../../JobsGenesis/JobsCommand@Flutter/WindowsOS/Scripts/SdkDownloadRoute.ps1/SdkDownloadRoute.ps1) | `Receive-JobsSdkRoutedFile`：来源和路线、续传元数据、ETag、长度和已知摘要核验。 |
-| W05 | [搜索替换入口](../../JobsGenesis/JobsCommand@Others/WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.ps1)、[双击包装](../../JobsGenesis/JobsCommand@Others/WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.cmd) | `-Check`、模块定位、异常转退出码、`DisableDelayedExpansion`、参数透传。 |
+| W01 | [Others 公共工具](../../JobsGenesis/JobsCommand@Others/Others@WindowsOS/Common/JobsTools.ps1) | `Read-JobsText`、`Invoke-JobsNative`、`Assert-JobsPathAncestors`、`Get-JobsFiles`、`Read-JobsUtf8`、`Invoke-JobsReplace`：EOF、退出码、路径边界、跳过目录、保 BOM、并发检查。 |
+| W02 | [Git 工具模块](../../JobsGenesis/JobsCommand@Gits/Gits@WindowsOS/GitTools.psm1) | [**Git**](https://git-scm.com/) 的 `Invoke-JobsNative` 返回 `Code / Lines / Text`；`Invoke-JobsGit` 用参数数组和进程级 `-c`，不改全局配置。 |
+| W03 | [Flutter 工具模块](../../JobsGenesis/JobsCommand@Flutter/Flutter@WindowsOS/Scripts/FlutterTools.psm1) | [**Flutter**](https://flutter.dev/) / [**FVM**](https://fvm.app/) 的 `Resolve-JobsProject`、`Get-JobsFlutter`、`Invoke-JobsFlutter`：工程身份、项目 FVM 优先、工作目录恢复。 |
+| W04 | [SDK 获取与选路](../../JobsGenesis/JobsCommand@Flutter/Flutter@WindowsOS/Scripts/SdkDownloadRoute.ps1/SdkDownloadRoute.ps1) | `Receive-JobsSdkRoutedFile`：来源和路线、续传元数据、ETag、长度和已知摘要核验。 |
+| W05 | [搜索替换入口](../../JobsGenesis/JobsCommand@Others/Others@WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.ps1)、[双击包装](../../JobsGenesis/JobsCommand@Others/Others@WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.cmd) | `-Check`、模块定位、异常转退出码、`DisableDelayedExpansion`、参数透传。 |
 | W06 | [独立右键功能管理](../../JobsGenesis/OS@Extension/WindowsOS@Extension/JobsCommandShortcutCreator/Scripts/Manage.ps1) | `New-JobsTerminalStyleState`、`Start-JobsTerminalStyle`、`Stop-JobsTerminalStyle`：会话临时配色、能力检测与恢复；`Main` 保持独立功能管理边界。 |
-| W07 | [JobsSh 工具基座](../../JobsGenesis/JobsSh.sh/WindowsOS/JobsTools.ps1) | 同平台批量工具的自述、交互、日志和终端保护；不可因为叫公共模块就把它误当独立运行入口。 |
+| W07 | [JobsSh 工具基座](../../JobsGenesis/JobsCommand@Sh/Sh@WindowsOS/JobsTools.ps1) | 同平台批量工具的自述、交互、日志和终端保护；不可因为叫公共模块就把它误当独立运行入口。 |
 | W08 | [学术服务部署](../../学术服务平台/部署/Windows/【Windows】部署.ps1/【Windows】部署.ps1) | `Enter-OriginLock`、`Get-ArtifactInventory`、`Save-Origin`、`Stop-OriginProcesses`、`Restore-OriginFile`：互斥、原点收据、进程身份、可续恢复。 |
 | W09 | [学术服务反部署](../../学术服务平台/部署/Windows/【Windows】反部署.ps1/【Windows】反部署.ps1) | `Invoke-OriginUndo`、`Assert-UndoSnapshot`：数据策略、快照复检、按阶段恢复与中断后续行。 |
 | W10 | [学术服务双击入口](../../学术服务平台/部署/Windows/【Windows】双击部署（快捷入口）.cmd) | ASCII 包装按 `deployment.entry` 标记只接受唯一包，不猜中文目录名，不忽略最终退出码。 |
@@ -753,9 +753,9 @@ W12 的固定写法适合归纳为文件处理协议；不把 `ReadAllBytes` 文
 | 计划任务 | W01 `Invoke-JobsScheduler` | 用明确的 `JobsScheduler-` 名称和当前用户归属，确认后增删启停；命令路径与参数分开，不把用户输入当可执行代码。 |
 | 快捷方式 | [快捷方式功能](../../JobsGenesis/OS@Extension/WindowsOS@Extension/JobsCommandShortcutCreator/Scripts/CommandShortcut.ps1) | 区分目标文件、参数、工作目录和图标；依赖不存在就报告，不能把开发路径写进分发产物。 |
 | 右键菜单 | W06 独立功能包 | 用户级与机器级登记分开；安装／卸载只管理本包键值，保留同名冲突和用户修改证据。 |
-| 文件扩展名显示 | [JobsSh 显示设置](../../JobsGenesis/JobsSh.sh/WindowsOS/【WindowsOS】文件扩展名显示.ps1) | 作用于当前用户的具体配置项；写前快照、写后读取，区分配置已写与 Explorer 已刷新。 |
+| 文件扩展名显示 | [JobsSh 显示设置](../../JobsGenesis/JobsCommand@Sh/Sh@WindowsOS/【WindowsOS】文件扩展名显示.ps1) | 作用于当前用户的具体配置项；写前快照、写后读取，区分配置已写与 Explorer 已刷新。 |
 | 容器 | W01 `Get-JobsContainer / Require-JobsDocker` | 检查真实引擎和运行模式；同名容器必须有本工具 owner 标签，卷数据不能随容器顺手删除。 |
-| Windows 服务 | [JobsSh 服务工具](../../JobsGenesis/JobsSh.sh/WindowsOS/JobsTools.ps1) | 仅操作当前入口负责的服务；启动／停止／卸载分开，管理员权限不足明确失败，不静默提权。 |
+| Windows 服务 | [JobsSh 服务工具](../../JobsGenesis/JobsCommand@Sh/Sh@WindowsOS/JobsTools.ps1) | 仅操作当前入口负责的服务；启动／停止／卸载分开，管理员权限不足明确失败，不静默提权。 |
 
 注册表值除数据外还要保存是否存在与 `RegistryValueKind`，区分 32／64 位视图；恢复只针对本次改动且当前值仍匹配的项。任务计划需要保留触发器、账户、权限和动作；服务需要保留启动类型、二进制路径和归属。通用“导出整个注册表／删整棵服务目录”不属于最小恢复方案。
 

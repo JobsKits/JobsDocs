@@ -26,7 +26,7 @@
   - [5.1、🎯 不要只依赖 try / catch 判断失败](#native-exit)
   - [5.2、🎯 发现、验证、修复、再验证](#command-health)
 - [六、🎯 交互、日志和来源显示](#prompts-and-logging)
-  - [6.1、🎯 普通写操作默认取消](#keyboard-confirm)
+  - [6.1、🎯 普通执行回车与危险确认](#keyboard-confirm)
   - [6.2、🎯 显示真实来源，日志保持纯文本](#source-display)
   - [6.3、🎯 会话配色采用完整保护，不能简化恢复](#terminal-style)
 - [七、🎯 下载、依赖和缓存](#downloads-and-sdk)
@@ -69,13 +69,13 @@
 
 | 标记 | 真实来源 | 可复用的职责 |
 | --- | --- | --- |
-| W01 | [Others 公共工具](../../JobsGenesis/JobsCommand@Others/WindowsOS/Common/JobsTools.ps1) | `Read-JobsText`、`Invoke-JobsNative`、`Assert-JobsPathAncestors`、`Get-JobsFiles`、`Read-JobsUtf8`、`Invoke-JobsReplace`：EOF、退出码、路径边界、跳过目录、保 BOM、并发检查。 |
-| W02 | [Git 工具模块](../../JobsGenesis/JobsCommand@Gits/WindowsOS/GitTools.psm1) | [**Git**](https://git-scm.com/) 的 `Invoke-JobsNative` 返回 `Code / Lines / Text`；`Invoke-JobsGit` 用参数数组和进程级 `-c`，不改全局配置。 |
-| W03 | [Flutter 工具模块](../../JobsGenesis/JobsCommand@Flutter/WindowsOS/Scripts/FlutterTools.psm1) | [**Flutter**](https://flutter.dev/) / [**FVM**](https://fvm.app/) 的 `Resolve-JobsProject`、`Get-JobsFlutter`、`Invoke-JobsFlutter`：工程身份、项目 FVM 优先、工作目录恢复。 |
-| W04 | [SDK 获取与选路](../../JobsGenesis/JobsCommand@Flutter/WindowsOS/Scripts/SdkDownloadRoute.ps1/SdkDownloadRoute.ps1) | `Receive-JobsSdkRoutedFile`：来源和路线、续传元数据、ETag、长度和已知摘要核验。 |
-| W05 | [搜索替换入口](../../JobsGenesis/JobsCommand@Others/WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.ps1)、[双击包装](../../JobsGenesis/JobsCommand@Others/WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.cmd) | `-Check`、模块定位、异常转退出码、`DisableDelayedExpansion`、参数透传。 |
+| W01 | [Others 公共工具](../../JobsGenesis/JobsCommand@Others/Others@WindowsOS/Common/JobsTools.ps1) | `Read-JobsText`、`Invoke-JobsNative`、`Assert-JobsPathAncestors`、`Get-JobsFiles`、`Read-JobsUtf8`、`Invoke-JobsReplace`：EOF、退出码、路径边界、跳过目录、保 BOM、并发检查。 |
+| W02 | [Git 工具模块](../../JobsGenesis/JobsCommand@Gits/Gits@WindowsOS/GitTools.psm1) | [**Git**](https://git-scm.com/) 的 `Invoke-JobsNative` 返回 `Code / Lines / Text`；`Invoke-JobsGit` 用参数数组和进程级 `-c`，不改全局配置。 |
+| W03 | [Flutter 工具模块](../../JobsGenesis/JobsCommand@Flutter/Flutter@WindowsOS/Scripts/FlutterTools.psm1) | [**Flutter**](https://flutter.dev/) / [**FVM**](https://fvm.app/) 的 `Resolve-JobsProject`、`Get-JobsFlutter`、`Invoke-JobsFlutter`：工程身份、项目 FVM 优先、工作目录恢复。 |
+| W04 | [SDK 获取与选路](../../JobsGenesis/JobsCommand@Flutter/Flutter@WindowsOS/Scripts/SdkDownloadRoute.ps1/SdkDownloadRoute.ps1) | `Receive-JobsSdkRoutedFile`：来源和路线、续传元数据、ETag、长度和已知摘要核验。 |
+| W05 | [搜索替换入口](../../JobsGenesis/JobsCommand@Others/Others@WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.ps1)、[双击包装](../../JobsGenesis/JobsCommand@Others/Others@WindowsOS/【WindowsOS】全文件搜索文字替换/【WindowsOS】全文件搜索文字替换.cmd) | `-Check`、模块定位、异常转退出码、`DisableDelayedExpansion`、参数透传。 |
 | W06 | [独立右键功能管理](../../JobsGenesis/OS@Extension/WindowsOS@Extension/JobsCommandShortcutCreator/Scripts/Manage.ps1) | `New-JobsTerminalStyleState`、`Start-JobsTerminalStyle`、`Stop-JobsTerminalStyle`：会话临时配色、能力检测与恢复；`Main` 保持独立功能管理边界。 |
-| W07 | [JobsSh 工具基座](../../JobsGenesis/JobsSh.sh/WindowsOS/JobsTools.ps1) | 同平台批量工具的自述、交互、日志和终端保护；不可因为叫公共模块就把它误当独立运行入口。 |
+| W07 | [JobsSh 工具基座](../../JobsGenesis/JobsCommand@Sh/Sh@WindowsOS/JobsTools.ps1) | 同平台批量工具的自述、交互、日志和终端保护；不可因为叫公共模块就把它误当独立运行入口。 |
 | W08 | [学术服务部署](../../学术服务平台/部署/Windows/【Windows】部署.ps1/【Windows】部署.ps1) | `Enter-OriginLock`、`Get-ArtifactInventory`、`Save-Origin`、`Stop-OriginProcesses`、`Restore-OriginFile`：互斥、原点收据、进程身份、可续恢复。 |
 | W09 | [学术服务反部署](../../学术服务平台/部署/Windows/【Windows】反部署.ps1/【Windows】反部署.ps1) | `Invoke-OriginUndo`、`Assert-UndoSnapshot`：数据策略、快照复检、按阶段恢复与中断后续行。 |
 | W10 | [学术服务双击入口](../../学术服务平台/部署/Windows/【Windows】双击部署（快捷入口）.cmd) | ASCII 包装按 `deployment.entry` 标记只接受唯一包，不猜中文目录名，不忽略最终退出码。 |
@@ -85,8 +85,8 @@
 
 ### 1.2、🎯 <span id="read-pattern-boundaries">观察结果不能机械提升为标准</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- W01 / W03 等来源仍可见输入编号、输入任意字符或精确 `YES` 的不同菜单；新范本的普通写操作采用键盘菜单并默认取消。来源只证明相关方法存在，不证明所有旧交互符合当前习惯。
-- 精确大写 `YES` 仅保留给已经明确采用该门禁的独立危险操作；不要把输入任意字符当作危险授权。
+- W01 / W03 等来源仍可见输入编号、输入任意字符或精确 `YES` 的不同菜单。普通执行展示自述后按回车继续，实际需要选择的业务保留相应选择器。
+- 精确匹配的全大写 `YES` 仅用于高危操作的防误触确认。
 - W01 / W03 使用共享模块，适合说明职责；部署／反部署入口的生命周期核心要内嵌自包含，不因此重新抽出随身必需的状态库。
 - W11 的 `ArgumentList`、`$IsWindows` 等写法属于声明了新版宿主的脚本；5.1 模板使用兼容实现。不能把语法能解析与运行库成员存在混为一谈。
 - 上游第三方、供应商、生成包装器及作者归属不明确的脚本，仅列为排除范围，不蒸馏成 Jobs 自有标准；本次不修改这些来源文件。
@@ -401,6 +401,10 @@ function Invoke-JobsExecutable {
 
 W01 `Require-JobsCommand` 负责发现，W08 `Test-BootstrapGo / Ensure-Go` 再验证实际版本。写新工具时先确认完整依赖链，复用健康上游，只修复缺失或损坏的一层。
 
+第三方运行时、包管理器、SDK 及配套工具先验显式路径，再查 PATH、安装管理器提供的稳定入口和受管目录。自动候选损坏或缺配套组件时继续检查其它候选。实际运行版本、架构和最小能力都符合约束后才采用，项目只要求下限时复用达到或高于下限的候选。下例只演示 PATH 发现和命令探针，制作正式入口时补全该工具的其它已安装来源、约束比较及当前进程复检。
+
+禁止在脚本变量、含发行号的安装目录或下载 URL 中写死第三方版本。确需精确版本时，从已有锁文件、项目工具链声明或受信清单读取，不在 PowerShell 或调用的批处理里复制。主规则见 `jobs-macos-shell#tool-version-resolution`。
+
 ```powershell
 # 发现真实应用路径；是否健康由对应工具的最小只读探针判断。
 function Find-JobsApplication {
@@ -423,12 +427,12 @@ function Test-JobsGitHealth {
 
 ## 六、🎯 <span id="prompts-and-logging">交互、日志和来源显示</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### 6.1、🎯 <span id="keyboard-confirm">普通写操作默认取消</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### 6.1、🎯 <span id="keyboard-confirm">普通执行回车与危险确认</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-以下为面向 `ConsoleHost` 的两项原生键盘菜单，适合确认一个已经完整展示的普通操作计划；默认选中取消，方向键／Tab 切换，回车确认，Esc 取消。多层列表优先复用项目已验证的 [**fzf**](https://github.com/junegunn/fzf) 选择器，子层明确支持左键返回，不能用重跑全部业务实现返回。
+普通操作在自述中展示用途、已知对象和影响范围后直接回车执行。以下为面向 `ConsoleHost` 的独立可选操作菜单，默认选中取消，方向键／Tab 切换，回车确认，Esc 取消。多层列表优先复用项目已验证的 [**fzf**](https://github.com/junegunn/fzf) 选择器，子层明确支持左键返回，不能用重跑全部业务实现返回。
 
 ```powershell
-# 显式键盘确认一个普通写操作；非交互环境、EOF 和取消均不执行。
+# 键盘选择一个可选操作，保留跳过方式。
 function Confirm-JobsKeyboardAction {
     param([Parameter(Mandatory = $true)][string]$Message)
     if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
@@ -452,22 +456,22 @@ function Confirm-JobsKeyboardAction {
         }
     }
 }
-# 只用于已明确要求保留精确 YES 的独立危险门禁。
+# 高危动作要求精确输入全大写 YES。
 function Confirm-JobsExactYes {
     param([string]$Message)
     if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected) {
         throw '危险确认需要真实交互终端。'
     }
     Write-Host ('危险范围：' + $Message)
-    $answer = Read-Host '必须精确输入大写 YES；直接回车或其它输入取消'
+    $answer = Read-Host '请输入全大写 YES 确认（区分大小写）。直接回车、其它输入或 EOF 均取消。'
     return ($null -ne $answer -and $answer -ceq 'YES')
 }
 ```
 
-- 首屏“已了解用途”的回车确认与“执行写操作”的确认是两个职责，不用首屏回车默认触发未展示的安装／升级。
+- 普通运行只需一次回车确认已展示的操作。计划依赖后续选择时，先完成必要选择并展示实际范围。脚本内单独提供的可选升级遵循对应交互。
 - 无文字输入的危险入口要用明确危险选项，再按空格复核；空选、取消、输入结束或选择器失败均不执行。上面的普通菜单不能直接替代危险门禁。
 - 已发现唯一目标可以自动复用，多个目标显示来源与范围供选择；自动识别不替代写操作授权。
-- 提示中“仅回车”的整段选项使用绿色粗体，“输入任意字符后回车”的整段选项使用红色粗体；固定词 `YES` 不能误标成仅回车执行。纯文本能力下降时保留清晰文案，不能伪称粗体已生效。
+- 等待输入的整段提示统一红色加粗，输入前复位。保留固定确认词、回车含义、取消及默认值；终端能力不足时按能力降级。
 - Sourcetree 动作进程不等待输入；需要选择和危险确认时转交独立交互终端。不能仅凭重定向或 `TERM=dumb` 判断它来自 Sourcetree，也不能因此跳过确认。
 
 ### 6.2、🎯 <span id="source-display">显示真实来源，日志保持纯文本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -522,6 +526,8 @@ function Show-JobsTransferSource {
 
 W04 有完整选路与续传，W08 `Receive-Dependency` 有有界请求和持续退避。以下是**单次获取且要求可信 SHA-256 的小文件模板**，不是完整 SDK 下载器；来源与目标已经由调用方确认，目标存在时拒绝覆盖。官方摘要必须从可追溯渠道取得，不以同一未知镜像随包提供的摘要独立证明可信。
 
+调用方按当前项目约束、系统和架构，从可核对的官方元数据或约定的受信清单解析本轮版本及制品地址。目标、来源或完整性无法验证时停止，保留实际失败，供诊断。获取成功后先校验，再发布并在选中的进程环境中复检。
+
 ```powershell
 # 单次获取 HTTPS 文件；校验通过才以新文件发布，不覆盖既有目标。
 function Receive-JobsVerifiedFile {
@@ -562,7 +568,7 @@ function Receive-JobsVerifiedFile {
 ### 7.2、🎯 <span id="sdk-retry">必需 SDK 的持续获取是专门流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 流程已声明并获准的必需 SDK，网络失败、断流和单次超时后持续自动重试；有上限退避，不设默认总次数或总时长上限，用户可随时 Ctrl+C。重试只包住可重入的获取步骤，不重跑整个安装／构建／启动业务。
-- 参数错误、版本不存在、磁盘不足、权限、认证和许可证问题明确停止或等待处理，不伪装成网络重试。取消异常和取消退出码原样上抛，不能被 `catch { continue }` 吞掉。
+- 参数错误、版本不存在、磁盘不足、目标写入失败、权限、认证和许可证问题明确停止或等待处理，不伪装成网络重试。需要再次下载时重新核对目标卷。取消异常和取消退出码原样上抛，不能被 `catch { continue }` 吞掉。
 - 缓存身份包含来源对象、版本、架构和可信验证信息；续传必须匹配 ETag／验证器及长度，不把两个来源的字节直接拼接。损坏缓存保留可核对副本，不整片删共享缓存。
 - 下载前按目标工程、FVM 声明、宿主架构、engine／提交确认对象；有 `.fvmrc` 而本地 SDK 缺失时，不能悄悄切到全局 SDK。W03 `Get-JobsFlutter` 正是这条边界。
 - 已声明自动选路的 Flutter 获取在下载前检测可用路线，保留显式源／代理及其空值；临时注入只作用本任务及子进程，失败后重新检测。路线探测不是授权修改系统代理。
@@ -745,9 +751,9 @@ W12 的固定写法适合归纳为文件处理协议；不把 `ReadAllBytes` 文
 | 计划任务 | W01 `Invoke-JobsScheduler` | 用明确的 `JobsScheduler-` 名称和当前用户归属，确认后增删启停；命令路径与参数分开，不把用户输入当可执行代码。 |
 | 快捷方式 | [快捷方式功能](../../JobsGenesis/OS@Extension/WindowsOS@Extension/JobsCommandShortcutCreator/Scripts/CommandShortcut.ps1) | 区分目标文件、参数、工作目录和图标；依赖不存在就报告，不能把开发路径写进分发产物。 |
 | 右键菜单 | W06 独立功能包 | 用户级与机器级登记分开；安装／卸载只管理本包键值，保留同名冲突和用户修改证据。 |
-| 文件扩展名显示 | [JobsSh 显示设置](../../JobsGenesis/JobsSh.sh/WindowsOS/【WindowsOS】文件扩展名显示.ps1) | 作用于当前用户的具体配置项；写前快照、写后读取，区分配置已写与 Explorer 已刷新。 |
+| 文件扩展名显示 | [JobsSh 显示设置](../../JobsGenesis/JobsCommand@Sh/Sh@WindowsOS/【WindowsOS】文件扩展名显示.ps1) | 作用于当前用户的具体配置项；写前快照、写后读取，区分配置已写与 Explorer 已刷新。 |
 | 容器 | W01 `Get-JobsContainer / Require-JobsDocker` | 检查真实引擎和运行模式；同名容器必须有本工具 owner 标签，卷数据不能随容器顺手删除。 |
-| Windows 服务 | [JobsSh 服务工具](../../JobsGenesis/JobsSh.sh/WindowsOS/JobsTools.ps1) | 仅操作当前入口负责的服务；启动／停止／卸载分开，管理员权限不足明确失败，不静默提权。 |
+| Windows 服务 | [JobsSh 服务工具](../../JobsGenesis/JobsCommand@Sh/Sh@WindowsOS/JobsTools.ps1) | 仅操作当前入口负责的服务；启动／停止／卸载分开，管理员权限不足明确失败，不静默提权。 |
 
 注册表值除数据外还要保存是否存在与 `RegistryValueKind`，区分 32／64 位视图；恢复只针对本次改动且当前值仍匹配的项。任务计划需要保留触发器、账户、权限和动作；服务需要保留启动类型、二进制路径和归属。通用“导出整个注册表／删整棵服务目录”不属于最小恢复方案。
 
