@@ -1,8 +1,8 @@
 ---
 title: "Windows 脚本代码片段"
-date: 2026-11-16T22:09:47+08:00
+date: 2026-11-27T19:54:14+08:00
 draft: false
-weight: 120
+weight: 70
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从哪些成熟脚本提炼 - 1.1、🎯 来源与固定职责 - 1.2、🎯 观察结果不能机械提升为标准 - 二、🎯 PowerShell 入口基座 - 2.1、🎯 同名包装与三层说明 - 2.2、🎯 可复制的只读起步骨架 - 2.3、🎯 版本与文件编码必须显式 - 三、🎯 Batch 只作薄入口 - 3.1、"
 bookCollapseSection: false
 ---
@@ -34,7 +34,7 @@ bookCollapseSection: false
   - [5.1、🎯 不要只依赖 try / catch 判断失败](#native-exit)
   - [5.2、🎯 发现、验证、修复、再验证](#command-health)
 - [六、🎯 交互、日志和来源显示](#prompts-and-logging)
-  - [6.1、🎯 普通写操作默认取消](#keyboard-confirm)
+  - [6.1、🎯 普通执行回车与危险确认](#keyboard-confirm)
   - [6.2、🎯 显示真实来源，日志保持纯文本](#source-display)
   - [6.3、🎯 会话配色采用完整保护，不能简化恢复](#terminal-style)
 - [七、🎯 下载、依赖和缓存](#downloads-and-sdk)
@@ -93,8 +93,8 @@ bookCollapseSection: false
 
 ### 1.2、🎯 <span id="read-pattern-boundaries">观察结果不能机械提升为标准</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- W01 / W03 等来源仍可见输入编号、输入任意字符或精确 `YES` 的不同菜单；新范本的普通写操作采用键盘菜单并默认取消。来源只证明相关方法存在，不证明所有旧交互符合当前习惯。
-- 精确大写 `YES` 仅保留给已经明确采用该门禁的独立危险操作；不要把输入任意字符当作危险授权。
+- W01 / W03 等来源仍可见输入编号、输入任意字符或精确 `YES` 的不同菜单。普通执行展示自述后按回车继续，实际需要选择的业务保留相应选择器。
+- 精确匹配的全大写 `YES` 仅用于高危操作的防误触确认。
 - W01 / W03 使用共享模块，适合说明职责；部署／反部署入口的生命周期核心要内嵌自包含，不因此重新抽出随身必需的状态库。
 - W11 的 `ArgumentList`、`$IsWindows` 等写法属于声明了新版宿主的脚本；5.1 模板使用兼容实现。不能把语法能解析与运行库成员存在混为一谈。
 - 上游第三方、供应商、生成包装器及作者归属不明确的脚本，仅列为排除范围，不蒸馏成 Jobs 自有标准；本次不修改这些来源文件。
@@ -409,6 +409,10 @@ function Invoke-JobsExecutable {
 
 W01 `Require-JobsCommand` 负责发现，W08 `Test-BootstrapGo / Ensure-Go` 再验证实际版本。写新工具时先确认完整依赖链，复用健康上游，只修复缺失或损坏的一层。
 
+第三方运行时、包管理器、SDK 及配套工具先验显式路径，再查 PATH、安装管理器提供的稳定入口和受管目录。自动候选损坏或缺配套组件时继续检查其它候选。实际运行版本、架构和最小能力都符合约束后才采用，项目只要求下限时复用达到或高于下限的候选。下例只演示 PATH 发现和命令探针，制作正式入口时补全该工具的其它已安装来源、约束比较及当前进程复检。
+
+禁止在脚本变量、含发行号的安装目录或下载 URL 中写死第三方版本。确需精确版本时，从已有锁文件、项目工具链声明或受信清单读取，不在 PowerShell 或调用的批处理里复制。主规则见 `jobs-macos-shell#tool-version-resolution`。
+
 ```powershell
 # 发现真实应用路径；是否健康由对应工具的最小只读探针判断。
 function Find-JobsApplication {
@@ -431,12 +435,12 @@ function Test-JobsGitHealth {
 
 ## 六、🎯 <span id="prompts-and-logging">交互、日志和来源显示</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### 6.1、🎯 <span id="keyboard-confirm">普通写操作默认取消</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### 6.1、🎯 <span id="keyboard-confirm">普通执行回车与危险确认</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-以下为面向 `ConsoleHost` 的两项原生键盘菜单，适合确认一个已经完整展示的普通操作计划；默认选中取消，方向键／Tab 切换，回车确认，Esc 取消。多层列表优先复用项目已验证的 [**fzf**](https://github.com/junegunn/fzf) 选择器，子层明确支持左键返回，不能用重跑全部业务实现返回。
+普通操作在自述中展示用途、已知对象和影响范围后直接回车执行。以下为面向 `ConsoleHost` 的独立可选操作菜单，默认选中取消，方向键／Tab 切换，回车确认，Esc 取消。多层列表优先复用项目已验证的 [**fzf**](https://github.com/junegunn/fzf) 选择器，子层明确支持左键返回，不能用重跑全部业务实现返回。
 
 ```powershell
-# 显式键盘确认一个普通写操作；非交互环境、EOF 和取消均不执行。
+# 键盘选择一个可选操作，保留跳过方式。
 function Confirm-JobsKeyboardAction {
     param([Parameter(Mandatory = $true)][string]$Message)
     if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
@@ -460,22 +464,22 @@ function Confirm-JobsKeyboardAction {
         }
     }
 }
-# 只用于已明确要求保留精确 YES 的独立危险门禁。
+# 高危动作要求精确输入全大写 YES。
 function Confirm-JobsExactYes {
     param([string]$Message)
     if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected) {
         throw '危险确认需要真实交互终端。'
     }
     Write-Host ('危险范围：' + $Message)
-    $answer = Read-Host '必须精确输入大写 YES；直接回车或其它输入取消'
+    $answer = Read-Host '请输入全大写 YES 确认（区分大小写）。直接回车、其它输入或 EOF 均取消。'
     return ($null -ne $answer -and $answer -ceq 'YES')
 }
 ```
 
-- 首屏“已了解用途”的回车确认与“执行写操作”的确认是两个职责，不用首屏回车默认触发未展示的安装／升级。
+- 普通运行只需一次回车确认已展示的操作。计划依赖后续选择时，先完成必要选择并展示实际范围。脚本内单独提供的可选升级遵循对应交互。
 - 无文字输入的危险入口要用明确危险选项，再按空格复核；空选、取消、输入结束或选择器失败均不执行。上面的普通菜单不能直接替代危险门禁。
 - 已发现唯一目标可以自动复用，多个目标显示来源与范围供选择；自动识别不替代写操作授权。
-- 提示中“仅回车”的整段选项使用绿色粗体，“输入任意字符后回车”的整段选项使用红色粗体；固定词 `YES` 不能误标成仅回车执行。纯文本能力下降时保留清晰文案，不能伪称粗体已生效。
+- 等待输入的整段提示统一红色加粗，输入前复位。保留固定确认词、回车含义、取消及默认值；终端能力不足时按能力降级。
 - Sourcetree 动作进程不等待输入；需要选择和危险确认时转交独立交互终端。不能仅凭重定向或 `TERM=dumb` 判断它来自 Sourcetree，也不能因此跳过确认。
 
 ### 6.2、🎯 <span id="source-display">显示真实来源，日志保持纯文本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -530,6 +534,8 @@ function Show-JobsTransferSource {
 
 W04 有完整选路与续传，W08 `Receive-Dependency` 有有界请求和持续退避。以下是**单次获取且要求可信 SHA-256 的小文件模板**，不是完整 SDK 下载器；来源与目标已经由调用方确认，目标存在时拒绝覆盖。官方摘要必须从可追溯渠道取得，不以同一未知镜像随包提供的摘要独立证明可信。
 
+调用方按当前项目约束、系统和架构，从可核对的官方元数据或约定的受信清单解析本轮版本及制品地址。目标、来源或完整性无法验证时停止，保留实际失败，供诊断。获取成功后先校验，再发布并在选中的进程环境中复检。
+
 ```powershell
 # 单次获取 HTTPS 文件；校验通过才以新文件发布，不覆盖既有目标。
 function Receive-JobsVerifiedFile {
@@ -570,7 +576,7 @@ function Receive-JobsVerifiedFile {
 ### 7.2、🎯 <span id="sdk-retry">必需 SDK 的持续获取是专门流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 流程已声明并获准的必需 SDK，网络失败、断流和单次超时后持续自动重试；有上限退避，不设默认总次数或总时长上限，用户可随时 Ctrl+C。重试只包住可重入的获取步骤，不重跑整个安装／构建／启动业务。
-- 参数错误、版本不存在、磁盘不足、权限、认证和许可证问题明确停止或等待处理，不伪装成网络重试。取消异常和取消退出码原样上抛，不能被 `catch { continue }` 吞掉。
+- 参数错误、版本不存在、磁盘不足、目标写入失败、权限、认证和许可证问题明确停止或等待处理，不伪装成网络重试。需要再次下载时重新核对目标卷。取消异常和取消退出码原样上抛，不能被 `catch { continue }` 吞掉。
 - 缓存身份包含来源对象、版本、架构和可信验证信息；续传必须匹配 ETag／验证器及长度，不把两个来源的字节直接拼接。损坏缓存保留可核对副本，不整片删共享缓存。
 - 下载前按目标工程、FVM 声明、宿主架构、engine／提交确认对象；有 `.fvmrc` 而本地 SDK 缺失时，不能悄悄切到全局 SDK。W03 `Get-JobsFlutter` 正是这条边界。
 - 已声明自动选路的 Flutter 获取在下载前检测可用路线，保留显式源／代理及其空值；临时注入只作用本任务及子进程，失败后重新检测。路线探测不是授权修改系统代理。
