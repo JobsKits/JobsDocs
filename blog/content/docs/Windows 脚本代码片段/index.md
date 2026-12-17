@@ -1,6 +1,6 @@
 ---
 title: "Windows 脚本代码片段"
-date: 2026-11-27T19:54:14+08:00
+date: 2026-12-17T23:11:16+08:00
 draft: false
 weight: 70
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从哪些成熟脚本提炼 - 1.1、🎯 来源与固定职责 - 1.2、🎯 观察结果不能机械提升为标准 - 二、🎯 PowerShell 入口基座 - 2.1、🎯 同名包装与三层说明 - 2.2、🎯 可复制的只读起步骨架 - 2.3、🎯 版本与文件编码必须显式 - 三、🎯 Batch 只作薄入口 - 3.1、"
@@ -361,6 +361,8 @@ function Write-JobsUtf8Document {
 ### 5.1、🎯 <span id="native-exit">不要只依赖 try / catch 判断失败</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 W02 的固定做法是参数数组、捕获原生退出码并返回结构化结果。`$ErrorActionPreference = 'Stop'` 不能跨宿主统一代替原生程序的失败码判断；7 的原生命令错误偏好也需要明确。参考 [LASTEXITCODE 官方定义](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_automatic_variables#lastexitcode)及[原生命令错误偏好](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_preference_variables#psnativecommanduseerroractionpreference)。
+
+先保存 `$LASTEXITCODE` 或 `%ERRORLEVEL%`。支持颜色的终端将退出码 `0` 显示为绿色，非零显示为红色。命令返回 `0` 但结果校验失败时保留原始数字，并将失败计入汇总。日志、重定向和禁色模式保留纯文本。 仅在准备联网补齐依赖时识别公网出口。仅中国大陆优先探测大陆镜像。境外和地区未知时只测官方线路，持续低速或失败时也不自动访问大陆镜像。保持显式配置、工具锁与固定来源。
 
 ```powershell
 # 运行有限输出的 .exe；日志走 Host，返回对象才进入成功输出流。

@@ -1,9 +1,9 @@
 ---
 title: "利用Quicktype自动建立数据模型"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-17T23:11:16+08:00
 draft: false
 weight: 930
-summary: "quicktype@网页端 📚 目录（点击展开 / 收起） - 一、安装 - 1、手动安装 - 2、脚本安装 - 二、在.zshrc里面配置全局函数 - 使用方式 ## 一、安装 🔼 🔽 > ``shell > quicktype --version # 验证安装 > ` ### 1、手动安装 🔼 🔽 利用npm安装 利用Homebrew安装 ### 2、脚"
+summary: "📚 目录（点击展开 / 收起） - 一、安装 - 1、手动安装 - 2、脚本安装 - 二、在.zshrc里面配置全局函数 - 使用方式 ## 一、安装 🔼 🔽 > quicktype@网页端 > ``shell > quicktype --version # 验证安装 > ` ### 1、手动安装 🔼 🔽 利用npm安装 利用Homebrew安装 ### 2"
 bookCollapseSection: false
 ---
 
@@ -16,8 +16,6 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
-
-> [**quicktype@网页端**](https://app.quicktype.io/)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -34,6 +32,8 @@ bookCollapseSection: false
 <!-- jobs-toc:end -->
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+> [**quicktype@网页端**](https://app.quicktype.io/)
 
 > ```shell
 > quicktype --version # 验证安装

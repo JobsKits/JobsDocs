@@ -1,6 +1,6 @@
 ---
 title: "MacOS Shell 脚本代码片段"
-date: 2026-11-27T19:54:14+08:00
+date: 2026-12-17T23:11:16+08:00
 draft: false
 weight: 80
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从成熟脚本提取的固定写法 - 1.1、🎯 先自述，再初始化，最后编排业务 - 1.2、🎯 自身路径、参数数组与拖入路径 - 1.3、🎯 纯文本日志与管道真实退出码 - 1.4、🎯 确认、选择与返回是不同状态 - 1.5、🎯 自检：发现、运行验证、定点修复、复检 - 1.5.1、Homebrew 活动版"
@@ -235,6 +235,8 @@ inspect_selected_paths() {
 来源：[Release 附件替换](<../../JobsGenesis/JobsCommand@Gits/Gits@MacOS/【MacOS】🔄替换GitHub Release附件.command/【MacOS】🔄替换GitHub Release附件.command>) 的 `normalize_directory`。它先接受真实路径，必要时才用 zsh 分词及解引号，并拒绝多个词和控制字符；这种策略与只去掉一层首尾引号的简单输入不是同一能力。
 
 ### 1.3、🎯 <span id="logging-and-exit">纯文本日志与管道真实退出码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+支持颜色的终端将退出码 `0` 显示为绿色，非零显示为红色。命令返回 `0` 但结果校验失败时保留原始数字，并将失败计入汇总。日志、重定向和禁色模式保留纯文本。
 
 - 每次运行建立唯一、私有的日志；固定 `脚本名.log` 可用于明确的单实例入口，但不能让并发任务互相清空。终端负责颜色，日志只存可搜索文本；自述标题、普通说明和操作选项的样式使用现行展示函数。
 - `command | tee` 不能只看 `$?`。以下归纳片段一次保存整个 `pipestatus`，先传递业务失败，再报告日志写入失败。它用于**不包含秘密且自身输出为纯文本的命令**；外部彩色输出应在 tee 前增加过滤段，并同步检查每个过滤段状态。
@@ -958,16 +960,15 @@ open "x-apple.systempreferences:com.apple.preference.security?Privacy"
 
 ### <span id="jobs-toc-heading-27" data-jobs-toc="v2">3.7、🎯 判断是否当前IP在🇨🇳中国（大陆地区）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-```shell
-is_in_china() {
-  local country
-  country=$(curl -s --max-time 3 https://ipinfo.io | jq -r '.country' 2>/dev/null)
+只在确认需要联网并且没有显式来源时查公网出口，不记录 IP。只在明确为中国大陆时探测并优先使用可信大陆镜像。境外和地区未知时只测官方线路，持续低速、断网、重试或已有缓存均不得扩大候选范围。按实际制品校验分段和传输速度，在持续低速或中断后重新探测。具体实现见 [Homebrew 更新入口](../../JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md)。本例仅负责地区识别。
 
-  if [[ "$country" == "CN" ]]; then
-    return 0  # 是中国，true
-  else
-    return 1  # 不是中国，false
-  fi
+```shell
+jobs_brew_region() {
+  local region="" trace=""
+  trace="$(/usr/bin/curl -q -fsS --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+    https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null)" || trace=""
+  region="$(printf '%s\n' "$trace" | LC_ALL=C /usr/bin/awk '/^loc=/{n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) code=substr($0,5)} END{if (n==1) print code}')"
+  case "$region" in XX|T1|'') printf '%s\n' unknown ;; *) printf '%s\n' "$region" ;; esac
 }
 ```
 
@@ -2354,19 +2355,15 @@ install_fvm() {
 
 ### <span id="jobs-toc-heading-79" data-jobs-toc="v2">3.24、🎯 设置**`Ruby`**镜像源（根据 IP 自动判断）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+在原调用链复用 `jobs_gem_source`。它仅在当前配置是默认公共源时比较 [清华 RubyGems](https://mirrors.tuna.tsinghua.edu.cn/help/rubygems/) 和官方索引。将已选来源传入单次命令，不增删 `~/.gemrc` 里的源。
+
 ```shell
-set_gem_source() {
-  COUNTRY=$(curl -s https://ipinfo.io | jq -r '.country')
-  if [[ "$COUNTRY" == "CN" ]]; then
-    gem sources --remove https://rubygems.org/ 2>/dev/null
-    gem sources --add https://gems.ruby-china.com/
-    info "🇨🇳 使用 Ruby 中国镜像"
-  else
-    gem sources --remove https://gems.ruby-china.com/ 2>/dev/null
-    gem sources --add https://rubygems.org/
-    info "🌐 使用默认 Ruby 镜像"
-  fi
-  gem sources -l | tee -a "$LOG_FILE"
+jobs_gem_via_route() {
+  local selected=""
+  selected="$(jobs_gem_source "$1")" || return $?
+  shift
+  [ -z "$selected" ] || set -- "$@" --clear-sources --source "$selected"
+  "$@"
 }
 ```
 
@@ -2374,43 +2371,11 @@ set_gem_source() {
 
 #### <span id="jobs-toc-heading-81" data-jobs-toc="v2">3.25.1、🎯 [**CocoaPods**](https://cocoapods.org/) 镜像切换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-```shell
-switch_cocoapods_source() {
-  local sources=(
-    "清华源|https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git"
-    "华为源|https://repo.huaweicloud.com/repository/CocoaPods/"
-  )
-  local selected_source url
-
-  selected_source=$(printf "%s\n" "${sources[@]}" | fzf --prompt="🎯 选择 CocoaPods 镜像源：") || return 1
-  url="${${selected_source}#*|}"
-
-  info_echo "🧩 正在切换镜像源为: $url"
-  pod repo remove trunk >/dev/null 2>&1 || true
-  pod repo add trunk "$url"
-  echo "$url" > "$CONFIG_FILE"
-  success_echo "📦 已记住镜像源: $url"
-}
-```
+自动选源先看已登记的公共 Specs 仓库。只有大陆出口才核验已登记的可信大陆镜像。境外和地区未知时只在官方 CDN 和 GitHub 间比较有效响应。仅切本次公共索引获取，保留私有源、项目锁与原 trunk。参见 [更新脚本的 Specs 处理](../../JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md#cocoapods-network)。
 
 #### <span id="jobs-toc-heading-82" data-jobs-toc="v2">3.25.2、🎯 [**Ruby**](https://www.ruby-lang.org/en/)  镜像切换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-```shell
-set_gem_source() {
-  if is_in_china; then
-    gem sources --remove https://rubygems.org/ 2>/dev/null
-    gem sources --add https://gems.ruby-china.com/ 2>/dev/null
-    note_echo "🇨🇳 当前在中国，已切换为 Ruby 中国镜像源"
-  else
-    gem sources --remove https://gems.ruby-china.com/ 2>/dev/null
-    gem sources --add https://rubygems.org/ 2>/dev/null
-    note_echo "🌐 当前不在中国，已切换为官方 Ruby 镜像源"
-  fi
-
-  info_echo "📦 当前 RubyGem 源列表："
-  gem sources -l | tee -a "$LOG_FILE"
-}
-```
+沿用 3.24 的命令级选源。鉴权、签名、摘要或版本冲突要停止并报告。原生扩展编译和安装脚本可能有副作用，不能因网络波动重放完整业务。
 
 ### <span id="jobs-toc-heading-83" data-jobs-toc="v2">3.26、🎯 检测本地[**Java**](https://www.java.com/zh-CN/)环境是否已经安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
