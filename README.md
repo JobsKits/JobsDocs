@@ -1,13 +1,8 @@
 # `JobsDocs`
 
-<iframe
-  src="https://dragonir.github.io/3d/#/earth"
-  title="Jobs出品，必属精品"
-  width="100%"
-  height="400"
-  style="border:0; display:block;"
-  allowfullscreen>
-</iframe>
+![Format Markdown](https://img.shields.io/badge/format-Markdown-0369a1) ![Collection Developer Notes](https://img.shields.io/badge/collection-Developer%20Notes-0369a1)
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->

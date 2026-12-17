@@ -9,8 +9,6 @@
   allowfullscreen>
 </iframe>
 
-> [**quicktype@网页端**](https://app.quicktype.io/)
-
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
 <details>
@@ -26,6 +24,8 @@
 <!-- jobs-toc:end -->
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+> [**quicktype@网页端**](https://app.quicktype.io/)
 
 > ```shell
 > quicktype --version # 验证安装
