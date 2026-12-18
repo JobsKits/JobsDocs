@@ -131,7 +131,7 @@
 
 自述前只计算展示需要的值；日志创建、目录写入、环境修复和业务都放在确认之后。`main()` 只写高层函数调用和同行职责注释。独立终端、应用动作、自动化入口各自声明身份，非 TTY 不代表已授权无人值守运行。
 
-以下是**归纳的最小流程模板**：业务仅打印当前脚本路径，确认后只创建一个私有日志。它演示路径、确认、日志、退出码与清理的组合；正式可交互入口还应复用[终端展示保护](#terminal-style)中的完整现行实现。模板刻意使用纯文本，不自行改变终端颜色。
+以下是**归纳的最小流程模板**：业务仅打印当前脚本路径，确认后只创建一个私有日志。它演示路径、确认、日志、退出码与清理的组合；正式可交互入口还应复用[终端展示保护](#terminal-style)中的完整现行实现。支持颜色的终端用绿色显示简短自述，重定向或禁色时保留纯文本。
 
 ```shell
 #!/bin/zsh
@@ -145,16 +145,18 @@ SCRIPT_PATH=""
 LOG_FILE=""
 # 展示用途和影响，输入结束不能视作确认。
 show_script_intro_and_wait() {
-  printf '%s\n' '脚本自述：展示自身位置并建立本次日志。'
-  printf '脚本：%s\n' "$ENTRY_PATH"
-  printf '%s\n' '影响：只写系统临时目录；按回车继续，Ctrl+C 取消。'
-  if [[ ! -t 0 || ! -t 1 ]]; then
-    printf '%s\n' '需要可交互终端；当前入口未声明自动化模式。' >&2
-    exit 2
+  local answer='' green='' reset=''
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    green=$'\033[0;32m'
+    reset=$'\033[0m'
   fi
-  local answer=""
-  IFS= read -r 'answer?➤ ' || exit 130
-  [[ -z "$answer" ]] || exit 0
+  printf '%s%s%s\n' "$green" "显示脚本位置，并在临时目录创建日志。脚本：$ENTRY_PATH" "$reset"
+  [[ -t 0 && -t 1 ]] || { printf '%s\n' '请在交互终端运行。' >&2; exit 2; }
+  while true; do
+    IFS= read -r 'answer?按回车继续，Ctrl+C 取消。' || exit 130
+    [[ -z "$answer" ]] && break
+  done
 }
 # 确认后初始化运行环境，不依赖启动工作目录。
 initialize_runtime() {
@@ -256,7 +258,7 @@ run_logged() {
 
 ### 1.4、🎯 <span id="confirmation-and-selection">确认、选择与返回是不同状态</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 普通安装、更新与修复在自述中展示用途、已知对象和影响范围后直接回车继续。`Ctrl+C` 或 EOF 取消。需要选择目标的操作仍提供选择器，展示选择后的实际范围再执行。
+- 首屏用绿色简述操作对象、用途和影响，在读取输入前复位。只按回车继续，输入其他内容（含空格）后再次等待空回车。`Ctrl+C` 或 EOF 取消。需要选择目标的操作仍提供选择器，展示选择后的实际范围再执行。
 - 精确匹配的全大写 `YES` 只用于高危操作的防误触确认。危险动作默认取消。用户明确要求免文字输入的危险入口，使用命名危险选项及空格复核。
 - [**fzf**](https://formulae.brew.sh/formula/fzf) 子层提供 `←` 返回真正上一层；取消、返回、空选、执行失败和成功分别传递。切换上层目标后清除依赖它的下层结果。`FZF_DEFAULT_OPTS` 不能改变必需方向键。
 
@@ -654,32 +656,20 @@ read "?👉 按下回车开始执行，或 Ctrl+C 取消..."
   
 *
   ```shell
-  # ✅ 自述信息
+  # 首屏只描述实际执行的项目入口识别。
   show_banner() {
-    clear
-    highlight_echo '                                                                                       '
-    highlight_echo '88888888888 88         88        88 888888888888 888888888888 88888888888 88888888ba   '
-    highlight_echo '88          88         88        88      88           88      88          88      "8b  '
-    highlight_echo '88          88         88        88      88           88      88          88      ,8P  '
-    highlight_echo '88aaaaa     88         88        88      88           88      88aaaaa     88aaaaaa8P''  '
-    highlight_echo '88""""""     88         88        88      88           88      88""""""     88""""""88''  '
-    highlight_echo '88          88         88        88      88           88      88          88     `8b   '
-    highlight_echo '88          88         Y8a.    .a8P      88           88      88          88      8b   '
-    highlight_echo '88          88888888888 `"Y8888Y"`       88           88      88888888888 88      `8b  '
-    warn_echo    "                        🛠️ FLUTTER iOS 模拟器 启动脚本"
-    echo ""
-    success_echo "🛠️ 本脚本用于将 Dart 或 Flutter 项目运行到 iOS 模拟器"
-    success_echo "===================================================================="
-    success_echo "👉 支持："
-    success_echo "   1. 拖入 Flutter 项目根目录（含 pubspec.yaml 和 lib/main.dart）或 Dart 单文件（含 void main）"
-    success_echo "   2. 自动识别 FVM、构建模式、flavor 参数"
-    success_echo "   3. 自动启动 iOS 模拟器，处理假后台问题"
-    success_echo "   4. 支持 fzf 模拟器选择与创建（设备 + 系统组合）"
-    success_echo "   5. flutter run 日志异常时自动修复 CocoaPods"
-    success_echo "   6. 自动创建桌面 .command 快捷方式"
-    success_echo "===================================================================="
-    error_echo   "📌 如需运行断点调试，请使用 VSCode / Android Studio / Xcode 等 IDE。终端运行不支持断点。"
-    echo ""
+    local green='' reset='' answer=''
+    if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+          "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+      green=$'\033[0;32m'
+      reset=$'\033[0m'
+    fi
+    printf '%s%s%s\n' "$green" '识别 Flutter 工程目录或 Dart 文件，切换到对应目录。' "$reset"
+    [[ -t 0 ]] || return 1
+    while true; do
+      IFS= read -r 'answer?按回车继续，Ctrl+C 取消。' || return 130
+      [[ -z "$answer" ]] && break
+    done
   }
   ```
 
@@ -1142,7 +1132,7 @@ detect_entry() {
 # ✅  主流程函数
 main() {
   clear
-  show_banner                   # 自述信息
+  show_banner || return $?      # 自述和回车确认
   detect_entry                  # 项目入口识别
 }
 
