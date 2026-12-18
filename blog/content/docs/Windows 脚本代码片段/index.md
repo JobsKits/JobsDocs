@@ -1,8 +1,8 @@
 ---
 title: "Windows 脚本代码片段"
-date: 2026-12-17T23:11:16+08:00
+date: 2026-12-18T13:52:49+08:00
 draft: false
-weight: 70
+weight: 880
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从哪些成熟脚本提炼 - 1.1、🎯 来源与固定职责 - 1.2、🎯 观察结果不能机械提升为标准 - 二、🎯 PowerShell 入口基座 - 2.1、🎯 同名包装与三层说明 - 2.2、🎯 可复制的只读起步骨架 - 2.3、🎯 版本与文件编码必须显式 - 三、🎯 Batch 只作薄入口 - 3.1、"
 bookCollapseSection: false
 ---
@@ -93,7 +93,7 @@ bookCollapseSection: false
 
 ### 1.2、🎯 <span id="read-pattern-boundaries">观察结果不能机械提升为标准</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- W01 / W03 等来源仍可见输入编号、输入任意字符或精确 `YES` 的不同菜单。普通执行展示自述后按回车继续，实际需要选择的业务保留相应选择器。
+- W01 / W03 等来源仍可见输入编号、输入任意字符或精确 `YES` 的不同菜单。普通执行先用绿色展示简短自述，输入非空内容时继续等待空回车。后续业务选择和风险确认独立处理。
 - 精确匹配的全大写 `YES` 仅用于高危操作的防误触确认。
 - W01 / W03 使用共享模块，适合说明职责；部署／反部署入口的生命周期核心要内嵌自包含，不因此重新抽出随身必需的状态库。
 - W11 的 `ArgumentList`、`$IsWindows` 等写法属于声明了新版宿主的脚本；5.1 模板使用兼容实现。不能把语法能解析与运行库成员存在混为一谈。
@@ -137,16 +137,21 @@ $script:LogFile = $null
 $script:Cancelled = $false
 # 输出固定自述；只有 Run 模式要求可交互输入并等待确认。
 function Show-ScriptIntro {
-    Write-Host 'Jobs Windows 目录检查器'
-    Write-Host '用途：统计目标目录直接子项；不安装、不修改目标文件。'
-    Write-Host 'Check / Plan 不落盘；Run 仅创建系统临时目录中的独立日志。'
-    Write-Host 'Run 需回车继续；输入其它内容取消；Ctrl+C 停止。'
+    $introStyle = @{}
+    if (-not [Console]::IsOutputRedirected -and -not (Test-Path Env:NO_COLOR) -and $env:TERM -ne 'dumb' -and $env:PLAIN_OUTPUT -ne '1') {
+        $introStyle.ForegroundColor = 'Green'
+    }
+    Write-Host @introStyle 'Jobs Windows 目录检查器 · 统计直接子项，不修改目标。'
+    Write-Host @introStyle 'Check / Plan 只读。Run 仅在系统临时目录创建日志。'
     if ($Mode -ne 'Run') { return }
     if ([Console]::IsInputRedirected -or $Host.Name -ne 'ConsoleHost') {
-        throw 'Run 需要交互终端；当前环境只能使用 Check / Plan。'
+        throw 'Run 需要交互终端。'
     }
-    $answer = Read-Host '已了解用途与影响，按回车继续；输入其它内容取消'
-    if ($null -eq $answer -or $answer -ne '') { $script:Cancelled = $true }
+    do {
+        [Console]::Write('按回车继续，Ctrl+C 取消。')
+        $answer = [Console]::ReadLine()
+        if ($null -eq $answer) { $script:Cancelled = $true; return }
+    } until ($answer.Length -eq 0)
 }
 # 在自述之后设置本脚本的错误策略并解析实际路径，不依赖启动目录。
 function Initialize-Context {
