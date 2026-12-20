@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DeFi 与交易平台 · JobsDocs</title><meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="reader.css">
+<script defer src="search.js"></script><script defer src="reader.js"></script>
+</head><body>
+<a class="skip" href="#start">跳转到正文</a>
+<header><div class="wide bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="mark.svg" alt="">JobsDocs</a>
+  <span class="divider">/</span><a class="book" href="index.html">区块链</a>
+  <div class="spacer"></div><a class="ai" href="09.html">AI 与区块链</a>
+  <button id="search" aria-label="搜索全书"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索全书</span><kbd>⌘ K</kbd></button>
+  <button id="menu" aria-label="打开目录">目录</button>
+</div><div id="meter"></div></header>
+
+<div class="wide layout" id="start">
+  <aside class="chapters"><nav aria-label="专题目录"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" aria-current="page"><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></aside>
+  <main>
+    <div class="meta">专题 07　 /　 约 11 分钟</div>
+    <h1>DeFi 与交易平台</h1>
+    <article><p>一次兑换可以在平台内部撮合，也可以交给链上合约。沿资金流比较定价、清算、托管和提现，核对每一环由谁记账。</p>
+<h2 id="section-1"><small>01</small><span>交易由谁记账</span></h2>
+<p>在中心化交易所（CEX）买入代币，平台通常先更新内部账本。用户提币时，平台才把资产转到指定的链上地址。在去中心化交易所（DEX，Decentralized Exchange）通过资金池换币，用户通常用钱包签名，合约执行兑换并更新链上余额。两边都显示“成交”，能查到的凭证却不同。</p>
+<p>比较交易平台时，先拆开三个问题。<strong>谁能动用资产？谁决定成交价格和顺序？最终余额记在哪里？</strong> 托管、撮合、结算可以分开，采购白标软件又是另一项选择。</p>
+<h3 id="section-2"><small>1.1</small><span>六种常见形态</span></h3>
+<blockquote>
+<p>表中品牌用于辨认历史案例。服务范围、经营状态和持牌主体会变化，经营许可、托管、反洗钱要求与用户所在地限制需单独核验，尤其注意<a href="05.html#regulation">中国内地相关业务禁令</a>。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>形态与案例</th>
+<th>资金和订单怎样处理</th>
+<th>常见用途与代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中心化交易所（CEX）<br>Binance、OKX</td>
+<td>平台托管，内部撮合与记账</td>
+<td>企业团队能集中优化交易速度和体验，也要承担托管、风控与合规责任</td>
+</tr>
+<tr>
+<td>去中心化交易所（DEX）<br>Uniswap、PancakeSwap</td>
+<td>用户签名，链上结算，报价可来自链下</td>
+<td>开发者和 DAO 可复核成交，仍要评估合约风险、滑点和访问限制</td>
+</tr>
+<tr>
+<td>混合型交易所（Hybrid）<br>dYdX v3</td>
+<td>可采用链下集中撮合、链上结算，托管方式另定</td>
+<td>项目团队要处理撮合与结算之间的状态差异，系统更复杂</td>
+</tr>
+<tr>
+<td>交易聚合器（Aggregator）<br>1inch、Matcha</td>
+<td>通常不托管，收集多方报价，把交易交给相应协议执行</td>
+<td>钱包和聚合平台可以利用多个池子的流动性，底层成交规则由各协议决定</td>
+</tr>
+<tr>
+<td>场外交易（OTC）<br>Huobi OTC、LocalBitcoins</td>
+<td>双方在场外议价，可引入第三方托管</td>
+<td>中介机构曾用于大额交易和法币出入金，需防范欺诈和对手方违约</td>
+</tr>
+<tr>
+<td>白标系统（White-label）<br>HollaEx、OpenDAX</td>
+<td>企业采购现成系统，CEX 或 DEX 架构决定托管与撮合方式</td>
+<td>创业团队可缩短开发周期，定制空间有限，产品容易同质化</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3"><small>02</small><span>DeFi 如何管理资金和风险</span></h2>
+<p><strong>去中心化金融</strong>（DeFi，Decentralized Finance）用智能合约执行借贷、兑换、流动性管理、合成资产、保险和预测市场等规则。用户可以从钱包直接交互，仍要核查前端、价格源、底层资产和治理权限。读协议时，沿着资金的去向找出谁保管本金、谁能改规则、谁支付收益、谁承担损失。</p>
+<h3 id="section-4"><small>2.1</small><span>抵押借贷与清算</span></h3>
+<p>抵押借贷合约记录抵押品、债务、利息和清算规则。借款额度通常低于抵押品市值。<strong>借款上限</strong>决定开仓时能借多少，<strong>清算阈值</strong>用来判断已有头寸能否被清算。抵押品价格下降或债务利息累积，都可能提前触发清算。</p>
+<p>以<a href="https://aave.com/help/borrowing/liquidations" target="_blank" rel="noreferrer noopener"><strong>Aave 健康因子</strong></a>为例。假设只有一种抵押品，清算阈值为 80%，债务为 600 美元，暂时忽略新增利息。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>抵押品市值</th>
+<th>健康因子怎么算</th>
+<th>头寸状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000 美元</td>
+<td>1,000 × 0.8 ÷ 600 ≈ 1.33</td>
+<td>高于 1</td>
+</tr>
+<tr>
+<td>750 美元</td>
+<td>750 × 0.8 ÷ 600 = 1</td>
+<td>恰好在边界，少量新增利息就可能使它跌破 1</td>
+</tr>
+<tr>
+<td>700 美元</td>
+<td>700 × 0.8 ÷ 600 ≈ 0.93</td>
+<td>低于 1，头寸可被清算</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>风险提醒。</strong> 在同一区块高度读取抵押余额、债务、价格源和阈值，由程序复算健康因子，再让 AI 解释变化。协议按实际执行时的状态决定能否清算，过期价格和延迟消息都会让提醒失效。</p>
+<p><strong>历史案例。</strong> 早期 MakerDAO 的抵押债仓（CDP，后称 Vault）允许用户抵押资产生成 DAI。DAI 以美元为价格目标，市价仍可能偏离。解锁全部抵押物须结清债务和适用费用。MKR 曾用于治理，不能把“归还 DAI 加 MKR”当成通用还款公式。</p>
+<h3 id="section-5"><small>2.2</small><span>流动性池怎样报价</span></h3>
+<p>自动做市商（AMM）允许用户与资金池交易。假设池中各有 100 个 A 和 B，采用恒定乘积模型，暂不计手续费。交易者投入 10 个 A，能换回多少 B？</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>计算步骤</th>
+<th>算式</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交易前的储备乘积</td>
+<td>100 × 100</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>投入 A 后，池中应保留的 B</td>
+<td>10,000 ÷ (100 + 10)</td>
+<td>约 90.91 个 B</td>
+</tr>
+<tr>
+<td>交易者实际收到的 B</td>
+<td>100 − 90.91</td>
+<td>约 9.09 个 B</td>
+</tr>
+</tbody>
+</table></div>
+<p>交易量相对池子越大，对价格的影响越明显。流动性提供者还要把手续费收入计入总收益，再与一直持有原来两种资产的结果比较。</p>
+<p>智能体代用户换币时，应由独立程序核查代币合约、交易路由、最低到账量和成交期限。链上可查成交结果，报价是否公平还要考虑<a href="06.html#mev">排序与 MEV</a>。</p>
+<h3 id="section-6"><small>2.3</small><span>收益聚合器的钱从哪里来</span></h3>
+<p>交易聚合器为一笔兑换寻找路径。收益聚合器则按策略把资金分配到借贷、交易等协议。以早期 yEarn Finance 为例，可以把收益分开看。</p>
+<ul>
+<li><strong>借贷利息</strong>由借款人支付，取决于借款需求和利率。</li>
+<li><strong>交易手续费</strong>由交易者支付，能分到多少取决于交易量和流动性份额。</li>
+<li><strong>代币激励</strong>按项目规则发放。把它单列出来，才能判断激励结束后还有多少收入。</li>
+</ul>
+<p>一笔存款可能同时经过聚合合约、策略合约和底层资金池。逐层检查谁能调整策略、底层协议出问题时损失怎样传导、资金紧张时能否退出。</p>
+<h3 id="section-7"><small>2.4</small><span>保险与互助保障怎样赔付</span></h3>
+<p>链上保障协议可能承保黑客攻击或智能合约漏洞造成的资产损失。先读承保事件定义、除外责任和等待期，再看由谁判断赔付条件是否成立。部分条件可以由合约自行判断，另一些需要预言机提供数据或第三方裁定。</p>
+<p>即使符合条款，实际可赔金额还取决于资金池的偿付能力。提供保障的一方也可能因赔付承担损失。</p>
+<h2 id="section-8"><small>03</small><span>从交易到结算的工程拆解</span></h2>
+<h3 id="section-9"><small>3.1</small><span>DEX 开发与测试</span></h3>
+<p>下面沿用早期 Uniswap 的测试场景。不同版本的合约结构与接口有差异，先固定网络和版本，再核对依赖。示例中的数量只用于验证测试网功能。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>工作内容</th>
+<th>工具与核对点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选择网络</td>
+<td>复用 EVM 工具链时可选 Ethereum、BSC、Polygon 或 Arbitrum 的测试网络</td>
+<td>涉及 TRON 时另查虚拟机、地址和工具兼容性</td>
+</tr>
+<tr>
+<td>准备部署账户</td>
+<td>创建独立测试地址，区分部署者与合约管理员</td>
+<td><a href="https://metamask.io/" target="_blank" rel="noreferrer noopener"><strong>MetaMask</strong></a>、<a href="https://trustwallet.com/" target="_blank" rel="noreferrer noopener"><strong>Trust Wallet</strong></a></td>
+</tr>
+<tr>
+<td>获取测试币</td>
+<td>按网络领取测试 ETH 或 BNB</td>
+<td>核对水龙头支持的网络，旧例见 <a href="https://faucet.quicknode.com/" target="_blank" rel="noreferrer noopener"><strong>QuickNode</strong></a></td>
+</tr>
+<tr>
+<td>准备 AMM 合约</td>
+<td>以 Uniswap v2 为例，核对工厂合约 Factory、路由合约 Router 和包装资产 WETH</td>
+<td>可用 <a href="https://remix.ethereum.org/" target="_blank" rel="noreferrer noopener"><strong>Remix</strong></a>、<a href="https://hardhat.org/" target="_blank" rel="noreferrer noopener"><strong>Hardhat</strong></a> 或 <a href="https://getfoundry.sh/" target="_blank" rel="noreferrer noopener"><strong>Foundry</strong></a>。研究 v3 时按对应版本源码另核接口</td>
+</tr>
+<tr>
+<td>接入交易界面</td>
+<td>配置网络和本次部署的合约地址</td>
+<td>参考基于 <a href="https://react.dev/" target="_blank" rel="noreferrer noopener"><strong>React</strong></a> 的 <a href="https://github.com/Uniswap/interface" target="_blank" rel="noreferrer noopener"><strong>Uniswap Interface</strong></a></td>
+</tr>
+<tr>
+<td>添加初始流动性</td>
+<td>通过钱包连接测试页面，为新交易对注入两种测试资产</td>
+<td>旧例用 10 个模拟 USDT 和 0.1 个测试 ETH，初始比例会影响池内报价</td>
+</tr>
+<tr>
+<td>验证交易</td>
+<td>测试兑换、增加流动性和移除流动性</td>
+<td>对照页面、钱包余额及链上回执，检查每步资产变化</td>
+</tr>
+<tr>
+<td>部署测试页面</td>
+<td>配置自定义域名和 HTTPS</td>
+<td><a href="https://vercel.com/" target="_blank" rel="noreferrer noopener"><strong>Vercel</strong></a>、<a href="https://www.netlify.com/" target="_blank" rel="noreferrer noopener"><strong>Netlify</strong></a> 或自有服务器上的 <a href="https://nginx.org/" target="_blank" rel="noreferrer noopener"><strong>Nginx</strong></a></td>
+</tr>
+<tr>
+<td>核对公开地址</td>
+<td>对照网络、代币合约和 Router 地址</td>
+<td>官网、<a href="https://github.com/" target="_blank" rel="noreferrer noopener"><strong>GitHub</strong></a> 与社区公告（如 <a href="https://telegram.org/" target="_blank" rel="noreferrer noopener"><strong>Telegram</strong></a>）中的地址应一致</td>
+</tr>
+<tr>
+<td>评估激励</td>
+<td>单独模拟代币奖励、流动性激励和空投规则</td>
+<td>可研究 SushiSwap 早期流动性挖矿逻辑或自设规则，观察补贴结束后的变化</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10"><small>3.2</small><span>CEX 内部账本与链上钱包</span></h3>
+<p>假设用户把资产充入交易所，随后买入另一种代币，最后提到自己的钱包。<strong>充值</strong>需要核对链上收款，<strong>成交</strong>需要核对内部账户，<strong>提现</strong>需要把已审批的出金指令和链上回执对应起来。只查一个热钱包的余额，无法还原每个用户在平台上的持仓。</p>
+<h4 id="section-11"><small>3.2.1</small><span>账户、钱包与出入金</span></h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>主要职责</th>
+<th>实现示例与检查点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户系统</td>
+<td>注册、邮箱或手机登录、身份核验（KYC）</td>
+<td><a href="https://nodejs.org/" target="_blank" rel="noreferrer noopener"><strong>Node.js</strong></a>、<a href="https://www.djangoproject.com/" target="_blank" rel="noreferrer noopener"><strong>Django</strong></a> 或 <a href="https://laravel.com/" target="_blank" rel="noreferrer noopener"><strong>Laravel</strong></a> 配合 JWT，核验服务如 <a href="https://sumsub.com/" target="_blank" rel="noreferrer noopener"><strong>Sumsub</strong></a>、<a href="https://www.jumio.com/" target="_blank" rel="noreferrer noopener"><strong>Jumio</strong></a></td>
+</tr>
+<tr>
+<td>资产钱包</td>
+<td>管理地址、充值、提币与签名</td>
+<td>BitGo SDK 或自建多签。BTC、ETH、TRON、BSC 分别适配，冷热分离并限制热钱包余额</td>
+</tr>
+<tr>
+<td>链上监听</td>
+<td>跟踪充值与提币的链上状态</td>
+<td>EVM 旧例用 <a href="https://web3js.readthedocs.io/" target="_blank" rel="noreferrer noopener"><strong>Web3.js</strong></a> 或 <a href="https://docs.ethers.org/" target="_blank" rel="noreferrer noopener"><strong>ethers.js</strong></a> 配合 WebSocket。按网络分别解析 ERC-20、BEP-20、TRC-20 等转账事件</td>
+</tr>
+<tr>
+<td>内部账户</td>
+<td>按用户和资产记录余额与变动，和链上地址分开管理</td>
+<td><a href="https://www.mysql.com/" target="_blank" rel="noreferrer noopener"><strong>MySQL</strong></a> 或 <a href="https://www.postgresql.org/" target="_blank" rel="noreferrer noopener"><strong>PostgreSQL</strong></a> 记账，<a href="https://redis.io/" target="_blank" rel="noreferrer noopener"><strong>Redis</strong></a> 辅助缓存。金额使用最小单位整数或 BigDecimal 等精确数值类型</td>
+</tr>
+<tr>
+<td>提现审核</td>
+<td>按规则自动或人工审批，向钱包发送出金指令</td>
+<td>后台审批与多签配合，冷钱包出金保留人工复核</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="section-12"><small>3.2.2</small><span>订单、行情与交易界面</span></h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>主要职责</th>
+<th>实现示例与检查点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交易系统</td>
+<td>接收限价单、市价单与撤单请求，提供历史订单查询</td>
+<td>REST API 处理请求，WebSocket 推送订单状态</td>
+</tr>
+<tr>
+<td>撮合引擎</td>
+<td>维护订单簿，按规则匹配挂单并生成成交记录</td>
+<td>C++、<a href="https://www.rust-lang.org/" target="_blank" rel="noreferrer noopener"><strong>Rust</strong></a>、Go、<a href="https://www.erlang.org/" target="_blank" rel="noreferrer noopener"><strong>Erlang</strong></a> 或开源撮合内核（如 MatchingEngine），重点测并发与延迟</td>
+</tr>
+<tr>
+<td>行情系统</td>
+<td>生成盘口深度、K 线与逐笔成交数据</td>
+<td>自研行情服务配合 <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener"><strong>TradingView</strong></a> 等图表工具，可接入 <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer noopener"><strong>CoinMarketCap</strong></a> 等外部行情</td>
+</tr>
+<tr>
+<td>用户前端</td>
+<td>展示分区行情、订单、资产和充值入口</td>
+<td>Vue 或 React 构建响应式界面，通过 REST 和 WebSocket 连接服务端</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="section-13"><small>3.2.3</small><span>风控、运营与审计</span></h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>主要职责</th>
+<th>实现示例与检查点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资金风控</td>
+<td>执行限额、黑名单和账户冻结，监测合约仓位的清算风险</td>
+<td>Redis、Lua 脚本和异步风控队列，保留人工干预入口</td>
+</tr>
+<tr>
+<td>后台管理</td>
+<td>管理用户、资产、币种、手续费及运营审核</td>
+<td>Vue Admin、Ant Design Pro，按权限分级处理审核与冻结</td>
+</tr>
+<tr>
+<td>合规与审计</td>
+<td>保存操作日志和反洗钱记录，追踪资金来源与去向</td>
+<td>日志系统配合 MongoDB、Elasticsearch，关联内部流水与链上交易</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-14"><small>04</small><span>行情数据与平台沿革</span></h2>
+<h3 id="section-15"><small>4.1</small><span>怎样读交易量排名</span></h3>
+<p><strong>CoinMarketCap</strong>（CMC）提供加密资产价格、市值、比特币市值占比和交易量等市场数据。旧笔记记载，2021 年 1 月该站覆盖 8,192 种加密资产。这是当时的统计快照。</p>
+<p>早期 CMC 交易平台榜单分别列出现货、衍生品和去中心化交易所。遇到“单日交易量第一”的说法，先核对统计日期、市场类别和是否过滤虚假成交。交易量排名也无法说明资金托管是否安全。</p>
+<h3 id="section-16"><small>4.2</small><span>六个平台的历史案例</span></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>沿革</th>
+<th>容易混淆的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.coinbase.com/" target="_blank" rel="noreferrer noopener"><strong>Coinbase</strong></a>（比特币基地）</td>
+<td>2012 年成立，2021 年 4 月以 COIN 为代码在纳斯达克直接上市</td>
+<td><a href="https://investor.coinbase.com/news/news-details/2021/Coinbase-Announces-Effectiveness-of-Registration-Statement-and-Anticipated-Listing-Date-of-its-Class-A-Common-Stock-on-the-Nasdaq-Global-Select-Market/default.aspx" target="_blank" rel="noreferrer noopener"><strong>公司上市披露</strong></a>与各地区的业务许可应分别核对</td>
+</tr>
+<tr>
+<td><a href="https://www.binance.com/zh-CN" target="_blank" rel="noreferrer noopener"><strong>Binance</strong></a>（币安）</td>
+<td>赵长鹏等人于 2017 年创立，后因监管变化将业务迁出中国内地</td>
+<td>BNB 与 BUSD 发行机制不同。BUSD 曾使用币安品牌，原生发行方 <a href="https://support.paxos.com/articles/9347469064-busd-overview-and-redemptions" target="_blank" rel="noreferrer noopener"><strong>Paxos Trust</strong></a> 于 2023-02-21 停止新增发行</td>
+</tr>
+<tr>
+<td><a href="https://www.kraken.com/" target="_blank" rel="noreferrer noopener"><strong>Kraken</strong></a></td>
+<td>Jesse Powell、Thanh Luu 等人于 2011 年在美国旧金山创立。Powell 曾就读于加州州立大学萨克拉门托分校</td>
+<td>2014 年 Kraken 开始<a href="https://blog.kraken.com/news/kraken-listed-on-bloomberg" target="_blank" rel="noreferrer noopener"><strong>向彭博终端提供比特币行情</strong></a>。这项合作涉及市场数据，与公司股票上市无关</td>
+</tr>
+<tr>
+<td><a href="https://www.bitfinex.com/" target="_blank" rel="noreferrer noopener"><strong>Bitfinex</strong></a></td>
+<td>由注册于英属维尔京群岛的 iFinex Inc. 持有并运营</td>
+<td>早期资料提到的香港办公地点与公司注册地是两个概念，须按具体运营主体核对</td>
+</tr>
+<tr>
+<td><a href="https://www.huobi.com/" target="_blank" rel="noreferrer noopener"><strong>Huobi</strong></a>（火币）</td>
+<td>清华大学校友李林（Leon Li）于 2013 年在中国创立。Huobi Global 于 2023 年 9 月<a href="https://square.htx.com/huobi-rebrands-to-htx-at-token2049/" target="_blank" rel="noreferrer noopener"><strong>宣布更名为 HTX</strong></a></td>
+<td>火币中国与海外交易平台的业务应分别核对</td>
+</tr>
+<tr>
+<td><a href="https://www.okx.com/cn" target="_blank" rel="noreferrer noopener"><strong>OKX</strong></a>（欧易）</td>
+<td>旧品牌为 OKEx</td>
+<td>引用旧榜单时保留当时的品牌名、统计时间与市场口径</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-17"><small>4.3</small><span>早期资料索引</span></h3>
+<details>
+<summary>展开查看平台沿革和人物资料</summary>
+<ul>
+<li>交易平台概念见维基百科<a href="https://zh.m.wikipedia.org/zh-hans/%E5%8A%A0%E5%AF%86%E8%B2%A8%E5%B9%A3%E4%BA%A4%E6%98%93%E6%89%80" target="_blank" rel="noreferrer noopener"><strong>加密货币交易所</strong></a>。</li>
+<li>平台沿革可查维基百科的 <a href="https://zh.wikipedia.org/wiki/Coinbase" target="_blank" rel="noreferrer noopener"><strong>Coinbase</strong></a>、<a href="https://en.wikipedia.org/wiki/Binance" target="_blank" rel="noreferrer noopener"><strong>Binance</strong></a>、<a href="https://en.wikipedia.org/wiki/Kraken_(company)" target="_blank" rel="noreferrer noopener"><strong>Kraken</strong></a>、<a href="https://zh.wikipedia.org/zh-hans/Bitfinex" target="_blank" rel="noreferrer noopener"><strong>Bitfinex</strong></a>、<a href="https://en.wikipedia.org/wiki/Huobi" target="_blank" rel="noreferrer noopener"><strong>Huobi</strong></a> 与 <a href="https://en.wikipedia.org/wiki/OKX" target="_blank" rel="noreferrer noopener"><strong>OKEx / OKX</strong></a> 条目。</li>
+<li>人物资料见百度百科<a href="https://baike.baidu.com/item/%E8%B5%B5%E9%95%BF%E9%B9%8F/22378862" target="_blank" rel="noreferrer noopener"><strong>赵长鹏</strong></a>和<a href="https://baike.baidu.com/item/%E6%9D%8E%E6%9E%97/20480262" target="_blank" rel="noreferrer noopener"><strong>李林</strong></a>条目。</li>
+</ul>
+</details>
+</article>
+    <div id="bottom" class="pager"><a href="06.html">← 以太坊扩容与跨链</a>
+    <a href="08.html">TRON 与代币合约 →</a></div>
+    <footer>JobsDocs　·　区块链学习手册<a href="#start">回到篇首 ↑</a></footer>
+  </main>
+  <aside class="outline"><nav aria-label="本篇目录"><h3>本篇目录</h3><a href="#section-1">交易由谁记账</a><a href="#section-3">DeFi 如何管理资金和风险</a><a href="#section-8">从交易到结算的工程拆解</a><a href="#section-14">行情数据与平台沿革</a></nav></aside>
+</div>
+<dialog id="finder" aria-label="搜索全书"><form method="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索概念、协议和案例" aria-label="搜索内容"><button>关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="drawer" aria-label="阅读目录"><form method="dialog"><strong>阅读目录</strong><button>关闭</button></form><nav class="outline"><a href="#section-1">交易由谁记账</a><a href="#section-3">DeFi 如何管理资金和风险</a><a href="#section-8">从交易到结算的工程拆解</a><a href="#section-14">行情数据与平台沿革</a></nav><nav class="chapters"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" aria-current="page"><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></dialog>
+</body></html>

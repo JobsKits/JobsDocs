@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>区块链学习手册 · JobsDocs</title><meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="reader.css">
+<script defer src="search.js"></script><script defer src="reader.js"></script>
+<script defer src="visual.js"></script></head><body>
+<a class="skip" href="#start">跳转到正文</a>
+<header><div class="wide bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="mark.svg" alt="">JobsDocs</a>
+  <span class="divider">/</span><a class="book" href="index.html">区块链</a>
+  <div class="spacer"></div><a class="ai" href="09.html">AI 与区块链</a>
+  <button id="search" aria-label="搜索全书"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索全书</span><kbd>⌘ K</kbd></button>
+  <button id="menu" aria-label="打开目录">目录</button>
+</div><div id="meter"></div></header>
+<div class="cover"><div class="wide opener">
+    <div class="lead"><p class="kicker">技术笔记 <i></i> 2026.12</p>
+    <h1>区块链<span>学习手册</span></h1>
+    <p>从一笔交易出发，读懂钱包、共识和链上资产，<br>再看 AI 如何改变支付、算力与安全。</p>
+    <div class="actions"><a class="primary" href="#start">开始阅读 <b>↓</b></a><a href="#modules">浏览专题 <b>→</b></a></div></div>
+    <div id="model" aria-label="区块链模型">
+  <svg aria-hidden="true" class="scene-fallback" viewBox="0 0 480 300">
+    <defs><g id="block" stroke="#008878" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M0-72 65-36 0 0-65-36Z" fill="#caffed"/><path d="M0 0 65-36V35L0 72Z" fill="#44c2ac"/>
+    <path d="M0 0-65-36V35L0 72Z" fill="#9ee7d8"/><path d="M0-72V0L65 35M0 0-65 35" fill="none" stroke-dasharray="3 4"/></g></defs>
+    <path d="M90 200 240 140 390 80" stroke="#13a891" stroke-width="5"/>
+    <use href="#block" x="90" y="200"/><use href="#block" x="240" y="140"/><use href="#block" x="390" y="80"/>
+  </svg><span class="drag">↔　拖动旋转</span></div></div></div>
+<div class="wide layout" id="start">
+  <aside class="chapters"><nav aria-label="专题目录"><h3>导读</h3>
+    <a href="index.html" aria-current="page"><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></aside>
+  <main>
+    <div class="meta">总览　 /　 2026.12.20 修订　 /　 约 9 分钟</div>
+    
+    <article><h2 id="前言摘要"><small>01</small><span>花一美元买运价，怎样才算完成订单</span></h2>
+<p>你让 AI 助手查询今天上海到新加坡的海运价。它找了三家数据商，每家都收了钱，发来的却全是昨天的报价。三张付款回执都是真的。财务该不该把这一单记成采购成功？</p>
+<p>这笔订单至少有三份记录。<strong>授权记录</strong>说明允许花多少钱，<strong>结算记录</strong>说明钱实际到了哪里，<strong>交付记录</strong>说明买到了什么。区块链能让用户和商家核对同一笔付款。要判断运价是否够新，还得看原始响应、报价时间和双方约定。</p>
+<h3 id="agent-budget"><small>1.1</small><span>先算预算，再签名</span></h3>
+<p>假设只允许向三家已核验的数据商各买一次，每份最多 0.30 美元，授权有效期为十分钟，含手续费的总预算为 1 美元。表内金额均为美元。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>供应商</th>
+<th>报价</th>
+<th>费用</th>
+<th>本次扣款</th>
+<th>预算余额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>0.30</td>
+<td>0.02</td>
+<td>0.32</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>0.30</td>
+<td>0.02</td>
+<td>0.32</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>0.30</td>
+<td>0.02</td>
+<td>0.32</td>
+<td>0.04</td>
+</tr>
+</tbody>
+</table></div>
+<p>三份数据一共花了 <strong>0.96 美元</strong>。如果前两笔的费用合计改成 0.12 美元，第三笔发起前就只剩 0.28 美元。丙的报价仍符合单价限制，整单却会超支。这时签名器应该拒绝付款。两家同时报价时，预算系统还得先预留额度，避免它们同时花掉同一份余额。</p>
+<h3 id="verify-signatures"><small>1.2</small><span>从钱包签名到商家入账</span></h3>
+<p>拿甲的订单为例。钱包核对网络、资产、收款方、金额和有效期后签名。节点按协议检查交易，收录后才有可查的链上执行结果。商家还要把具体的划转匹配到甲的订单，最后由采购方验收。</p>
+<pre class="mermaid"><code class="language-mermaid">flowchart TB
+    A("核对授权和预算") --&gt;|通过| B("签名付款，查询结算")
+    A --&gt;|超额或过期| C("停止付款")
+    B --&gt;|成功| D("匹配订单，验收运价")
+    B --&gt;|待定| E("按原单查账，暂停重付")
+    B --&gt;|失败| F("核对费用，释放预留")
+    D --&gt;|符合约定| G("验收完成")
+    D --&gt;|报价过期| H("要求补交或退款")
+    classDef step fill:#e8f1fb,stroke:#33659b,color:#123a63
+    classDef hold fill:#fff4df,stroke:#ac691e,color:#734008
+    classDef done fill:#e1f5eb,stroke:#31865f,color:#185938
+    class A,B,D step
+    class C,E,F,H hold
+    class G done
+</code></pre>
+<p><strong>这笔订单应记为已付款、验收未通过。</strong> 保留三份原始响应和订单条款，分别要求供应商补交或退款。若只有甲的响应超时，先凭原订单号查结算记录，直接再买一次可能产生第二笔合法扣款。</p>
+<h2 id="infrastructure"><small>02</small><span>链上账本记录了什么</span></h2>
+<p><span id="chain-basics">区块链把一批交易放进区块，用前一区块的哈希把历史连起来。</span> 节点独立检查每笔交易是否符合规则，再按共识协议选择承认的历史。可以把它想成一份多人各自保存、按同一套规则复核的账本。</p>
+<h3 id="section-5"><small>2.1</small><span>同一笔钱，两种记法</span></h3>
+<p>比特币钱包显示的余额，来自它能够支配的一组未花费输出。例如花掉一笔 0.8 BTC 的输出，给对方 0.5 BTC，找回 0.2999 BTC，剩下的 0.0001 BTC 是手续费。原输出已用完，付款和找零各自形成新输出。</p>
+<p>以太坊把 ETH 余额记在账户状态里。代币合约另记自己管理的余额。只看地址上的 ETH 数量，就会漏掉这个地址在不同合约里持有的资产。<span id="wallets">钱包负责查询和签名，账本在网络上更新。</span> 因此冷钱包关机时，别人也能给它的地址转账。</p>
+<h3 id="section-6"><small>2.2</small><span>一笔交易和一张订单怎样对上</span></h3>
+<p>同一平台内的两次余额变更，可能只写进平台数据库。平台将多笔提现合并广播后，链上又可能只有一笔交易。早期笔记里的汇旺等托管商户案例可以用来理解这种差别。平台能否提现、是否收费、由谁保管密钥，都不能从所用的公链名称推断。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>看到的东西</th>
+<th>实际能查到什么</th>
+<th>还缺什么证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://bitcoin.org/zh_CN/" target="_blank" rel="noreferrer noopener"><strong>Bitcoin</strong></a> 与 <a href="https://ethereum.org/zh/" target="_blank" rel="noreferrer noopener"><strong>Ethereum</strong></a></td>
+<td>公共区块链及其状态，原生资产分别为 BTC、ETH</td>
+<td>交易平台给用户记的余额及平台负债</td>
+</tr>
+<tr>
+<td><a href="https://tether.to/en/supported-protocols/" target="_blank" rel="noreferrer noopener"><strong>Tether USD₮</strong></a></td>
+<td>指定网络、指定合约里的代币余额</td>
+<td>发行人储备、赎回资格及收款平台是否支持该网络</td>
+</tr>
+<tr>
+<td>钱包地址与签名</td>
+<td>特定密钥或账户规则授权了某条消息</td>
+<td>现实身份、本人是否看懂、对方有没有履约</td>
+</tr>
+<tr>
+<td>区块与交易哈希</td>
+<td>某笔交易是否被收录、执行结果和确认程度</td>
+<td>一笔交易可能对应多笔划转，还需核对具体事件与订单</td>
+</tr>
+<tr>
+<td>文件哈希</td>
+<td>手上文件与被承诺的字节是否一致</td>
+<td>文件原始来源、版权、事实真伪及今后能否取回原件</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-blockchain"><small>03</small><span>AI 改变了哪些环节</span></h2>
+<p>过去，开发者常在接入接口时选定供应商、申请密钥、谈好月结。现在，助手可能在一次任务里临时找到服务、读懂报价、申请付款。原本留给采购人员的判断时间缩短了。<strong>最值得先做的是让每笔支出都能被限制、核对和追责。</strong></p>
+<h3 id="industry-evidence"><small>3.1</small><span>按次支付和钱包权限</span></h3>
+<p><span id="agent-protocols">以 <a href="https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md" target="_blank" rel="noreferrer noopener"><strong>x402</strong></a> 为例，服务端可在 HTTP 响应里提出支付条件，客户端带付款凭证重试。</span> 接口能自动报价之后，应用仍要负责订单去重、预算、交付验收和争议处理。</p>
+<p><span id="agent-permissions">助手可以提出付款建议，独立程序应核对真正要签的内容。</span> 如果网页把收款地址换掉，程序应当拦截。<span id="token-approval">如果给合约的授权额度没有上限，提示词里的“一美元”就约束不了这份授权。</span> <span id="smart-accounts">可编程账户能按具体实现限制对象、额度和时限。</span> 任务结束，还要核对委托和可继续使用的签名。</p>
+<h3 id="section-9"><small>3.2</small><span>成本、算力和可信度</span></h3>
+<ul>
+<li><span id="agent-economics"><strong>看业务。</strong></span> 一次采购可能触发多笔转账，一次结算也可能覆盖许多请求。用去重后的付费客户、复购、退款和扣除推理成本后的收入判断业务规模。</li>
+<li><span id="ai-compute"><strong>看矿场。</strong></span> 电力接入、土地和部分机房可能复用。比特币专用矿机不能直接充当大模型训练用的 GPU 集群。还要核算供电稳定性、散热、带宽和改造成本。</li>
+<li><span id="ai-proofs"><strong>看证明。</strong></span> 能验证指定模型按给定输入运行，仍然可能得到过期运价。要复核输入来自哪里、何时采集，以及是否获准使用。</li>
+<li><span id="ai-defense"><strong>看安全。</strong></span> AI 可以辅助读合约、列测试和筛查异常。涉及升级权限、放款或改收款方时，保留独立复核和紧急暂停机制。</li>
+</ul>
+<p>证据和适用范围见<a href="09.html#industry-evidence">已上线、试点与提案的区别</a>。要复算开头的订单，可以跟着<a href="09.html#agent-budget">付款时序图与异常分支</a>逐步查账。</p>
+<h2 id="section-10"><small>04</small><span>从支付到资产，风险会落在哪里</span></h2>
+<p><span id="chain-layers">一笔交易经过钱包、执行网络、结算系统和业务平台。</span> 每一层都可能给出一条“成功”消息。判断能否交货、放款或提现时，先确认消息对应哪一步。</p>
+<ul>
+<li><span id="halving"><strong>网络奖励。</strong></span> 比特币减半影响新增区块补贴，交易费另算。矿场还要承担电力、设备和托管成本。</li>
+<li><span id="scaling"><strong>二层扩容。</strong></span> 排序器接单、数据发布、状态确认和允许退出可能相隔很久。<span id="bridges">跨链时再问一句，谁确认源链已经锁定资产，谁有权在另一边放款？</span></li>
+<li><span id="tokenized-money"><strong>资产兑付。</strong></span> 同样按美元计价，稳定币、银行存款和代币化债券的债务人、兑付条件和权利顺序各不相同。<span id="usdt">查 USDT 要先认网络和合约。</span> <span id="usdt-reports">读储备报告时还要核对报告日、核验范围与赎回资格。</span></li>
+<li><span id="regulation"><strong>经营资格。</strong></span> 把服务交给 AI 执行后，经营主体、客户所在地和实际业务仍决定适用规则。制度生效、申请受理、取得牌照和产品上线是四个不同时间点。</li>
+</ul>
+<blockquote>
+<p>涉及发币、交易平台和支付的旧截图只记录当时的产品形态。下文的订单与算例使用模拟数据。中国内地读者尤其要先核对<a href="https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml" target="_blank" rel="noreferrer noopener"><strong>银发〔2026〕42 号</strong></a>对业务和技术服务的限制。</p>
+</blockquote>
+<h2 id="faq"><small>05</small><span>常见误解速查</span></h2>
+<blockquote>
+<p>遇到“已经成功”“绝对安全”之类的结论，先把它换成可以独立检查的问题。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>常见说法</th>
+<th>更准确的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>以太坊就是交易所</td>
+<td>以太坊提供可编程账本。交易所可以使用它，也可以在内部撮合与记账</td>
+</tr>
+<tr>
+<td>过半节点同意就能转账</td>
+<td>节点先检查有效性。不同协议再按累计工作量、质押权重等规则确定历史</td>
+</tr>
+<tr>
+<td>用私钥加密就是签名</td>
+<td>签名用来核对消息和授权。加密解决保密问题，公开交易通常人人可读</td>
+</tr>
+<tr>
+<td>非对称加密一定更安全</td>
+<td>两者用途不同。安全通信常同时使用公钥技术和对称加密</td>
+</tr>
+<tr>
+<td>写入区块就永远定案</td>
+<td>新区块可能被重组。还要核对最终性、合约升级和治理规则</td>
+</tr>
+<tr>
+<td>有了哈希就能取回文件</td>
+<td>摘要能协助校验。原件仍需保存，并维护可用的访问路径</td>
+</tr>
+<tr>
+<td>跨链就是升级版的侧链</td>
+<td>侧链独立运行。跨链描述两个系统怎样互认消息，桥有自己的验证和兑付风险</td>
+</tr>
+<tr>
+<td>丢了私钥，发行总量就会减少</td>
+<td>密钥丢失影响支配能力。增发、冻结、重发和销毁另有规则</td>
+</tr>
+<tr>
+<td>冷钱包里装着币</td>
+<td>设备隔离的是密钥和签名过程。余额记录在链上</td>
+</tr>
+</tbody>
+</table></div>
+<p><span id="misdirected">转错链或迟迟没有到账时，先保存网络名称、交易标识、收款地址、合约和订单号。</span> 再查<a href="10.html#misdirected">到账与错链处理表</a>。不要把助记词、私钥或验证码发给声称可以代为找回的人。</p>
+<h2 id="modules"><small>06</small><span>按问题查专题</span></h2>
+<blockquote>
+<p>可以按顺序学习，也可以从手上的问题直接进入对应专题。每篇都保留原理、案例或核对方法。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>篇目</th>
+<th>可以查到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01.html">01 · 区块与共识</a></td>
+<td>看见交易哈希，离真正到账还有几步？</td>
+</tr>
+<tr>
+<td><a href="02.html">02 · 密码学与哈希</a></td>
+<td>钱包签名和文件指纹各能证明什么？</td>
+</tr>
+<tr>
+<td><a href="03.html">03 · 数字签名与证书</a></td>
+<td>签名有效，为什么服务仍能拒绝请求？</td>
+</tr>
+<tr>
+<td><a href="04.html">04 · 钱包与授权</a></td>
+<td>换钱包怎么恢复？断开连接还会被扣款吗？</td>
+</tr>
+<tr>
+<td><a href="05.html">05 · 数字资产与稳定币</a></td>
+<td>怎样核对 USDT、储备报告和四地监管？</td>
+</tr>
+<tr>
+<td><a href="06.html">06 · 以太坊扩容与跨链</a></td>
+<td>二层网络为什么快，退出为什么慢？</td>
+</tr>
+<tr>
+<td><a href="07.html">07 · DeFi 与交易平台</a></td>
+<td>价格怎样形成？谁在托管，什么会触发清算？</td>
+</tr>
+<tr>
+<td><a href="08.html">08 · TRON 与代币合约</a></td>
+<td>地址、带宽、能量和合约验证怎样对应？</td>
+</tr>
+<tr>
+<td><a href="09.html">09 · AI 与区块链</a></td>
+<td>代理怎样防止重付？算力和审计发生了什么变化？</td>
+</tr>
+<tr>
+<td><a href="10.html">10 · 交易排查与安全</a></td>
+<td>未到账、错链、陌生资产分别先查什么？</td>
+</tr>
+</tbody>
+</table></div>
+<p><span id="crypto-migration">想继续跟踪钱包长期兼容性，可读<a href="02.html#crypto-migration">密码标准与迁移</a>。</span> 协议发布新标准后，还要看节点、钱包和托管平台如何支持已有账户。</p>
+<h2 id="ai-decisions"><small>07</small><span>什么时候值得用区块链</span></h2>
+<p>回到一美元订单。如果同一家公司管理采购、收款、交付和退款，数据库、权限系统和签名日志通常就够了。如果采购方、数据商和支付服务互相独立，又都需要复核同一笔结算，就有理由评估共享账本。运价原文和客户信息可以留在链下，只共享对账必需的记录。</p>
+<p>做决定前，试着演练一次<strong>付了钱却没拿到合格数据</strong>。谁能发现，谁负责补交，谁能退款，多久能结清？把这四个问题回答清楚，才知道区块链在产品里具体解决了什么。</p>
+<details>
+<summary>延伸阅读 · 监管文件、支付规范与原版演示</summary>
+<ul>
+<li><a href="https://www.fatf-gafi.org/en/topics/virtual-assets.html" target="_blank" rel="noreferrer noopener"><strong>FATF Virtual Assets</strong></a></li>
+<li><a href="https://eur-lex.europa.eu/EN/legal-content/summary/european-crypto-assets-regulation-mica.html" target="_blank" rel="noreferrer noopener"><strong>欧盟 MiCA</strong></a></li>
+<li><a href="https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml" target="_blank" rel="noreferrer noopener"><strong>中国人民银行等八部门关于进一步防范和处置虚拟货币等相关风险的通知</strong></a></li>
+<li><a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/ifc/stablecoin-issuers/Guideline_on_supervision_of_licensed_stablecoin_issuers_eng.pdf" target="_blank" rel="noreferrer noopener"><strong>香港金管局持牌稳定币发行人监管指引</strong></a></li>
+<li><a href="https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md" target="_blank" rel="noreferrer noopener"><strong>x402 v2 协议规范</strong></a></li>
+<li><a href="https://dragonir.github.io/3d/#/earth" target="_blank" rel="noreferrer noopener"><strong>原版三维地球演示</strong></a></li>
+</ul>
+</details>
+</article>
+    <div id="bottom" class="pager">
+    <a href="01.html">区块与共识 →</a></div>
+    <footer>JobsDocs　·　区块链学习手册<a href="#start">回到篇首 ↑</a></footer>
+  </main>
+  <aside class="outline"><nav aria-label="本篇目录"><h3>本篇目录</h3><a href="#前言摘要">花一美元买运价，怎样才算完成订单</a><a href="#infrastructure">链上账本记录了什么</a><a href="#ai-blockchain">AI 改变了哪些环节</a><a href="#section-10">从支付到资产，风险会落在哪里</a><a href="#faq">常见误解速查</a><a href="#modules">按问题查专题</a><a href="#ai-decisions">什么时候值得用区块链</a></nav></aside>
+</div>
+<dialog id="finder" aria-label="搜索全书"><form method="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索概念、协议和案例" aria-label="搜索内容"><button>关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="drawer" aria-label="阅读目录"><form method="dialog"><strong>阅读目录</strong><button>关闭</button></form><nav class="outline"><a href="#前言摘要">花一美元买运价，怎样才算完成订单</a><a href="#infrastructure">链上账本记录了什么</a><a href="#ai-blockchain">AI 改变了哪些环节</a><a href="#section-10">从支付到资产，风险会落在哪里</a><a href="#faq">常见误解速查</a><a href="#modules">按问题查专题</a><a href="#ai-decisions">什么时候值得用区块链</a></nav><nav class="chapters"><h3>导读</h3>
+    <a href="index.html" aria-current="page"><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></dialog>
+</body></html>

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRON 与代币合约 · JobsDocs</title><meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="reader.css">
+<script defer src="search.js"></script><script defer src="reader.js"></script>
+</head><body>
+<a class="skip" href="#start">跳转到正文</a>
+<header><div class="wide bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="mark.svg" alt="">JobsDocs</a>
+  <span class="divider">/</span><a class="book" href="index.html">区块链</a>
+  <div class="spacer"></div><a class="ai" href="09.html">AI 与区块链</a>
+  <button id="search" aria-label="搜索全书"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索全书</span><kbd>⌘ K</kbd></button>
+  <button id="menu" aria-label="打开目录">目录</button>
+</div><div id="meter"></div></header>
+
+<div class="wide layout" id="start">
+  <aside class="chapters"><nav aria-label="专题目录"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" aria-current="page"><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></aside>
+  <main>
+    <div class="meta">专题 08　 /　 约 11 分钟</div>
+    <h1>TRON 与代币合约</h1>
+    <article><p>转出 TRX 和转出 TRC-20 代币，看起来只差一个币种，背后调用的规则和消耗的资源却不同。本文保留部署、查询和验证的早期截图，按阶段展开即可查看。</p>
+<h2 id="section-1"><small>01</small><span>TRON 网络与 TRX</span></h2>
+<p><a href="https://www.tron.network/trx/" target="_blank" rel="noreferrer noopener"><strong>TRON</strong></a>（波场）是网络，TRX（波场币）是它的原生资产。早期 TRX 以 ERC-20 代币的形式发行在以太坊上。TRON 主网于 2018 年 5 月上线，原有代币随后迁移为主网 TRX。</p>
+<p>TRON 采用委托权益证明（DPoS），由投票选出的 <a href="https://developers.tron.network/docs/super-representatives" target="_blank" rel="noreferrer noopener"><strong>27 名超级代表</strong></a>（Super Representatives，SR）轮流出块。作为对照，比特币采用工作量证明（PoW），以太坊采用权益证明（PoS）。</p>
+<h3 id="section-2"><small>1.1</small><span>为什么转 TRX 和转 TRC-20 的费用不同</span></h3>
+<p>转 TRX 通常只需要记录交易。转 TRC-20 代币还要执行合约代码，费用估算需要多看一项计算资源。根据<a href="https://developers.tron.network/docs/resource-model" target="_blank" rel="noreferrer noopener"><strong>资源模型</strong></a>，可分开核对这三项。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>计量对象</th>
+<th>主要来源和用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带宽（Bandwidth）</td>
+<td>交易占用的字节数</td>
+<td>免费额度、质押或接受委托。普通 TRX 和 TRC-10 转账都会消耗带宽</td>
+</tr>
+<tr>
+<td>能量（Energy）</td>
+<td>虚拟机执行智能合约的计算量</td>
+<td>质押或接受委托。调用 TRC-20 合约转账时还要估算能量消耗</td>
+</tr>
+<tr>
+<td>投票权（TRON Power）</td>
+<td>参与网络治理的权重</td>
+<td>质押 TRX 后获得，用于投票选举超级代表</td>
+</tr>
+</tbody>
+</table></div>
+<p>带宽或能量不足时，网络可能燃烧 TRX 来支付费用。估算时要看调用内容、账户可用资源和当前网络参数。账户里预留固定数量的 TRX 无法保证每次交易都成功。</p>
+<p><a href="https://developers.tron.network/docs/unstaking" target="_blank" rel="noreferrer noopener"><strong>Stake 2.0 解除质押</strong></a>后，资金要经过等待期才可取回。文档列出的主网等待期为 14 天，旧界面里的三天规则不适用。网络参数可以更改，接入时可查询 <code>wallet/getchainparameters</code> 返回的 <code>getUnfreezeDelayDays</code>。</p>
+<h3 id="section-3"><small>1.2</small><span>谁记录资产余额</span></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>谁管理余额</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主网币（Mainnet Coin）</td>
+<td>区块链协议直接管理</td>
+<td>以太坊的 ETH、比特币的 BTC、TRON 的 TRX</td>
+</tr>
+<tr>
+<td>代币（Token）</td>
+<td>宿主网络上的代币合约或专用发行机制管理</td>
+<td>TRON 的 TRC-10 由协议支持，TRC-20 通过智能合约实现</td>
+</tr>
+</tbody>
+</table></div>
+<p>原笔记列举的主网币包括 <a href="https://ethereum.org/zh/" target="_blank" rel="noreferrer noopener"><strong>ETH</strong></a>、<a href="https://bitcoin.org/en/" target="_blank" rel="noreferrer noopener"><strong>BTC</strong></a>、<a href="https://cosmos.network/" target="_blank" rel="noreferrer noopener"><strong>ATOM</strong></a>、<a href="https://eosnetwork.com/" target="_blank" rel="noreferrer noopener"><strong>EOS</strong></a>、<a href="https://tron.network/" target="_blank" rel="noreferrer noopener"><strong>TRX</strong></a>、<a href="https://nervos.org/" target="_blank" rel="noreferrer noopener"><strong>CKB</strong></a>、<a href="https://bitcoincash.org/" target="_blank" rel="noreferrer noopener"><strong>BCH</strong></a>、<a href="https://litecoin.org/" target="_blank" rel="noreferrer noopener"><strong>LTC</strong></a>、<a href="https://kusama.network/" target="_blank" rel="noreferrer noopener"><strong>KSM</strong></a>、<a href="https://polkadot.network/" target="_blank" rel="noreferrer noopener"><strong>DOT</strong></a>、<a href="https://filecoin.io/" target="_blank" rel="noreferrer noopener"><strong>FIL</strong></a>、<a href="https://tezos.com/" target="_blank" rel="noreferrer noopener"><strong>XTZ</strong></a> 等。</p>
+<p>钱包负责读取余额、构造交易和调用签名器。一个钱包可以支持多条链，某一代币也可以有专用钱包。要确认收款平台是否入账，还需查它支持的网络、资产和合约地址。</p>
+<p><img src="./assets/c52564204f90600293bd1579edbbfe27fc470e25_2_690x388.png" alt="主网与代币的关系，以及 USDT 在不同网络上的费用示意" loading="lazy"></p>
+<p>旧图把主网比作房东、代币比作房客，可以用来理解为什么同名 USDT 在不同网络上的费用不同。图里的 Omni 仅供回顾历史。发行人认可哪些合约、目标平台接受哪些网络，要分别查证，详见<a href="05.html#usdt">发行网络核对</a>。</p>
+<p>不同网络可能使用不同的地址格式，也可能都接受同一个 <code>0x</code> 字符串。格式检查通过无法保证资产可以跨链到账。</p>
+<h2 id="section-4"><small>02</small><span>TRON 账户与地址</span></h2>
+<h3 id="section-5"><small>2.1</small><span>谁能发起操作</span></h3>
+<p><a href="https://developers.tron.network/docs/account" target="_blank" rel="noreferrer noopener"><strong>TRON 账户文档</strong></a>用地址标识账户。两类账户都能接收、持有和发送 TRX 或代币，也可以与其他合约交互。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>账户类型</th>
+<th>控制方式</th>
+<th>典型操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通账户（外部账户）</td>
+<td>默认由对应私钥签名。设置多签后，签名者与权重必须满足所选权限的门槛</td>
+<td>个人钱包或托管平台发起转账、部署或调用合约、注册候选人和投票</td>
+</tr>
+<tr>
+<td>合约账户</td>
+<td>没有对应私钥，由部署的代码和访问规则控制</td>
+<td>执行代币转账逻辑、维护业务状态、调用其他合约</td>
+</tr>
+</tbody>
+</table></div>
+<p>查看一个账户时，TRX、TRC-10 等余额说明它持有什么资产，带宽与能量说明它还能用多少资源，权限配置则决定哪些签名可以授权交易。</p>
+<h3 id="section-6"><small>2.2</small><span>同一个地址的两种写法</span></h3>
+<p>TRON 外部账户采用与以太坊相同的 secp256k1 曲线和 ECDSA 签名算法。钱包随机生成 32 字节私钥，写成十六进制是 64 个字符，再由私钥导出公钥。</p>
+<ul>
+<li><strong>Hex</strong>。对未压缩公钥的 64 字节坐标 <code>X || Y</code> 做 Keccak-256 哈希。若公钥以 <code>04</code> 开头且长 65 字节，先去掉该前缀。取哈希最后 20 字节，在前面加一个字节 <code>0x41</code>，得到 21 字节的 TRON 地址。相同公钥派生的以太坊地址与其后 20 字节一致。</li>
+<li><strong>Base58Check</strong>。把这 21 字节按 Base58Check 编码，得到以 <code>T</code> 开头、长 34 个字符的地址。钱包、交易所与区块浏览器常用这种写法。</li>
+</ul>
+<p>下面是 TronWeb 的交互记录。<code>&gt;</code> 表示返回值，两次转换都在本地进行，不会转移资产。</p>
+<div class="sample"><pre><code class="language-javascript">TronWeb.address.toHex("TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL")
+&gt; "418840E6C55B9ADA326D211D818C34A994AECED808"
+
+TronWeb.address.fromHex("418840E6C55B9ADA326D211D818C34A994AECED808")
+&gt; "TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL"
+</code></pre></div>
+<h3 id="section-7"><small>2.3</small><span>生成地址和激活账户</span></h3>
+<p>命令行钱包 <code>wallet-cli</code>、TronWeb SDK 和钱包应用都可以在本地生成密钥与地址。网络要等到激活后才会建立对应账户，这时才能通过账户查询接口或区块浏览器查到。</p>
+<blockquote>真实私钥和助记词不得出现在日志、截图、源代码或 AI 对话中。</blockquote>
+
+<p>常见的激活方式有三种。</p>
+<ul>
+<li>已激活账户向新地址转入 TRX 或 TRC-10 代币。</li>
+<li>已激活账户调用 Java-Tron 的 <code>wallet/createaccount</code> 接口构造交易，再签名并广播。</li>
+<li>智能合约向新地址转入 TRX 或 TRC-10 代币，触发账户创建。</li>
+</ul>
+<p>不同路径消耗的带宽、能量和额外费用可能不同。以目标网络当前参数为准，旧截图中的费用仅供参考。</p>
+<h3 id="section-8"><small>2.4</small><span>合约地址从哪里来</span></h3>
+<p>通过部署交易创建合约时，TRON 根据交易 ID 和部署者地址计算合约账户地址。它也能写成 Hex 或 Base58Check，所以仅凭地址外观无法区分普通账户和合约账户。</p>
+<div class="sample"><pre><code class="language-text">Base58: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t
+Hex: 41A614F803B6FD780986A42C78EC9C7F77E6DED13C
+</code></pre></div>
+<h2 id="section-9"><small>03</small><span>通证与合约设计</span></h2>
+<h3 id="section-10"><small>3.1</small><span>通证代表什么</span></h3>
+<p>通证是记录在链上的凭证。网络共识确定记录顺序，合约或协议定义发行、转移和使用规则，账户持有人在权限范围内通过签名发起操作。通证可以用于支付、交易、价值储存、激励、治理、访问控制和权益登记。价格可能涨跌，链下权利还要看发行条款和法律关系。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>观察角度</th>
+<th>判断方法</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同质通证（Fungible Token）</td>
+<td>同一合约内等量单位通常可互换</td>
+<td>ERC-20、TRC-20 标准下的代币，如 UNI、USDT</td>
+</tr>
+<tr>
+<td>非同质通证（NFT）</td>
+<td>在同一合约内用不同编号标识具体对象</td>
+<td>ERC-721、TRC-721 表示的艺术品凭证、游戏道具</td>
+</tr>
+<tr>
+<td>声望或荣誉通证</td>
+<td>记录信用、贡献或用户行为，未必允许交易</td>
+<td>DAO 的贡献积分和投票权重</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两行按能否互换来分，最后一行按用途来分。例如，社区可以用一枚不可转让的 NFT 记录成员荣誉。</p>
+<h3 id="section-11"><small>3.2</small><span>从需求到测试</span></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>要回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标与供给</td>
+<td>谁使用、有什么用途、需要哪类资产？初始供应量、发行上限和后续供给机制如何确定？</td>
+</tr>
+<tr>
+<td>团队与职责</td>
+<td>谁开发、谁独立复核安全、谁管理权限、谁对外说明产品与风险？</td>
+</tr>
+<tr>
+<td>网络选择</td>
+<td>是自建类似比特币的独立网络，还是用以太坊、EOS、Stellar 等已有平台？在宿主网络发行普通代币可沿用其共识，无需自建挖矿算法</td>
+</tr>
+<tr>
+<td>合约规则</td>
+<td>确认名称、符号、精度、初始供应、增发、销毁、暂停、升级和管理员交接条件</td>
+</tr>
+<tr>
+<td>验收</td>
+<td>核对正常转账、越权增发被拒、暂停与恢复、总量守恒关系和管理员交接。AI 生成的合约同样需要独立测试和复核</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，测试管理员交接时，除了验证新管理员能执行允许的操作，还要验证旧管理员失去原权限，并检查其他角色或升级入口是否还能绕过限制。</p>
+<h2 id="section-12"><small>04</small><span>TRC-20 合约部署与验证的历史截图</span></h2>
+<blockquote>
+<p>中国内地严禁代币发行融资等业务，先查<a href="05.html#regulation">监管边界</a>。部署合约、ICO、私募、空投、上市交易和宣传营销各有适用条件，技术部署不授予业务资格。下文仅用于理解早期工具之间的分工，旧版界面、费用、插件和编译参数均未按现行环境复测。实验仅限隔离测试网络和无价值测试资产，切勿导入真实助记词。</p>
+</blockquote>
+<p>旧稿参考了 <a href="https://www.youtube.com/watch?v=x2ZRyloHyG8" target="_blank" rel="noreferrer noopener"><strong>YouTube 发币教学（2021）</strong></a>、<a href="https://cn.developers.Tron.network/docs/issuing-Trc20-tokens-tutorial" target="_blank" rel="noreferrer noopener"><strong>TRC-20 代币教程</strong></a>、<a href="https://imtoken.fans/t/topic/38625" target="_blank" rel="noreferrer noopener"><strong>波场转账的能量和带宽</strong></a>以及<a href="https://imtoken.fans/t/topic/24171" target="_blank" rel="noreferrer noopener"><strong>提币到钱包的示例</strong></a>。对照当前工具时，可查 <a href="https://developers.tron.network/docs/issuing-trc20-tokens-tutorial" target="_blank" rel="noreferrer noopener"><strong>TRON 开发文档</strong></a>。</p>
+<h3 id="section-13"><small>4.1</small><span>准备测试账户和合约</span></h3>
+<p>旧例使用 <a href="https://chrome.google.com/webstore/detail/Tronlink/ibnejdfjmmkpcnlpebklmnkoeoihofec" target="_blank" rel="noreferrer noopener"><strong>TronLink 浏览器插件</strong></a>。先核对测试网络、部署账户、测试资产与资源预算，旧图中的固定储备金额仅代表当时的示例。</p>
+<details>
+<summary>查看测试账户与代币参数（2 张图）</summary>
+<p><img src="./assets/737f8d4-_1.png" alt="旧版 TronLink 账户与资源" loading="lazy"></p>
+<p>在 <a href="https://github.com/Tron-Developer-Hub/Trc20-Contract-Template/blob/main/Token.sol" target="_blank" rel="noreferrer noopener"><strong>TRC-20 合约模板</strong></a>的 <code>Token.sol</code> 中定义代币名称、符号、精度和发行量。</p>
+<p><img src="./assets/1bc4813-_1.png" alt="Token.sol 中的代币参数" loading="lazy"></p>
+</details>
+<h3 id="section-14"><small>4.2</small><span>编译和部署</span></h3>
+<p>旧例在 <a href="https://Tronscan.io/#/contracts/contract-compiler" target="_blank" rel="noreferrer noopener"><strong>TRONSCAN 合约编译器</strong></a>中连接钱包、上传源码并编译。编译成功后才进入部署环节。部署交易需要签名并消耗资源，提交前要逐项核对网络、账户、构造参数、权限和费用上限，发现不符就取消。</p>
+<details>
+<summary>查看连接钱包、上传代码与编译结果（5 张图）</summary>
+<p>先连接测试钱包，再上传合约源码。</p>
+<p><img src="./assets/4c554f2-_1.png" alt="TRONSCAN 连接钱包" loading="lazy"></p>
+<p><img src="./assets/8122f8f-_1.png" alt="上传合约代码" loading="lazy"></p>
+<p>旧例选用编译器 <code>0.5.10</code>。核对编译选项后执行编译，最后一张图显示成功提示。</p>
+<p><img src="./assets/2ff3f2a-_1.png" alt="旧例选择编译器版本" loading="lazy"></p>
+<p><img src="./assets/332b86d-_1.png" alt="编译合约" loading="lazy"></p>
+<p><img src="./assets/ec4624c-_1.png" alt="编译成功提示" loading="lazy"></p>
+</details>
+<details>
+<summary>查看主合约选择、部署签名与合约地址（4 张图）</summary>
+<p>此模板的主合约名为 <code>Token</code>。同一组源码可能生成多个编译产物，需要确认选中的是要部署的主合约。</p>
+<p><img src="./assets/d49d23a-_1.png" alt="选择 Token 主合约" loading="lazy"></p>
+<p><img src="./assets/e504a86-_1.png" alt="确认部署设置" loading="lazy"></p>
+<p><img src="./assets/1a0c08f-_1.png" alt="钱包请求部署签名" loading="lazy"></p>
+<p>部署成功后，记录所在网络与合约地址。后续录入、添加到钱包和源码验证都要用到它们。</p>
+<p><img src="./assets/52fa591-_1.png" alt="部署成功后返回合约地址" loading="lazy"></p>
+</details>
+<h3 id="section-15"><small>4.3</small><span>录入通证资料</span></h3>
+<p><a href="https://Tronscan.org/#/tokens/create/Type" target="_blank" rel="noreferrer noopener"><strong>TRONSCAN 通证录入</strong></a>为浏览器补充展示资料。合约已经在部署时创建，录入资料不会再发行一份代币。</p>
+<details>
+<summary>查看选择通证类型、核对资料与签名（3 张图，已略去联系方式）</summary>
+<p>旧版流程要求使用部署者地址登录，选择 TRC-20 类型并确认。</p>
+<p><img src="./assets/5f0ae94-4.png" alt="选择 TRC-20 通证类型" loading="lazy"></p>
+<p>填写基本信息、合约信息和社交资料。<code>*</code> 表示必填，名称、符号和精度等应与合约一致。</p>
+
+<p>进入下一步，复核通证信息。</p>
+
+<p>旧版提交页使用 Google 人机验证，显示 <code>I’m not a robot</code>。中国内地的网络环境可能影响这一步，旧教程提到的 VPN 仅是当时的访问背景。</p>
+<p><img src="./assets/134f15d-7.png" alt="旧版人机验证与提交界面" loading="lazy"></p>
+<p>提交后出现确认提示，随后由 TronLink 显示签名请求。核对请求内容与预期一致后，旧例完成签名并收到录入成功提示。</p>
+
+<p><img src="./assets/3806489-9.png" alt="通证资料录入成功" loading="lazy"></p>
+</details>
+<h3 id="section-16"><small>4.4</small><span>在钱包和浏览器中查看代币</span></h3>
+<p>TronLink 根据合约地址读取代币信息，TRONSCAN 还需要时间建立索引。旧图里的网络选项和等待时间只对应当时的环境。</p>
+<details>
+<summary>查看钱包资产列表和浏览器合约主页（2 张图）</summary>
+<p>在资产管理页的「添加通证」输入框中填写部署得到的合约地址，核对匹配的代币并打开显示开关。之后可在测试钱包中检查余额和转账功能。</p>
+<p><img src="./assets/796de5d-1597732674429.jpg" alt="TronLink 按合约地址添加通证" loading="lazy"></p>
+<p>还可以用同一地址在 TRONSCAN 搜索合约主页。</p>
+<p><img src="./assets/8a6b22d-_1.png" alt="TRONSCAN 合约主页" loading="lazy"></p>
+</details>
+<h3 id="section-17"><small>4.5</small><span>验证公开源码</span></h3>
+<p><a href="https://Tronscan.org/#/contracts/verify" target="_blank" rel="noreferrer noopener"><strong>TRONSCAN 源码验证</strong></a>用公开源码和指定编译参数重建编译结果，再与实际部署的合约比对。旧例参数仅供读图，其他部署需要使用各自的构建记录。</p>
+<details>
+<summary>查看编译参数、文件上传与验证结果（3 张图）</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>旧例填写内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合约地址</td>
+<td>部署成功时记录的地址</td>
+</tr>
+<tr>
+<td>主合约名称</td>
+<td><code>Token</code></td>
+</tr>
+<tr>
+<td>编译器版本</td>
+<td><code>0.5.10</code></td>
+</tr>
+<tr>
+<td>License</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>启用优化 / Runs</td>
+<td><code>yes</code> / <code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="./assets/acce6ae-1.png" alt="验证页的合约和编译设置" loading="lazy"></p>
+<p>上传合约文件，完成同样的人机验证，再选择「验证并发布」。</p>
+<p><img src="./assets/654121d-2.png" alt="上传合约文件并提交验证" loading="lazy"></p>
+<p>验证成功后跳转到合约详情页，显示验证结果。</p>
+<p><img src="./assets/41dcaf8-3.png" alt="合约详情页的源码验证标记" loading="lazy"></p>
+</details>
+<p><strong>浏览器收录、钱包显示、源码匹配和独立审计回答四个不同的问题。</strong> 即使源码匹配，也要核对实际部署地址，审查谁能增发、暂停、修改管理员和升级合约。</p>
+<h2 id="section-18"><small>05</small><span>超级代表的选举与运营</span></h2>
+<blockquote>
+<p>结合<a href="https://developers.tron.network/docs/super-representatives" target="_blank" rel="noreferrer noopener"><strong>超级代表文档</strong></a>和<a href="https://developers.tron.network/docs/reward-calculation" target="_blank" rel="noreferrer noopener"><strong>奖励计算规则</strong></a>，区分参选资格、得票排名、实际出块和收益分配。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>需要做什么</th>
+<th>怎样核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>搭建节点</td>
+<td>部署并同步 <a href="https://github.com/tronprotocol/java-tron" target="_blank" rel="noreferrer noopener"><strong>Java-Tron 节点</strong></a>，配置出块、签名密钥保护和故障切换</td>
+<td>检查同步状态与备用节点切换能力</td>
+</tr>
+<tr>
+<td>注册候选人</td>
+<td>准备账户，按当期网络参数核算费用并提交候选人注册交易</td>
+<td>查链上注册结果，仅提交宣传资料无法获得候选资格</td>
+</tr>
+<tr>
+<td>争取选票</td>
+<td>通过社区和媒体说明运营计划，公示佣金和奖励分配比例</td>
+<td>依据 <a href="https://developers.tron.network/docs/concensus" target="_blank" rel="noreferrer noopener"><strong>DPoS 机制</strong></a>在维护周期核对排名，票数门槛随选举变化</td>
+</tr>
+<tr>
+<td>参与出块</td>
+<td>得票前 27 名轮流出块，持续监测节点掉线、同步延迟与漏块</td>
+<td>分开记录得票变化和实际出块数，跟踪官方版本并验证兼容性后更新</td>
+</tr>
+<tr>
+<td>管理收益</td>
+<td>分别核算出块奖励、投票奖励、佣金和投票人所得</td>
+<td>按协议与公示比例对账，用户燃烧的 TRX 不能全部计作出块者收入</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <div id="bottom" class="pager"><a href="07.html">← DeFi 与交易平台</a>
+    <a href="09.html">AI 与区块链 →</a></div>
+    <footer>JobsDocs　·　区块链学习手册<a href="#start">回到篇首 ↑</a></footer>
+  </main>
+  <aside class="outline"><nav aria-label="本篇目录"><h3>本篇目录</h3><a href="#section-1">TRON 网络与 TRX</a><a href="#section-4">TRON 账户与地址</a><a href="#section-9">通证与合约设计</a><a href="#section-12">TRC-20 合约部署与验证的历史截图</a><a href="#section-18">超级代表的选举与运营</a></nav></aside>
+</div>
+<dialog id="finder" aria-label="搜索全书"><form method="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索概念、协议和案例" aria-label="搜索内容"><button>关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="drawer" aria-label="阅读目录"><form method="dialog"><strong>阅读目录</strong><button>关闭</button></form><nav class="outline"><a href="#section-1">TRON 网络与 TRX</a><a href="#section-4">TRON 账户与地址</a><a href="#section-9">通证与合约设计</a><a href="#section-12">TRC-20 合约部署与验证的历史截图</a><a href="#section-18">超级代表的选举与运营</a></nav><nav class="chapters"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" aria-current="page"><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></dialog>
+</body></html>

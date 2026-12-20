@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>以太坊扩容与跨链 · JobsDocs</title><meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="reader.css">
+<script defer src="search.js"></script><script defer src="reader.js"></script>
+</head><body>
+<a class="skip" href="#start">跳转到正文</a>
+<header><div class="wide bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="mark.svg" alt="">JobsDocs</a>
+  <span class="divider">/</span><a class="book" href="index.html">区块链</a>
+  <div class="spacer"></div><a class="ai" href="09.html">AI 与区块链</a>
+  <button id="search" aria-label="搜索全书"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索全书</span><kbd>⌘ K</kbd></button>
+  <button id="menu" aria-label="打开目录">目录</button>
+</div><div id="meter"></div></header>
+
+<div class="wide layout" id="start">
+  <aside class="chapters"><nav aria-label="专题目录"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" aria-current="page"><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></aside>
+  <main>
+    <div class="meta">专题 06　 /　 约 6 分钟</div>
+    <h1>以太坊扩容与跨链</h1>
+    <article><p>同一笔转账，钱包可能已经显示成功，跨链桥却仍在等待。沿着执行、数据发布和结算三个环节，看看时间差和费用从哪里来。</p>
+<h2 id="chain-layers"><small>01</small><span>六层模型中的分工</span></h2>
+<blockquote>
+<p>从一笔交易出发，可以逐层检查谁执行、谁验证、谁保存数据。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>它回答的问题</th>
+<th>常见实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>密码学层</td>
+<td>谁授权了操作、数据是否被篡改</td>
+<td>哈希、数字签名、Merkle Tree、承诺、零知识证明</td>
+</tr>
+<tr>
+<td>数据可用性层</td>
+<td>验证者能否取得重建状态所需的数据</td>
+<td>L1 区块数据、Blob、专用 DA 网络</td>
+</tr>
+<tr>
+<td>共识层</td>
+<td>节点如何同意区块顺序与最终性</td>
+<td>PoW、PoS、BFT 类协议</td>
+</tr>
+<tr>
+<td>执行层</td>
+<td>一笔交易怎样改变状态</td>
+<td>UTXO、EVM、WASM、并行执行环境</td>
+</tr>
+<tr>
+<td>结算层</td>
+<td>欺诈或争议最终在哪里裁决</td>
+<td>L1 验证、欺诈证明、有效性证明</td>
+</tr>
+<tr>
+<td>应用层</td>
+<td>用户实际使用什么</td>
+<td>钱包、DEX、借贷、稳定币、NFT、身份和供应链应用</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一笔交易可以由不同网络分别负责执行、数据发布与结算。要判断它的安全性，就要逐层核对这些职责落在谁手里。</p>
+<h2 id="evm"><small>02</small><span>以太坊如何执行合约</span></h2>
+<p><a href="https://ethereum.org/zh/" target="_blank" rel="noreferrer noopener"><strong>以太坊</strong></a>让不同应用在同一个执行环境中共享状态，可以把发行资产、交易和借贷等逻辑组合进一次调用。开发者可以用 <a href="https://soliditylang.org/" target="_blank" rel="noreferrer noopener"><strong>Solidity</strong></a> 编写智能合约，构建去中心化应用（DApp），包括开放金融、NFT 和 DAO。节点按同一套以太坊虚拟机（EVM）规则执行交易，再通过权益证明协调对区块历史的选择。</p>
+<p>公开状态便于独立复核，也会暴露交易关系。前端、远程节点、预言机与升级权限仍可能由少数主体控制。</p>
+<h3 id="gas"><small>2.1</small><span>用一笔转账算清 Gas</span></h3>
+<p>计算和写入存储都会占用网络资源。Gas 上限限定本次执行能消耗的资源，避免合约无限执行。<a href="https://ethereum.org/developers/docs/gas/" target="_blank" rel="noreferrer noopener"><strong>Gas 与手续费</strong></a>要分开。Gas 是计算工作量的单位，普通交易的执行费等于实际用量乘以有效单价。基础费被销毁，优先费归区块的费用接收方。</p>
+<p>例如，普通 ETH 转账用了 21,000 Gas。假设基础费为 10 gwei，优先费为 1 gwei，这笔转账的执行费就是 <strong>21,000 × (10 + 1) = 231,000 gwei = 0.000231 ETH</strong>。</p>
+<p>已上链但执行失败的交易仍可能支付费用。代付只改变谁承担成本。Blob 交易及不同 L2 还要单看数据费用。</p>
+<h3 id="section-4"><small>2.2</small><span>从执行分片到数据可用性</span></h3>
+<p>旧版“以太坊 2.0”材料常把网络画成多条各自执行合约的分片链，由主链协调每个分片的验证者、状态和跨分片消息。这套设想可以帮助理解并行执行和跨分片通信的难点。</p>
+<p>今天读主网资料，要区分<strong>谁执行合约、谁发布数据、谁验证结果</strong>。Blob 为批次数据提供空间，PeerDAS 用采样检查可用性，Rollup 另行处理执行与证明。三者的分工参见<a href="#scaling">主网和二层扩容</a>。</p>
+<h2 id="scaling"><small>03</small><span>主网与二层网络怎样扩容</span></h2>
+<p>过去讲 Rollup 时，常把主网（L1）画成只管结算的底座。对照以太坊基金会的<a href="https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026" target="_blank" rel="noreferrer noopener"><strong>2026 年协议重点</strong></a>和<a href="https://blog.ethereum.org/2026/03/23/l1-l2-ethereum" target="_blank" rel="noreferrer noopener"><strong>3 月的 L1、L2 分工讨论</strong></a>，主网也在扩大直接执行交易的能力。二层网络（L2）除降低费用外，还可以提供专用执行环境、隐私和不同排序规则。这是发展方向，具体能力要逐个项目核验。</p>
+<pre class="mermaid"><code class="language-mermaid">flowchart TB
+    U[用户与钱包] --&gt; E[L1 直接执行交易]
+    E --&gt; F[L1 共识与最终性]
+    U --&gt; L2[L2 排序和执行]
+    L2 --&gt; D[批量数据发布到 L1]
+    L2 --&gt; S[向 L1 提交状态承诺]
+    S --&gt; V[有效性证明或争议处理]
+    D --&gt; F
+    V --&gt; F
+</code></pre>
+<p>以 L2 收款为例，排序器返回成功、批次数据可查、状态承诺通过验证、资金可走原生桥退出，可能发生在四个不同时间。收小额查询费和放行大额提现时，先分别写明业务愿意等到哪个阶段。</p>
+<ul>
+<li>Optimistic Rollup 默认接受结果，在挑战期内依赖欺诈证明纠错。</li>
+<li>ZK / Validity Rollup 提交有效性证明，让 L1 验证计算正确性。</li>
+<li>侧链用自己的验证者和共识，安全边界不同，不能因为“连接以太坊”就等同继承以太坊安全性。</li>
+<li>Validium 把数据放到链下，可降低成本，但增加数据不可用的信任假设。</li>
+</ul>
+<h3 id="section-6"><small>3.1</small><span>主网进度与测试计划</span></h3>
+<ul>
+<li><strong>已启用。</strong> <a href="https://eips.ethereum.org/EIPS/eip-4844" target="_blank" rel="noreferrer noopener"><strong>EIP-4844</strong></a> 引入 Blob 数据空间，适合发布批次数据，有保存期限。需要多年后重放账目的团队要另做归档。<a href="https://ethereum.org/roadmap/fusaka/" target="_blank" rel="noreferrer noopener"><strong>Fusaka</strong></a> 于 2025-12-03 在主网上线，PeerDAS 让节点通过采样检查数据可用性。</li>
+<li><strong>测试与计划。</strong> <a href="https://ethereum.org/roadmap/glamsterdam/" target="_blank" rel="noreferrer noopener"><strong>Glamsterdam 路线页</strong></a>记录了 2026-10-06 的 Sepolia 测试网升级。页面列出的主网日期 <strong>2027-01-26 仍为暂定</strong>。测试网的 Gas 上限不能用于估算主网生产容量。</li>
+</ul>
+<h2 id="section-7"><small>04</small><span>零知识证明可以证明哪些事</span></h2>
+<p>证明者可以让验证者相信某个命题成立，同时保留部分输入的隐私。</p>
+<ul>
+<li><strong>扩容</strong>。把大量链下计算压缩为可快速验证的证明。</li>
+<li><strong>隐私</strong>。只披露是否满足条件，保留身份或具体数值。</li>
+<li><strong>可验证计算</strong>。证明某段程序按既定规则执行。</li>
+</ul>
+<p>零知识系统仍需关注可信设置、证明系统漏洞、约束电路是否正确、数据可用性和生成证明的成本。使用了 ZK 并不自动意味着整个应用匿名、安全或合规。</p>
+<p>把证明用在 AI 服务中时，可对照<a href="09.html#ai-proofs">付款隐私与推理验证</a>逐项检查证明覆盖了哪些输入与输出。</p>
+<h2 id="bridges"><small>05</small><span>侧链和跨链桥的信任条件</span></h2>
+<p>侧链可以分担交易处理，也可以试验主链难以直接引入的功能。跨链解决的是不同账本之间的互操作问题。公证、中继、分布式密钥管理与哈希锁定分别用于不同的设计。</p>
+<h3 id="section-9"><small>5.1</small><span>双向锚定如何运作</span></h3>
+<p>以 BTC 映射资产为例。用户把 BTC 锁在主链，侧链根据已验证的锁定记录释放对应资产。返回时，侧链先锁定或销毁映射资产，主链再按证明释放 BTC。实际能否按 1∶1 兑回，取决于单一托管人、联盟或验证协议是否可靠，退出通道是否可用。</p>
+<h3 id="section-10"><small>5.2</small><span>谁能确认源链操作，谁能在目标链放款</span></h3>
+<blockquote>
+<p>有的桥验证源链记录后在目标链铸造资产，也有流动性提供者先行兑付。两种做法承担的风险不同。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>桥模型</th>
+<th>主要信任对象</th>
+<th>典型风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多签 / 联盟桥</td>
+<td>签名人集合</td>
+<td>密钥泄露、成员串谋</td>
+</tr>
+<tr>
+<td>轻客户端桥</td>
+<td>对方链共识与验证代码</td>
+<td>实现漏洞、验证成本</td>
+</tr>
+<tr>
+<td>乐观验证桥</td>
+<td>观察者和挑战窗口</td>
+<td>无人挑战、延迟</td>
+</tr>
+<tr>
+<td>ZK 验证桥</td>
+<td>证明系统和验证合约</td>
+<td>电路、实现或升级权漏洞</td>
+</tr>
+<tr>
+<td>流动性网络</td>
+<td>流动性提供者和结算机制</td>
+<td>流动性枯竭、定价与对手方风险</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此判断桥的安全性不能只看 TVL 或品牌，还要看验证模型、管理员权限、合约升级延迟、资产托管位置和发生故障时谁能暂停或恢复。</p>
+<h2 id="mev"><small>06</small><span>交易排序、MEV 与退出权</span></h2>
+<p>MEV 是区块生产者、排序者或相关参与者通过改变交易顺序、插入或排除交易获得的额外价值。它会表现为套利、清算，也可能表现为抢跑和三明治攻击。</p>
+<p>很多 L2 目前使用单一或少量 Sequencer 提供快速确认。这提升了体验，却带来排序审查、停机和抢先交易风险。除了每秒能处理多少交易，还要核对以下问题。</p>
+<ul>
+<li>谁决定交易顺序？</li>
+<li>用户能否绕过 Sequencer 直接向 L1 提交？</li>
+<li>状态根或证明多久提交一次？</li>
+<li>升级密钥由谁控制，有没有延迟和退出窗口？</li>
+<li>数据不可用或排序器停机时，用户怎样取回资产？</li>
+</ul>
+<h2 id="section-12"><small>07</small><span>协议路线与扩容资料</span></h2>
+<ul>
+<li><a href="https://ethereum.org/roadmap/" target="_blank" rel="noreferrer noopener"><strong>Ethereum Roadmap</strong></a></li>
+<li><a href="https://ethereum.org/developers/docs/scaling/" target="_blank" rel="noreferrer noopener"><strong>Ethereum Scaling 文档</strong></a></li>
+</ul>
+</article>
+    <div id="bottom" class="pager"><a href="05.html">← 数字资产与稳定币</a>
+    <a href="07.html">DeFi 与交易平台 →</a></div>
+    <footer>JobsDocs　·　区块链学习手册<a href="#start">回到篇首 ↑</a></footer>
+  </main>
+  <aside class="outline"><nav aria-label="本篇目录"><h3>本篇目录</h3><a href="#chain-layers">六层模型中的分工</a><a href="#evm">以太坊如何执行合约</a><a href="#scaling">主网与二层网络怎样扩容</a><a href="#section-7">零知识证明可以证明哪些事</a><a href="#bridges">侧链和跨链桥的信任条件</a><a href="#mev">交易排序、MEV 与退出权</a><a href="#section-12">协议路线与扩容资料</a></nav></aside>
+</div>
+<dialog id="finder" aria-label="搜索全书"><form method="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索概念、协议和案例" aria-label="搜索内容"><button>关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="drawer" aria-label="阅读目录"><form method="dialog"><strong>阅读目录</strong><button>关闭</button></form><nav class="outline"><a href="#chain-layers">六层模型中的分工</a><a href="#evm">以太坊如何执行合约</a><a href="#scaling">主网与二层网络怎样扩容</a><a href="#section-7">零知识证明可以证明哪些事</a><a href="#bridges">侧链和跨链桥的信任条件</a><a href="#mev">交易排序、MEV 与退出权</a><a href="#section-12">协议路线与扩容资料</a></nav><nav class="chapters"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" aria-current="page"><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></dialog>
+</body></html>

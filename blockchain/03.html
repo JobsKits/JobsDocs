@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数字签名与证书 · JobsDocs</title><meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="reader.css">
+<script defer src="search.js"></script><script defer src="reader.js"></script>
+</head><body>
+<a class="skip" href="#start">跳转到正文</a>
+<header><div class="wide bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="mark.svg" alt="">JobsDocs</a>
+  <span class="divider">/</span><a class="book" href="index.html">区块链</a>
+  <div class="spacer"></div><a class="ai" href="09.html">AI 与区块链</a>
+  <button id="search" aria-label="搜索全书"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索全书</span><kbd>⌘ K</kbd></button>
+  <button id="menu" aria-label="打开目录">目录</button>
+</div><div id="meter"></div></header>
+
+<div class="wide layout" id="start">
+  <aside class="chapters"><nav aria-label="专题目录"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" aria-current="page"><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></aside>
+  <main>
+    <div class="meta">专题 03　 /　 约 5 分钟</div>
+    <h1>数字签名与证书</h1>
+    <article><p>从一张订单出发，先核对签名覆盖了哪些字段，再看浏览器和手机怎样验证签名者的身份。Apple 开发证书部分保留了历史命令与输出。</p>
+<h2 id="verify-signatures"><small>01</small><span>数字签名怎样验证</span></h2>
+<p>假设 A 要授权一笔订单，B 要验证这确实是 A 所控制的密钥签出的消息。先约定消息 M 的字段和编码，例如订单号、网络、资产、收款人、金额、有效期和防重放序号。</p>
+<pre class="mermaid"><code class="language-mermaid">sequenceDiagram
+    participant A as A 的签名器
+    participant B as B 的验证服务
+    A-&gt;&gt;A: 核对实际字段，用 A 的私钥签署 M
+    A-&gt;&gt;B: 消息 M 与签名
+    B-&gt;&gt;B: 使用已绑定到 A 的公钥验证 M 与签名
+    alt 签名有效且业务条件满足
+        B-&gt;&gt;B: 原子记录序号与订单，进入执行队列
+    else 签名无效、过期或重复
+        B-&gt;&gt;B: 拒绝新执行，重复请求按订单查询
+    end
+</code></pre>
+<p><a href="https://csrc.nist.gov/pubs/fips/186-5/final" target="_blank" rel="noreferrer noopener"><strong>数字签名标准</strong></a>关注消息完整性和签名者认证。任何人都能拿 B 的公钥加密一段话发给 B，所以 B 能解密这件事无法证明发件人是 A。验签通过也只覆盖真正签进去的字段，钱包页面上额外展示的商品描述未必在内。</p>
+<p>钱包还要确认公钥或合约账户与授权人的绑定关系。使用智能账户时，验证逻辑也可能由合约规定。再看<a href="09.html#agent-budget">AI 代理的授权</a>，就知道为什么签名有效的请求仍可能被拒绝。</p>
+<h3 id="section-2"><small>1.1</small><span>开发时把密钥放在哪里</span></h3>
+<ul>
+<li>服务端业务密钥应留在受控签名环境。客户端可以保存公钥或证书，也可以在本机安全硬件中管理自己的私钥。不要把全体用户共用的秘密写进安装包。</li>
+<li>密钥 ID 用于定位已授权的密钥和版本。服务端仍需验证调用方、用途和权限。把任意密钥 ID 交给客户端选择会扩大权限范围。</li>
+</ul>
+<h2 id="section-3"><small>02</small><span>证书怎样把公钥和身份联系起来</span></h2>
+<p>在 Web 公钥基础设施中，证书颁发机构（CA）对包含域名、公钥、有效期等信息的证书签名。浏览器从本地信任根出发验证证书链，同时检查域名和有效期。服务器还需要在握手中证明自己持有对应私钥。</p>
+<p>安装额外的根证书会改变信任范围。即使连接通过了验证，也不能据此认定网站展示的代币合约、收款人或投资项目可信。</p>
+<h3 id="section-4"><small>2.1</small><span>从 HTTP 到 HTTPS 的 TLS 握手</span></h3>
+<p>以<a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noreferrer noopener"><strong>TLS 1.3</strong></a>的常见证书握手为例，双方通过临时密钥协商建立共享秘密，服务器用证书和签名证明身份，随后用派生出的对称密钥保护应用数据。访问付款接口时，TLS 保护传输，订单签名表达授权，两者各有用途。</p>
+<h2 id="section-5"><small>03</small><span>用 Apple 代码签名理解多层授权</span></h2>
+<p><a href="https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles" target="_blank" rel="noreferrer noopener"><strong>Apple 代码签名和描述文件</strong></a>也适合用来理解多层授权。以开发设备安装为例，系统会检查应用的签名、描述文件及其允许的证书、设备与权限。</p>
+<p>开发者签署应用，Apple 签署证书和描述文件。各方签的对象不同。链上多签则按一个账户策略批准同一项操作，例如三名持有人中任意两人批准即可执行。分散保管签名设备、预演一人失联时如何恢复，才有实际意义。</p>
+<blockquote>
+<p>以早期 iOS 开发签名为例，可以把这条验证链拆成三份材料。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>谁签名</th>
+<th>核对什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>申请请求（CSR）</td>
+<td>申请者</td>
+<td>申请信息、公钥与请求签名</td>
+</tr>
+<tr>
+<td>开发证书和描述文件</td>
+<td>Apple 的相应签发机构</td>
+<td>开发者身份、可用证书、应用标识和授权范围</td>
+</tr>
+<tr>
+<td>应用程序</td>
+<td>开发者</td>
+<td>签名是否有效，权限是否在允许范围内</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6"><small>3.1</small><span>查看证书签名请求</span></h3>
+<p>CSR（Certificate Signing Request）包含申请者信息、公钥和申请者对请求的签名。私钥留在生成请求的一端。签发方还要按自身策略核对申请资格，再决定是否签发证书。</p>
+<p>下面用 <code>openssl</code> 查看请求结构。示例末尾的 <code>sha256WithRSAEncryption</code> 标识请求所用的签名算法。</p>
+<div class="sample"><pre><code class="language-bash">openssl asn1parse -i -in CertificateSigningRequest.certSigningRequest
+</code></pre></div>
+
+<h3 id="section-7"><small>3.2</small><span>从开发证书核对公钥</span></h3>
+<p>开发者通过 Member Center 提交申请，签发方核对开发者账号与公钥后签发证书。以下命令以旧版证书文件为例。</p>
+<div class="sample"><pre><code class="language-bash">openssl x509 -inform der -in ios_development.cer -noout -text
+</code></pre></div>
+
+<p>在输出中，<code>Subject</code> 是证书主体，<code>Subject Public Key Info</code> 是主体公钥，<code>Signature Algorithm</code> 标识签名算法。证书签发者的公钥要沿证书链查找。</p>
+<p>钥匙串可以把导入的证书与本机已有的配对私钥关联起来。只有证书无法完成应用签名。导出的 <code>.p12</code> 文件可能含有私钥，应按敏感材料管理。</p>
+<h3 id="section-8"><small>3.3</small><span>检查 iOS 描述文件</span></h3>
+<p>开发或 Ad Hoc 分发还要核对应用标识、允许签名的证书、设备 UDID 和有效期。推送、App Groups、Keychain Sharing 等能力也要看授权范围。</p>
+<div class="sample"><pre><code class="language-bash">security cms -D -I embedded.mobileprovision
+</code></pre></div>
+<p>Apple 签发的描述文件受签名保护。需要变更设备或权限时，应重新取得相应描述文件。旧笔记提到 iTunes 和第三方 UDID 查询页（<code>http://fir.im/udid</code>），仅作历史记录，设备配额以具体开发计划为准。</p>
+<h2 id="section-9"><small>04</small><span>延伸阅读</span></h2>
+<ul>
+<li><a href="https://zh.wikipedia.org/wiki/%E6%95%B8%E4%BD%8D%E7%B0%BD%E7%AB%A0" target="_blank" rel="noreferrer noopener"><strong>维基百科/数字签名</strong></a></li>
+<li><a href="https://baike.baidu.com/item/%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D/212550" target="_blank" rel="noreferrer noopener"><strong>百度百科/数字签名</strong></a></li>
+<li><a href="https://www.ruanyifeng.com/blog/2011/08/what_is_a_digital_signature.html" target="_blank" rel="noreferrer noopener"><strong>阮一峰的网络日志/数字签名是什么？</strong></a></li>
+<li><a href="https://juejin.cn/post/7019129808961404936" target="_blank" rel="noreferrer noopener"><strong>稀土掘金/iOS签名校验那些事儿</strong></a></li>
+<li><a href="https://www.panewslab.com/zh/articledetails/23q3l9fc.html" target="_blank" rel="noreferrer noopener"><strong>比特币新一代多签名方案MuSig2：提供更好的安全性、效率和隐私功能</strong></a></li>
+<li><a href="https://xueqiu.com/8476758876/114728701" target="_blank" rel="noreferrer noopener"><strong>雪球/为什么黎曼定理会与我们的钱包有关系——初识金融安全体系</strong></a></li>
+<li><a href="https://www.runoob.com/w3cnote/http-vs-https.html" target="_blank" rel="noreferrer noopener"><strong>runoob/HTTP 与 HTTPS 的区别</strong></a></li>
+</ul>
+</article>
+    <div id="bottom" class="pager"><a href="02.html">← 密码学与哈希</a>
+    <a href="04.html">钱包与授权 →</a></div>
+    <footer>JobsDocs　·　区块链学习手册<a href="#start">回到篇首 ↑</a></footer>
+  </main>
+  <aside class="outline"><nav aria-label="本篇目录"><h3>本篇目录</h3><a href="#verify-signatures">数字签名怎样验证</a><a href="#section-3">证书怎样把公钥和身份联系起来</a><a href="#section-5">用 Apple 代码签名理解多层授权</a><a href="#section-9">延伸阅读</a></nav></aside>
+</div>
+<dialog id="finder" aria-label="搜索全书"><form method="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索概念、协议和案例" aria-label="搜索内容"><button>关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="drawer" aria-label="阅读目录"><form method="dialog"><strong>阅读目录</strong><button>关闭</button></form><nav class="outline"><a href="#verify-signatures">数字签名怎样验证</a><a href="#section-3">证书怎样把公钥和身份联系起来</a><a href="#section-5">用 Apple 代码签名理解多层授权</a><a href="#section-9">延伸阅读</a></nav><nav class="chapters"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" aria-current="page"><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" ><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></dialog>
+</body></html>

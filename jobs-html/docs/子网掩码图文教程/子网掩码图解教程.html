@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IPv4 子网掩码的基础应用与二进制原理，以及 IPv6 地址、前缀和子网划分规则。">
+<title>子网掩码图解教程</title><style>
+:root{--ink:#1c2d43;--muted:#607187;--blue:#215ec0;--blue-soft:#eaf1fc;--line:#e1e7ef;--paper:#fff;--page:#f5f7fa}
+*{box-sizing:border-box}html{scroll-padding-top:28px;scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font:18px/1.9 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:4px}a:hover{color:#153f82}a:focus-visible,summary:focus-visible{outline:3px solid #8db4f0;outline-offset:3px;border-radius:5px}
+.skip-link{position:absolute;left:20px;top:-90px;z-index:100;background:#fff;padding:12px 20px;border:1px solid var(--line);border-radius:8px}.skip-link:focus{top:12px}
+.reader{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;max-width:1400px;margin:0 auto;padding:30px 24px 70px}
+.sidebar{position:sticky;top:24px;align-self:start;min-width:0;max-height:calc(100vh - 48px);border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.book-title{margin:0;padding:27px 23px 23px;font-size:28px;line-height:1.45;font-weight:750;letter-spacing:.2px;border-bottom:1px solid var(--line)}
+.book-title span{display:block;font-size:20px;font-weight:500;color:#53677e;letter-spacing:0;margin-top:1px}
+.nav-shell{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c8d4e4 transparent}
+.nav-shell>summary{display:none}.toc{padding:15px 13px 22px}.toc-group{border-bottom:1px solid var(--line);padding:2px 0 16px;margin-bottom:10px}.toc-group:last-child{border:0;margin:0;padding-bottom:0}
+.toc-group>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;min-height:55px;padding:7px 8px;font-size:18px;line-height:1.5;font-weight:700}
+summary::-webkit-details-marker{display:none}.part-number{flex:0 0 31px;display:flex;align-items:center;justify-content:center;width:31px;height:31px;font:600 13px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue);background:#edf3fc;border-radius:8px}
+.part-name{flex:1;min-width:0;color:#213a59;text-decoration:none;font-size:18px;line-height:1.5;font-weight:700}.part-name[aria-current="location"]{color:var(--blue)}
+.chevron{display:block;flex:0 0 8px;width:8px;height:8px;border-right:1.8px solid #74849a;border-bottom:1.8px solid #74849a;transform:rotate(-45deg);transition:transform .16s ease;margin:0 5px 0 0}
+.toc-group[open] .chevron{transform:rotate(45deg);margin-top:-4px}
+.chapter-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.chapter-list li{margin:0;padding:0}
+.toc-link{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:10px;padding:11px 12px;border-radius:8px;color:#344b65;text-decoration:none;font-size:17px;font-weight:500;line-height:1.65;position:relative}
+.toc-link:hover{background:#f2f6fb;color:#174d98}.toc-link[aria-current="location"]{color:#174d98;background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue)}
+.chapter-number{font:500 13px/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:#78899d;font-variant-numeric:tabular-nums}.toc-link[aria-current="location"] .chapter-number{color:#215ec0}.chapter-label{overflow-wrap:anywhere}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:46px 47px 65px;box-shadow:0 4px 24px #22374d04}
+h1{font-size:40px;line-height:1.4;letter-spacing:-.6px;margin:0 0 28px;font-weight:780;color:#162e4b}
+h2{font-size:30px;line-height:1.5;letter-spacing:-.25px;margin:70px 0 29px;padding:0 0 19px;border-bottom:2px solid #d9e4f2;font-weight:750;color:#163e70;scroll-margin-top:25px}
+h3{font-size:25px;line-height:1.55;margin:48px 0 20px;padding-top:7px;font-weight:700;color:#1f3653;scroll-margin-top:26px}
+h4{font-size:20px;line-height:1.6;margin:33px 0 15px;font-weight:700;color:#2a4668;scroll-margin-top:24px}
+p{margin:18px 0}strong{font-weight:700;color:#1a3e67}em{font-style:normal;color:#4d6077}
+.cidr-definition{font-size:20px;line-height:1.8;margin:28px 0;padding:17px 20px;background:#f5f8fc;border:1px solid var(--line);border-radius:9px;font-weight:500;color:#1c3555;letter-spacing:0}
+.cidr-definition strong{font-weight:750;color:inherit}.cidr-definition strong:not(:last-child){color:#c62828}
+blockquote{margin:26px 0;padding:6px 22px;background:#f2f6fc;border-left:4px solid #4c7dbd;border-radius:0 8px 8px 0}blockquote p{margin:11px 0}
+ul,ol{padding-left:1.65em}li{margin:7px 0}li::marker{color:#4e6a8b}
+code{font: .87em/1.75 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono","Noto Sans Mono CJK SC",monospace;background:#f0f4f8;color:#23527d;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+pre{margin:24px 0;padding:21px 23px;background:#172d44;color:#edf4fc;border:1px solid #172d44;border-radius:9px;overflow:auto;font-size:14.5px;line-height:1.85;tab-size:4}
+pre code{font:inherit;background:transparent;color:inherit;padding:0;white-space:pre;overflow-wrap:normal}
+.table-wrap{margin:25px 0;overflow:auto;border:1px solid var(--line);border-radius:8px;max-width:100%;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.75}th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e5ebf2}
+th{background:#eef3f9;font-weight:700;color:#284a71}tbody tr:nth-child(even){background:#fafbfd}tbody tr:last-child td{border-bottom:0}td code,th code{white-space:nowrap;font-size:.94em;padding:1px 3px}
+figure{margin:32px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f5f8fc}.image-link{display:block;line-height:0}.image-link img{display:block;width:100%;max-width:100%;height:auto}
+figcaption{padding:12px 16px;font-size:14px;line-height:1.7;color:#596f88;border-top:1px solid var(--line);background:#fafbfd}
+hr{border:0;height:1px;background:var(--line);margin:45px 0}
+@media(min-width:1400px){main{padding-left:53px;padding-right:53px}}
+@media(max-width:1120px) and (min-width:901px){.reader{grid-template-columns:300px minmax(0,1fr);gap:22px;padding-left:18px;padding-right:18px}main{padding:36px 28px 52px}.book-title{font-size:26px;padding:23px 21px}.toc-link{padding-left:9px;padding-right:9px;gap:8px}h1{font-size:35px}}
+@media(max-width:900px){.reader{display:block;padding:16px 16px 45px}.sidebar{position:static;max-height:none;border-radius:11px;margin-bottom:18px;overflow:visible}.book-title{display:none}.nav-shell{overflow:visible}.nav-shell>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:17px 21px;min-height:60px;font-size:17px;font-weight:700;color:#233f62;cursor:pointer}.nav-shell>summary::after{content:"";width:9px;height:9px;border-right:2px solid #7188a3;border-bottom:2px solid #7188a3;transform:rotate(45deg);margin-top:-5px}.nav-shell[open]>summary::after{transform:rotate(225deg);margin-top:5px}.nav-shell[open]>summary{border-bottom:1px solid var(--line)}.toc{max-height:66vh;overflow:auto;padding:10px 13px 18px;overscroll-behavior:contain}.toc-link{font-size:17px;padding:12px 14px}.part-name{font-size:18px}.toc-group>summary{padding-left:12px;padding-right:12px}main{padding:32px 25px 46px;border-radius:11px}h1{font-size:32px}h2{font-size:27px;margin-top:54px}h3{font-size:23px}h4{font-size:19px}.cidr-definition{font-size:18px;padding:14px 15px}body{font-size:18px}pre{padding:17px;font-size:13px}table{font-size:14px}th,td{padding:11px 12px}figure{margin:28px -4px}figcaption{font-size:13px}}
+@media(max-width:440px){.reader{padding:12px 10px 32px}main{padding:28px 19px 38px}h1{font-size:29px}h2{font-size:25px}h3{font-size:22px}blockquote{padding-left:16px;padding-right:16px}.cidr-definition{padding:12px 13px}pre{padding:14px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chevron{transition:none}}
+@media print{body{font-size:11pt;line-height:1.7;background:white}.reader{display:block;margin:0;padding:0;max-width:none}.sidebar,.skip-link{display:none}main{padding:0;border:0;box-shadow:none}h1{font-size:27pt}h2{font-size:19pt;break-after:avoid}h3{font-size:15pt;break-after:avoid}h4{font-size:12pt;break-after:avoid}.cidr-definition{font-size:12pt}pre{background:#f3f5f8;color:#1c2d43;white-space:pre-wrap;font-size:9pt;overflow:visible;border-color:#e1e7ef}pre code{white-space:pre-wrap}figure,table{break-inside:avoid}.table-wrap{overflow:visible}table{font-size:9pt}a{color:inherit}}
+</style>
+</head><body>
+<a class="skip-link" href="#article">跳转至正文</a>
+<div class="reader"><aside class="sidebar" aria-label="章节目录">
+<div class="book-title">子网掩码<span>图解教程</span></div>
+<details class="nav-shell" open><summary>章节目录</summary>
+<nav class="toc" aria-label="文档章节"><details class="toc-group" open><summary aria-label="展开或折叠IPv4 基础应用目录"><span class="part-number">01</span><a class="part-name" data-nav="第一部分-ipv4-基础应用" href="#第一部分-ipv4-基础应用">IPv4 基础应用</a><span class="chevron" aria-hidden="true"></span></summary><ol class="chapter-list"><li><a class="toc-link" data-nav="a1-适用范围" href="#a1-适用范围" title="A1. 适用范围"><span class="chapter-number">A1</span><span class="chapter-label">适用范围</span></a></li><li><a class="toc-link" data-nav="a2-核心概念" href="#a2-核心概念" title="A2. 核心概念"><span class="chapter-number">A2</span><span class="chapter-label">核心概念</span></a></li><li><a class="toc-link" data-nav="a3-掩码速查" href="#a3-掩码速查" title="A3. 掩码速查"><span class="chapter-number">A3</span><span class="chapter-label">掩码速查</span></a></li><li><a class="toc-link" data-nav="a4-配置记录" href="#a4-配置记录" title="A4. 配置记录"><span class="chapter-number">A4</span><span class="chapter-label">配置记录</span></a></li><li><a class="toc-link" data-nav="a5-应用示例" href="#a5-应用示例" title="A5. 应用示例"><span class="chapter-number">A5</span><span class="chapter-label">应用示例</span></a></li><li><a class="toc-link" data-nav="a6-故障排查" href="#a6-故障排查" title="A6. 故障排查"><span class="chapter-number">A6</span><span class="chapter-label">故障排查</span></a></li><li><a class="toc-link" data-nav="a7-阅读索引" href="#a7-阅读索引" title="A7. 阅读索引"><span class="chapter-number">A7</span><span class="chapter-label">阅读索引</span></a></li></ol></details><details class="toc-group"><summary aria-label="展开或折叠IPv4 原理详解目录"><span class="part-number">02</span><a class="part-name" data-nav="第二部分-ipv4-原理详解" href="#第二部分-ipv4-原理详解">IPv4 原理详解</a><span class="chevron" aria-hidden="true"></span></summary><ol class="chapter-list"><li><a class="toc-link" data-nav="1-二进制位与状态" href="#1-二进制位与状态" title="1. 二进制位与状态"><span class="chapter-number">1</span><span class="chapter-label">二进制位与状态</span></a></li><li><a class="toc-link" data-nav="2-状态组合与乘法原理" href="#2-状态组合与乘法原理" title="2. 状态组合与乘法原理"><span class="chapter-number">2</span><span class="chapter-label">状态组合与乘法原理</span></a></li><li><a class="toc-link" data-nav="3-指数的含义与零次幂" href="#3-指数的含义与零次幂" title="3. 指数的含义与零次幂"><span class="chapter-number">3</span><span class="chapter-label">指数的含义与零次幂</span></a></li><li><a class="toc-link" data-nav="4-位权与进位" href="#4-位权与进位" title="4. 位权与进位"><span class="chapter-number">4</span><span class="chapter-label">位权与进位</span></a></li><li><a class="toc-link" data-nav="5-组合数量与最大编号" href="#5-组合数量与最大编号" title="5. 组合数量与最大编号"><span class="chapter-number">5</span><span class="chapter-label">组合数量与最大编号</span></a></li><li><a class="toc-link" data-nav="6-ipv4-地址空间" href="#6-ipv4-地址空间" title="6. IPv4 地址空间"><span class="chapter-number">6</span><span class="chapter-label">IPv4 地址空间</span></a></li><li><a class="toc-link" data-nav="7-固定前缀与可变主机位" href="#7-固定前缀与可变主机位" title="7. 固定前缀与可变主机位"><span class="chapter-number">7</span><span class="chapter-label">固定前缀与可变主机位</span></a></li><li><a class="toc-link" data-nav="8-掩码与按位与" href="#8-掩码与按位与" title="8. 掩码与按位与"><span class="chapter-number">8</span><span class="chapter-label">掩码与按位与</span></a></li><li><a class="toc-link" data-nav="9-网络边界与广播地址" href="#9-网络边界与广播地址" title="9. 网络边界与广播地址"><span class="chapter-number">9</span><span class="chapter-label">网络边界与广播地址</span></a></li><li><a class="toc-link" data-nav="10-地址数量与协议保留" href="#10-地址数量与协议保留" title="10. 地址数量与协议保留"><span class="chapter-number">10</span><span class="chapter-label">地址数量与协议保留</span></a></li><li><a class="toc-link" data-nav="11-前缀长度与容量变化" href="#11-前缀长度与容量变化" title="11. 前缀长度与容量变化"><span class="chapter-number">11</span><span class="chapter-label">前缀长度与容量变化</span></a></li><li><a class="toc-link" data-nav="12-子网划分与地址守恒" href="#12-子网划分与地址守恒" title="12. 子网划分与地址守恒"><span class="chapter-number">12</span><span class="chapter-label">子网划分与地址守恒</span></a></li><li><a class="toc-link" data-nav="13-掩码取值与子网步长" href="#13-掩码取值与子网步长" title="13. 掩码取值与子网步长"><span class="chapter-number">13</span><span class="chapter-label">掩码取值与子网步长</span></a></li><li><a class="toc-link" data-nav="14-跨字节的主机位" href="#14-跨字节的主机位" title="14. 跨字节的主机位"><span class="chapter-number">14</span><span class="chapter-label">跨字节的主机位</span></a></li><li><a class="toc-link" data-nav="15-地址块的边界对齐" href="#15-地址块的边界对齐" title="15. 地址块的边界对齐"><span class="chapter-number">15</span><span class="chapter-label">地址块的边界对齐</span></a></li><li><a class="toc-link" data-nav="16-容量规划与-vlsm" href="#16-容量规划与-vlsm" title="16. 容量规划与 VLSM"><span class="chapter-number">16</span><span class="chapter-label">容量规划与 VLSM</span></a></li><li><a class="toc-link" data-nav="17-同网段判断与路由" href="#17-同网段判断与路由" title="17. 同网段判断与路由"><span class="chapter-number">17</span><span class="chapter-label">同网段判断与路由</span></a></li><li><a class="toc-link" data-nav="18-计算示例与工具核验" href="#18-计算示例与工具核验" title="18. 计算示例与工具核验"><span class="chapter-number">18</span><span class="chapter-label">计算示例与工具核验</span></a></li><li><a class="toc-link" data-nav="19-概念练习" href="#19-概念练习" title="19. 概念练习"><span class="chapter-number">19</span><span class="chapter-label">概念练习</span></a></li><li><a class="toc-link" data-nav="20-关键关系汇总" href="#20-关键关系汇总" title="20. 关键关系汇总"><span class="chapter-number">20</span><span class="chapter-label">关键关系汇总</span></a></li></ol></details><details class="toc-group"><summary aria-label="展开或折叠IPv6 前缀规则目录"><span class="part-number">03</span><a class="part-name" data-nav="第三部分-ipv6-前缀规则" href="#第三部分-ipv6-前缀规则">IPv6 前缀规则</a><span class="chevron" aria-hidden="true"></span></summary><ol class="chapter-list"><li><a class="toc-link" data-nav="c1-地址与前缀" href="#c1-地址与前缀" title="C1. 地址与前缀"><span class="chapter-number">C1</span><span class="chapter-label">地址与前缀</span></a></li><li><a class="toc-link" data-nav="c2-十六进制与位数" href="#c2-十六进制与位数" title="C2. 十六进制与位数"><span class="chapter-number">C2</span><span class="chapter-label">十六进制与位数</span></a></li><li><a class="toc-link" data-nav="c3-零的省略规则" href="#c3-零的省略规则" title="C3. 零的省略规则"><span class="chapter-number">C3</span><span class="chapter-label">零的省略规则</span></a></li><li><a class="toc-link" data-nav="c4-幂与地址容量" href="#c4-幂与地址容量" title="C4. 幂与地址容量"><span class="chapter-number">C4</span><span class="chapter-label">幂与地址容量</span></a></li><li><a class="toc-link" data-nav="c5-64-的使用条件" href="#c5-64-的使用条件" title="C5. /64 的使用条件"><span class="chapter-number">C5</span><span class="chapter-label">/64 的使用条件</span></a></li><li><a class="toc-link" data-nav="c6-地址块与子网划分" href="#c6-地址块与子网划分" title="C6. 地址块与子网划分"><span class="chapter-number">C6</span><span class="chapter-label">地址块与子网划分</span></a></li><li><a class="toc-link" data-nav="c7-非四位对齐前缀" href="#c7-非四位对齐前缀" title="C7. 非四位对齐前缀"><span class="chapter-number">C7</span><span class="chapter-label">非四位对齐前缀</span></a></li><li><a class="toc-link" data-nav="c8-地址边界与分配" href="#c8-地址边界与分配" title="C8. 地址边界与分配"><span class="chapter-number">C8</span><span class="chapter-label">地址边界与分配</span></a></li><li><a class="toc-link" data-nav="c9-特殊前缀" href="#c9-特殊前缀" title="C9. 特殊前缀"><span class="chapter-number">C9</span><span class="chapter-label">特殊前缀</span></a></li><li><a class="toc-link" data-nav="c10-网关与链路判断" href="#c10-网关与链路判断" title="C10. 网关与链路判断"><span class="chapter-number">C10</span><span class="chapter-label">网关与链路判断</span></a></li><li><a class="toc-link" data-nav="c11-ipv4-与-ipv6-对照" href="#c11-ipv4-与-ipv6-对照" title="C11. IPv4 与 IPv6 对照"><span class="chapter-number">C11</span><span class="chapter-label">IPv4 与 IPv6 对照</span></a></li></ol></details></nav></details>
+</aside><main id="article"><h1 id="子网掩码图解教程">子网掩码图解教程</h1>
+<p>本文分三部分介绍 IP 地址的网络边界。第一部分为 <strong>IPv4 基础应用</strong>，提供基本概念、速查表和典型操作流程；第二部分为 <strong>IPv4 原理详解</strong>，从二进制状态组合出发，解释指数、位权与子网划分；第三部分为 <strong>IPv6 前缀规则</strong>，说明 128 位地址、十六进制写法及其与 IPv4 的区别。</p>
+<p>应用部分可以直接作为工作参考。原理部分重点说明各个量的含义与推导过程，十进制结果仅用于必要的核对。</p>
+<h3 id="cidrclassless-inter-domain-routing-无类别域间路由" class="cidr-definition">CIDR（<strong>C</strong>lassless <strong>I</strong>nter-<strong>D</strong>omain <strong>R</strong>outing）= <strong>无类别域间路由</strong></h3>
+<h2 id="第一部分-ipv4-基础应用">第一部分 IPv4 基础应用</h2>
+<h3 id="a1-适用范围">A1. 适用范围</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>基本要求</th>
+<th>进一步核查的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>开发接口联调</td>
+<td>获取双方实际 IP 和掩码，核对目标协议、端口与服务状态</td>
+<td>实际路由、访问控制与服务监听</td>
+</tr>
+<tr class="even">
+<td>接口配置</td>
+<td>使用已确定的地址方案，核对地址分配，验证访问结果</td>
+<td>地址冲突、DHCP 预留与网关配置</td>
+</tr>
+<tr class="odd">
+<td>基础网络排障</td>
+<td>查询所属子网，区分地址范围判断和实际连通性</td>
+<td>多网卡、不同掩码、链路隔离与回程路径</td>
+</tr>
+<tr class="even">
+<td>子网规划</td>
+<td>确认父地址块、容量、边界、地址占用及增长需求</td>
+<td>网关、DHCP、路由与访问规则的配套关系</td>
+</tr>
+</tbody>
+</table></div>
+<p>计算可通过工具完成。工作结果应能依据实际配置和测试记录核验。</p>
+<h3 id="a2-核心概念">A2. 核心概念</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>配置项</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IPv4 地址</td>
+<td>网络接口使用的地址，例如 <code>192.168.1.15</code></td>
+</tr>
+<tr class="even">
+<td>子网掩码或前缀长度</td>
+<td>配合 IP 确定所属地址块，例如 <code>255.255.255.0</code> 或 <code>/24</code></td>
+</tr>
+<tr class="odd">
+<td>默认网关</td>
+<td>没有更具体匹配路由时使用的下一跳</td>
+</tr>
+<tr class="even">
+<td>DNS</td>
+<td>提供域名解析的服务；与子网边界、网关承担不同职责</td>
+</tr>
+</tbody>
+</table></div>
+<p>常用结论：</p>
+<ol type="1">
+<li><strong>判断子网需要 IP 与掩码两个信息。</strong> 仅凭 IP 无法确定实际子网大小。</li>
+<li><strong><code>/24 = 255.255.255.0</code>。</strong> 这是常见配置，不能作为所有网络的默认值。</li>
+<li><strong><code>/25 = 255.255.255.128</code>，<code>/26 = 255.255.255.192</code>。</strong> 其他前缀可查询速查表。</li>
+<li><strong>前缀长度越大，地址块越小。</strong> <code>/26</code> 的地址块小于 <code>/24</code>。</li>
+<li><strong>双方均采用 <code>/24</code> 时，前三段相同，表示属于同一个 <code>/24</code> 地址块。</strong> 其他掩码应按实际范围判断。</li>
+<li><strong>普通子网的网络地址与广播地址通常不分配给主机接口。</strong> 判断依据是完整的主机位字段，不能仅看末段是否为 <code>.0</code> 或 <code>.255</code>。</li>
+<li><strong><code>/24</code>、<code>/25</code>、<code>/26</code> 通常分别有 254、126、62 个可分配地址。</strong> 网关与其他接口使用的地址包含在这些名额中。</li>
+<li><strong>计算意义上的可分配地址，不等于当前未被占用的地址。</strong> 应核对地址管理记录、DHCP 状态或既定方案；ping 无回应不能证明地址空闲。</li>
+<li><strong>网关地址应读取实际配置。</strong> 它不一定是 <code>.1</code>，也不一定是可分配范围的第一个地址。</li>
+<li><strong>同网段通常在本地链路寻找目标，其他网段通常经过下一跳；实际路径以路由表为准。</strong> 地址关系不等于业务连通性。</li>
+</ol>
+<p>本地与远程地址判断见 <a href="https://www.rfc-editor.org/rfc/rfc1122.html">RFC 1122 §3.3.1.1</a>；前缀表示见 <a href="https://www.rfc-editor.org/rfc/rfc4632.html">RFC 4632</a>。</p>
+<figure><a class="image-link" href="assets/00_reference_card.png" aria-label="查看图片：IPv4 子网配置速查"><img src="assets/00_reference_card.png" alt="IPv4 子网配置速查" decoding="async"></a><figcaption>IPv4 子网配置速查</figcaption></figure>
+<h3 id="a3-掩码速查">A3. 掩码速查</h3>
+<p>加粗的三行适合优先记忆。其余数值可以在使用时查询。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>前缀</th>
+<th>子网掩码</th>
+<th>地址总数</th>
+<th>通常可用地址数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/16</code></td>
+<td><code>255.255.0.0</code></td>
+<td>65,536</td>
+<td>65,534</td>
+</tr>
+<tr class="even">
+<td><code>/20</code></td>
+<td><code>255.255.240.0</code></td>
+<td>4,096</td>
+<td>4,094</td>
+</tr>
+<tr class="odd">
+<td><code>/23</code></td>
+<td><code>255.255.254.0</code></td>
+<td>512</td>
+<td>510</td>
+</tr>
+<tr class="even">
+<td><strong><code>/24</code></strong></td>
+<td><strong><code>255.255.255.0</code></strong></td>
+<td><strong>256</strong></td>
+<td><strong>254</strong></td>
+</tr>
+<tr class="odd">
+<td><strong><code>/25</code></strong></td>
+<td><strong><code>255.255.255.128</code></strong></td>
+<td><strong>128</strong></td>
+<td><strong>126</strong></td>
+</tr>
+<tr class="even">
+<td><strong><code>/26</code></strong></td>
+<td><strong><code>255.255.255.192</code></strong></td>
+<td><strong>64</strong></td>
+<td><strong>62</strong></td>
+</tr>
+<tr class="odd">
+<td><code>/27</code></td>
+<td><code>255.255.255.224</code></td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td><code>/28</code></td>
+<td><code>255.255.255.240</code></td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td><code>/29</code></td>
+<td><code>255.255.255.248</code></td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td><code>/30</code></td>
+<td><code>255.255.255.252</code></td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中的可用数量采用普通 IPv4 单播子网模型。已分配地址、网关、管理接口、平台保留及 DHCP 地址池限制需要另行考虑。例如，<code>/26</code> 的网关占用一个地址后，其他设备最多还剩 61 个普通地址名额。</p>
+<p>特殊前缀单独处理：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>前缀</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/0</code></td>
+<td>常用于默认路由，匹配整个 IPv4 地址空间</td>
+</tr>
+<tr class="even">
+<td><code>/31</code></td>
+<td>支持 RFC 3021 的点到点链路可将两个地址分别用于两端</td>
+</tr>
+<tr class="odd">
+<td><code>/32</code></td>
+<td>表示单个地址，常见于主机路由</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些前缀不能统一套用普通子网的“减 2”。<a href="https://www.rfc-editor.org/rfc/rfc3021.html" title="RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links">参考：RFC 3021</a>、<a href="https://www.rfc-editor.org/rfc/rfc4632.html">RFC 4632</a></p>
+<p>以下结果可作为工具核验样例；范围均包含两端：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>接口地址</th>
+<th>所属网络</th>
+<th>广播地址</th>
+<th>通常可分配范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>192.168.1.15/24</code></td>
+<td><code>192.168.1.0/24</code></td>
+<td><code>192.168.1.255</code></td>
+<td><code>192.168.1.1</code>～<code>192.168.1.254</code></td>
+</tr>
+<tr class="even">
+<td><code>192.168.1.130/26</code></td>
+<td><code>192.168.1.128/26</code></td>
+<td><code>192.168.1.191</code></td>
+<td><code>192.168.1.129</code>～<code>192.168.1.190</code></td>
+</tr>
+<tr class="odd">
+<td><code>192.168.1.15/23</code></td>
+<td><code>192.168.0.0/23</code></td>
+<td><code>192.168.1.255</code></td>
+<td><code>192.168.0.1</code>～<code>192.168.1.254</code></td>
+</tr>
+<tr class="even">
+<td><code>172.16.35.123/20</code></td>
+<td><code>172.16.32.0/20</code></td>
+<td><code>172.16.47.255</code></td>
+<td><code>172.16.32.1</code>～<code>172.16.47.254</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a4-配置记录">A4. 配置记录</h3>
+<p>应读取承担目标通信的实际接口。电脑可能同时配置 Wi-Fi、有线、隧道与虚拟接口，记录时需要区分。</p>
+<pre class="text"><code>本机接口：
+本机 IPv4 地址：
+子网掩码或前缀长度：
+实际默认网关：
+目标 IPv4 地址：
+目标掩码（可获取时）：
+目标服务协议、端口和路径：
+访问结果或错误信息：</code></pre>
+<p>建议依次完成：</p>
+<ol type="1">
+<li>获取实际配置，成对记录 IP 与掩码。</li>
+<li>根据掩码判断地址范围；双方均为 <code>/24</code> 时才使用前三段比较法。</li>
+<li>核对实际选路、目标服务与端口。</li>
+<li>测试业务访问并记录结果。</li>
+</ol>
+<p>DHCP 自动获取的地址应以分配结果为准，不能根据当前设备数量推断掩码。默认网关也不能由网络地址或首个可用地址直接推出。</p>
+<h3 id="a5-应用示例">A5. 应用示例</h3>
+<h4 id="手机与电脑接口联调">手机与电脑接口联调</h4>
+<p>示例配置：手机 <code>192.168.1.15/24</code>，电脑 <code>192.168.1.80/24</code>，电脑运行 HTTP 服务，端口为 <code>8000</code>。</p>
+<ol type="1">
+<li>双方均为 <code>/24</code>，前三段相同，属于同一个 <code>/24</code> 地址块。</li>
+<li>手机使用电脑的可达地址，例如 <code>http://192.168.1.80:8000/</code>；路径按实际项目填写。HTTPS 服务还需符合项目的域名与证书配置。</li>
+<li>确认服务已启动、端口正确，并监听在允许其他设备访问的接口上。仅监听电脑自身 <code>127.0.0.1</code> 的端点，不能直接通过电脑的局域网地址访问。</li>
+<li>访问失败时，核对防火墙、无线客户端隔离、客户端网络权限与实际路由。</li>
+<li>使用实际接口响应验证业务。ping 的 ICMP 回应不能代替 HTTP 服务验证。<a href="https://www.rfc-editor.org/rfc/rfc792.html">参考：RFC 792</a></li>
+</ol>
+<p>真机上的 <code>localhost</code> 指真机自身。手机访问电脑服务时，应使用电脑可达的地址或项目配置的域名；模拟器的特殊主机映射另行处理。<a href="https://www.rfc-editor.org/rfc/rfc6761.html">参考：RFC 6761 §6.3</a></p>
+<h4 id="非-24-地址范围判断">非 /24 地址范围判断</h4>
+<p>输入完整接口配置 <code>192.168.1.130/26</code>，子网计算器或第 18 节的 Python 代码应返回：</p>
+<pre class="text"><code>网络：192.168.1.128/26
+完整范围：192.168.1.128～192.168.1.191
+通常可分配范围：192.168.1.129～192.168.1.190</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>目标</th>
+<th>从本机 /26 得出的判断</th>
+<th>后续核验</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>192.168.1.180</code></td>
+<td>在本地地址块内</td>
+<td>本地链路、实际选路与服务</td>
+</tr>
+<tr class="even">
+<td><code>192.168.1.200</code></td>
+<td>在本地地址块外</td>
+<td>路由与下一跳</td>
+</tr>
+</tbody>
+</table></div>
+<p>两者的前三段虽然相同，所属范围判断不同。若对方掩码不同，还需检查对方的回程选择。</p>
+<h4 id="新子网容量选择">新子网容量选择</h4>
+<p>需求为 60 台终端和 1 个网关，共 61 个普通可用地址。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>候选</th>
+<th>通常可用数量</th>
+<th>容量判断</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/27</code></td>
+<td>30</td>
+<td>不足</td>
+</tr>
+<tr class="even">
+<td><code>/26</code></td>
+<td>62</td>
+<td>满足当前需求，余量为 1</td>
+</tr>
+<tr class="odd">
+<td><code>/25</code></td>
+<td>126</td>
+<td>可提供更大的增长空间</td>
+</tr>
+</tbody>
+</table></div>
+<p>选择容量后，还需从已确定的父地址块中分配边界对齐、互不重叠的子网，并核对地址占用、网关、DHCP 与路由。既有网络应遵循现行规划，不能仅根据当前设备数量自行更改掩码。</p>
+<h3 id="a6-故障排查">A6. 故障排查</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>核查方向</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>只有 IP，没有掩码</td>
+<td>获取完整接口配置</td>
+</tr>
+<tr class="even">
+<td>双方掩码不同或存在多个接口</td>
+<td>分别核对各端配置、选路与回程</td>
+</tr>
+<tr class="odd">
+<td>同一 Wi-Fi 名称或同一地址块，仍访问失败</td>
+<td>链路隔离、访问控制、监听地址与端口</td>
+</tr>
+<tr class="even">
+<td>目标位于本机子网之外</td>
+<td>通往目标的路由与下一跳</td>
+</tr>
+<tr class="odd">
+<td>ping 无回应</td>
+<td>继续测试实际服务；不能据此认定业务不可达或地址空闲</td>
+</tr>
+<tr class="even">
+<td>ping 有回应，业务失败</td>
+<td>业务协议、端口、服务配置和应用错误</td>
+</tr>
+<tr class="odd">
+<td>地址在可分配范围内，使用状态未知</td>
+<td>地址分配记录、DHCP 状态及预留规则</td>
+</tr>
+<tr class="even">
+<td>需要扩大既有子网</td>
+<td>父地址块、网关、DHCP、路由与现有设备的影响</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a7-阅读索引">A7. 阅读索引</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>需要解释的问题</th>
+<th>原理章节</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>为什么每增加一个位，组合数就翻倍</td>
+<td>第 1～3 节</td>
+</tr>
+<tr class="even">
+<td>幂怎样成为位权，最大值为什么要减 1</td>
+<td>第 4～5 节</td>
+</tr>
+<tr class="odd">
+<td>前缀与主机位怎样决定地址空间</td>
+<td>第 6～8 节</td>
+</tr>
+<tr class="even">
+<td>网络地址、广播地址与“减 2”的来源</td>
+<td>第 9～10 节</td>
+</tr>
+<tr class="odd">
+<td>前缀改变、子网划分与地址总量</td>
+<td>第 11～12 节</td>
+</tr>
+<tr class="even">
+<td>掩码取值、跨字节范围与边界对齐</td>
+<td>第 13～15 节</td>
+</tr>
+<tr class="odd">
+<td>容量规划、路由判断与代码验证</td>
+<td>第 16～18 节</td>
+</tr>
+<tr class="even">
+<td>IPv6 的前缀长度、十六进制与地址范围</td>
+<td>第三部分</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="第二部分-ipv4-原理详解">第二部分 IPv4 原理详解</h2>
+<p>本部分围绕四个量展开：<strong>可变位数、状态组合数、位权和地址用途。</strong> 具体十进制数值是这些关系的计算结果，理解重点在于关系如何成立。</p>
+<h3 id="1-二进制位与状态">1. 二进制位与状态</h3>
+<p>一个<strong>二进制位</strong>（bit）是一个只能取 <code>0</code> 或 <code>1</code> 的逻辑位置。例如，<code>1010</code> 有四个位置，依次取值为 <code>1、0、1、0</code>。</p>
+<p>计算机以物理状态承载信息，例如用可区分的电信号状态表示逻辑值。但地址计算只关心 <code>0</code> 和 <code>1</code> 这两个逻辑取值，不需要指定它们对应多少伏电压，也不要求每一位都由一个独立的实体开关实现。</p>
+<p>因此，后面讨论幂的“实际含义”时，首先要明确正在计数的对象：<strong>可以选择的位、由这些位组成的状态，以及这些状态对应的地址。</strong> 它不是电量、设备体积，也不是网络里已经存在的机器数量。</p>
+<p>还要区分“位的数量”和“取值中 1 的数量”。<code>0000</code> 与 <code>1111</code> 都有四位；前者并没有因为全是零而失去四位的信息空间。</p>
+<h3 id="2-状态组合与乘法原理">2. 状态组合与乘法原理</h3>
+<p>先暂时不讨论 IP。只看几个允许自由取 <code>0</code> 或 <code>1</code> 的位置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>可变位数</th>
+<th>可以形成的全部状态</th>
+<th>计数过程</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 位</td>
+<td><code>0</code>、<code>1</code></td>
+<td>2 种选择</td>
+</tr>
+<tr class="even">
+<td>2 位</td>
+<td><code>00</code>、<code>01</code>、<code>10</code>、<code>11</code></td>
+<td>第一位的 2 种选择，各自搭配第二位的 2 种选择</td>
+</tr>
+<tr class="odd">
+<td>3 位</td>
+<td><code>000</code>、<code>001</code>、<code>010</code>、<code>011</code>、<code>100</code>、<code>101</code>、<code>110</code>、<code>111</code></td>
+<td>前两位的每一种组合，又可以接 <code>0</code> 或 <code>1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>两位的计数是 <code>2 × 2</code>。原因不是“两位加在一起”，而是：第一位为 <code>0</code> 时有两种完整组合，第一位为 <code>1</code> 时也有两种完整组合，两组互不重复。</p>
+<p>再加一位，每个旧组合都有两个不同的后继，于是总数再次乘以 2。继续这个过程，h 个可变位的组合数，就是把 h 个 2 相乘：</p>
+<blockquote>
+<p><strong>2<sup>h</sup> = 2 × 2 × … × 2（共 h 个 2）。</strong></p>
+<p>底数 2 来自每个位的两种取值；指数 h 来自可以自由变化的位置数量。</p>
+</blockquote>
+<p>这里的“自由变化”是组合计数的条件：每个位置都可以取 <code>0</code> 或 <code>1</code>，且列出的组合均被计入。它不要求现实中随机生成地址，也不涉及概率上的独立性。</p>
+<figure><a class="image-link" href="assets/01_state_combinations.png" aria-label="查看图片：可变位逐层展开，每增加一位，组合数翻倍"><img src="assets/01_state_combinations.png" alt="可变位逐层展开，每增加一位，组合数翻倍" decoding="async"></a><figcaption>可变位逐层展开，每增加一位，组合数翻倍</figcaption></figure>
+<h3 id="3-指数的含义与零次幂">3. 指数的含义与零次幂</h3>
+<p>在表达式 <strong>2<sup>h</sup></strong> 中，h 是“有多少个二选一的位置”，结果是“这些位置能排列成多少种不同组合”。位数与组合数属于不同层次。</p>
+<p>例如，地址中的若干位已经固定，只有剩余 h 位允许变化，那么整个地址只可能有 2<sup>h</sup> 种取值。即使一个地址都没有分配，地址空间的大小也不会变；分配多少地址是另一件事。</p>
+<p><strong>h = 0 时为什么是 2<sup>0</sup> = 1？</strong></p>
+<p>因为没有任何位置可以继续选择，整个取值已经完全确定。把一个完整地址的所有位都固定后，得到的是这一个地址，而不是零个地址。</p>
+<p>也可以沿着上一节反推：减少一个可变位，组合数减半；从一个可变位的两种选择减少到零个可变位，只剩一种确定结果。IPv4 的 <code>/32</code> 就表示所有位都已固定的单个地址。</p>
+<h3 id="4-位权与进位">4. 位权与进位</h3>
+<p>上文用幂计算“状态有多少种”。把二进制串解释为一个非负整数时，幂还会表示<strong>每个位置对数值的贡献</strong>，这叫位权。</p>
+<p>从最右边开始，位置编号为 <code>0、1、2、…</code>。位置 k 的右侧恰好有 k 个更低的位置。</p>
+<p>以 k = 3 为例，右侧三位可以从 <code>000</code> 走到 <code>111</code>，一共有 2<sup>3</sup> 种状态。从 <code>000</code> 开始逐次加 1，经过 2<sup>3</sup>−1 次加法到达 <code>111</code>；再加一次，低三位归零，向左进位：</p>
+<blockquote>
+<p><code>0｜111 + 1 = 1｜000</code></p>
+</blockquote>
+<p>因此，一个完整低位周期包含 2<sup>3</sup> 次单位增加。左侧位置从 <code>0</code> 变成 <code>1</code>，所代表的数值增量就是 2<sup>3</sup>。</p>
+<p>推广到任意位置 k：右侧 k 位有 2<sup>k</sup> 种状态，遍历一个完整周期后向该位置进位，所以<strong>位置 k 的位权为 2<sup>k</sup></strong>。最右一位右侧没有其他位，位权为 2<sup>0</sup> = 1。</p>
+<figure><a class="image-link" href="assets/03_bit_weight.png" aria-label="查看图片：位权来自低位完成一个周期后的进位"><img src="assets/03_bit_weight.png" alt="位权来自低位完成一个周期后的进位" decoding="async"></a><figcaption>位权来自低位完成一个周期后的进位</figcaption></figure>
+<p>若各位取值依次为 b<sub>k</sub>，每个 b<sub>k</sub> 只能是 0 或 1，则整体数值由各位贡献相加：</p>
+<blockquote>
+<p><strong>数值 = b<sub>0</sub> × 2<sup>0</sup> + b<sub>1</sub> × 2<sup>1</sup> + b<sub>2</sub> × 2<sup>2</sup> + …</strong></p>
+</blockquote>
+<p>位为 <code>0</code> 时，该位置贡献零；位为 <code>1</code> 时，贡献该位置的位权。<code>1010</code> 因而表示 2<sup>3</sup> + 2<sup>1</sup>。这里的学习重点是位置与权重的关系，不是记住它换成十进制后的结果。</p>
+<h3 id="5-组合数量与最大编号">5. 组合数量与最大编号</h3>
+<p>h 位共有 2<sup>h</sup> 种组合。如果将它们按大小依次编号，最小编号从 0 开始，最大编号就是 <strong>2<sup>h</sup>−1</strong>。</p>
+<p>这与“有几种组合”没有矛盾。编号从 0 开始，会比数量少 1。例如三位有八种状态，编号从 0 到 7；把两端都算上，仍然是八个编号。</p>
+<p>全 <code>1</code> 为什么恰好表示最大编号？因为每个位置都贡献了自己的位权：</p>
+<blockquote>
+<p><strong>2<sup>0</sup> + 2<sup>1</sup> + … + 2<sup>h−1</sup> = 2<sup>h</sup>−1。</strong></p>
+</blockquote>
+<p>这条式子可以由进位直接理解：h 个连续的 <code>1</code> 再加 1，会变成第 h 位为 <code>1</code>、右侧 h 位全为 <code>0</code>，即 2<sup>h</sup>。所以加 1 之前必然少 1。</p>
+<p>现在再看一个八位字段：它有 <strong>2<sup>8</sup> 种状态</strong>，最大值为 <strong>2<sup>8</sup>−1</strong>。常见的 <code>255</code> 就是这个最大值；<code>256</code> 则是状态总数。</p>
+<p><strong>255 本身不是 2 的整数次幂。</strong> 它来自“八位全部为 1”以及“编号从零开始”这两个事实。八位的最大值为什么这样产生，远比孤立地记住 255 更重要。</p>
+<h3 id="6-ipv4-地址空间">6. IPv4 地址空间</h3>
+<p>IPv4 地址由 <strong>32 个二进制位</strong>组成。日常使用的点分十进制写法，将它分成四组，每组八位，各组的数值再以十进制显示。<a href="https://www.rfc-editor.org/rfc/rfc791.html">参考：RFC 791</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>层次</th>
+<th>结构</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一组</td>
+<td>8 位</td>
+<td>2<sup>8</sup> 种组合，最大编号为 2<sup>8</sup>−1</td>
+</tr>
+<tr class="even">
+<td>一个 IPv4 地址</td>
+<td>4 组 × 8 位</td>
+<td>32 位共同标识一个地址</td>
+</tr>
+<tr class="odd">
+<td>全部 IPv4 位模式</td>
+<td>32 位均可变化</td>
+<td>2<sup>32</sup> 种组合</td>
+</tr>
+</tbody>
+</table></div>
+<p>四组之间用点分隔，是为了便于书写和阅读。<strong>点不是天然的子网边界。</strong> 子网边界可能位于某一组内部，也可能跨过多个组。</p>
+<p>2<sup>32</sup> 描述的是全部位模式，并不意味着这些地址都能分配给普通互联网主机；地址用途还受协议与分配规则约束。下面先讨论一个给定前缀如何从这个空间中确定一个连续地址块。</p>
+<h3 id="7-固定前缀与可变主机位">7. 固定前缀与可变主机位</h3>
+<p>设前缀长度为 p，IPv4 总长为 32 位。前 p 位固定后，剩余可变位数为：</p>
+<blockquote>
+<p><strong>h = 32 − p；地址总数 = 2<sup>h</sup> = 2<sup>32−p</sup>。</strong></p>
+</blockquote>
+<p>以四位模型说明这个关系。前缀固定为 <code>10</code> 时，后两位可以变化，因此有 <code>1000、1001、1010、1011</code> 四种状态。如果再把第三位固定为 <code>0</code>，只剩 <code>1000、1001</code> 两种。</p>
+<figure><a class="image-link" href="assets/02_prefix_states.png" aria-label="查看图片：固定更多前缀位，剩余可变位减少，地址空间减半"><img src="assets/02_prefix_states.png" alt="固定更多前缀位，剩余可变位减少，地址空间减半" decoding="async"></a><figcaption>固定更多前缀位，剩余可变位减少，地址空间减半</figcaption></figure>
+<p>这里的“固定”是指<strong>一个具体地址块内部的成员都共享这些前缀位</strong>，不表示全世界所有地址的这些位都相同。不同地址块可以有不同的前缀取值。</p>
+<p><code>/p</code> 记录固定前缀占了多少位，而不是记录有多少台机器。地址长度始终为 32 位，变化的是网络部分与主机部分的分界。</p>
+<p>CIDR 使用明确的前缀长度描述地址块，不要求仅凭地址开头来推断 A、B、C 类的固定边界。工作中应读取实际 <code>/p</code> 或掩码。<a href="https://www.rfc-editor.org/rfc/rfc4632.html">参考：RFC 4632 §3.1</a></p>
+<h3 id="8-掩码与按位与">8. 掩码与按位与</h3>
+<p>连续前缀的子网掩码也是 32 位：<strong>左侧 p 个连续的 <code>1</code>，右侧 h 个连续的 <code>0</code>。</strong> 它用来标记应保留哪些位置、应清零哪些位置。</p>
+<p>“IP 与掩码按位与”是逐个位置应用下表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>IP 的这一位</th>
+<th>掩码的这一位</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此，掩码中的 <code>1</code> 表示<strong>保留 IP 原来这一位的值</strong>，不表示把 IP 强制变成 <code>1</code>；掩码中的 <code>0</code> 才表示把该位清零。<a href="https://www.rfc-editor.org/rfc/rfc1122.html">参考：RFC 1122 §3.3.1.1</a></p>
+<p>仍用四位模型，原地址为 <code>1011</code>，前缀长度为 2：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>固定前缀位置</th>
+<th>主机位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>原地址</td>
+<td><code>10</code></td>
+<td><code>11</code></td>
+</tr>
+<tr class="even">
+<td>掩码</td>
+<td><code>11</code></td>
+<td><code>00</code></td>
+</tr>
+<tr class="odd">
+<td>按位与的结果</td>
+<td><code>10</code></td>
+<td><code>00</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>结果留下了原地址的前缀，并把主机位全部清零，因此得到地址块的起点。IPv4 的 32 位运算完全遵循相同规则。</p>
+<p>在本教程的 CIDR 模型中，掩码的 <code>1</code> 必须连续位于左侧。不能任意排列 <code>1</code>、<code>0</code> 后仍按一个 <code>/p</code> 前缀解释。</p>
+<h3 id="9-网络边界与广播地址">9. 网络边界与广播地址</h3>
+<p>固定前缀后，h 个主机位所代表的偏移从 0 到 2<sup>h</sup>−1。设网络地址为 N，则完整地址范围为：</p>
+<blockquote>
+<p><strong>N 至 N + 2<sup>h</sup>−1，包含两端。</strong></p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>主机位的形式</th>
+<th>普通 IPv4 子网中的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>地址块起点</td>
+<td>h 位全为 <code>0</code></td>
+<td>网络地址，用来标识该地址块</td>
+</tr>
+<tr class="even">
+<td>中间位置</td>
+<td>既不是全 <code>0</code>，也不是全 <code>1</code></td>
+<td>通常用于接口地址</td>
+</tr>
+<tr class="odd">
+<td>地址块终点</td>
+<td>h 位全为 <code>1</code></td>
+<td>该子网的广播地址</td>
+</tr>
+</tbody>
+</table></div>
+<p>先由二进制求出“起点和终点”，再由 IPv4 规则确定它们的用途。这两个步骤要分开理解。<a href="https://www.rfc-editor.org/rfc/rfc1122.html">参考：RFC 1122 §3.2.1.3</a></p>
+<p>“广播地址”描述地址的协议含义，不保证路由器会转发从远处发来的定向广播。地址计算也不能据此推导实际通信一定成功。</p>
+<h3 id="10-地址数量与协议保留">10. 地址数量与协议保留</h3>
+<p>普通 IPv4 单播子网中，网络地址和广播地址不作为普通主机接口地址使用。因此，当采用这种分配模型且 h 至少为 2 时：</p>
+<blockquote>
+<p><strong>通常可分配数量 = 2<sup>h</sup> − 2。</strong></p>
+</blockquote>
+<p>减去的两个地址没有从位模式中消失；它们仍属于地址块，只是用途不同。<strong>“减 2”来自协议保留，不是二进制本身的数学性质。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>表达式</th>
+<th>正在描述什么</th>
+<th>是否由二进制计数直接决定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2<sup>h</sup></td>
+<td>h 个可变位的组合总数</td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td>2<sup>h</sup>−1</td>
+<td>从零开始的最大主机偏移</td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td>2<sup>h</sup>−2</td>
+<td>普通 IPv4 子网扣除两个保留地址后的数量</td>
+<td>还依赖地址使用规则</td>
+</tr>
+</tbody>
+</table></div>
+<p>网关使用普通接口地址，也会占用一个可分配名额。计算出的名额还需要扣除已经占用或被平台另外保留的部分，才是当前可分配余量。</p>
+<p>边界情况必须按用途处理：</p>
+<ul>
+<li><strong><code>/31</code>：</strong> 只剩一位，数学上有两个地址。在支持 RFC 3021 的点到点链路中，两者都可作为端点地址，不能计算成零个可用地址。</li>
+<li><strong><code>/32</code>：</strong> 没有可变位，表示一个确定地址。它常用于主机路由，不能把 2<sup>0</sup>−2 当作可用数量。</li>
+<li><strong><code>/0</code>：</strong> 作为路由前缀时没有固定位，可以匹配整个 IPv4 地址空间；这不表示整个空间可作为一个普通单播地址池。</li>
+</ul>
+<p><a href="https://www.rfc-editor.org/rfc/rfc3021.html" title="RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links">参考：RFC 3021 §2.1</a>、<a href="https://www.rfc-editor.org/rfc/rfc4632.html">RFC 4632 §3.1</a></p>
+<h3 id="11-前缀长度与容量变化">11. 前缀长度与容量变化</h3>
+<p>前缀从 p 增加到 p+1，相当于把原来可变的一个位置固定下来。原来每个组合可取 <code>0</code> 或 <code>1</code>，现在只保留其中一种选择，地址数因此减半：</p>
+<blockquote>
+<p><strong>2<sup>32−(p+1)</sup> = 2<sup>32−p</sup> ÷ 2。</strong></p>
+</blockquote>
+<p>反过来，前缀减少一位，就释放一个二选一的位置，地址数翻倍。</p>
+<p>前缀一次增加 s 位，地址总数缩小为原来的 <strong>1 / 2<sup>s</sup></strong>。例如 <code>/26</code> 比 <code>/24</code> 多固定两位，其完整地址数为后者的四分之一；这个结论不需要先背出两种掩码的十进制形式。</p>
+<p>这里比较的是<strong>地址总数</strong>。若两种普通子网各自扣除两个保留地址，“通常可分配数量”的比值就不再严格等于二分之一或四分之一。</p>
+<h3 id="12-子网划分与地址守恒">12. 子网划分与地址守恒</h3>
+<p>设父地址块有 h 个主机位。现在取其中靠左的 s 位，用来区分更小的子网。</p>
+<p>这些 s 位可以取 2<sup>s</sup> 种不同值，因此得到 <strong>2<sup>s</sup> 个子网</strong>。每个子网选定其中一种值后，还剩 h−s 个可变位，因而各包含 <strong>2<sup>h−s</sup> 个地址</strong>。</p>
+<blockquote>
+<p><strong>子网数量 × 每个子网的地址数</strong></p>
+<p><strong>= 2<sup>s</sup> × 2<sup>h−s</sup> = 2<sup>h</sup>。</strong></p>
+</blockquote>
+<p>子网划分没有创造新地址，只是把同一批地址分成多个互不重叠的组。</p>
+<p>例如用两位区分子网，子网标识就是 <code>00、01、10、11</code>。这是四种有效的前缀选择，不应在子网数量上再次机械地“减 2”。RFC 1878 的表格也包含全零、全一的子网编号。<a href="https://www.rfc-editor.org/rfc/rfc1878.html">参考：RFC 1878</a></p>
+<p>如果每个子网都采用普通 IPv4 的保留规则，那么各子网都要分别留出网络与广播地址。由此产生的可分配名额变化属于地址使用成本，不违背完整地址总量守恒。</p>
+<h3 id="13-掩码取值与子网步长">13. 掩码取值与子网步长</h3>
+<p>速查表中的掩码值可以从位结构推导，无须把它们看作一串无来由的常数。</p>
+<p>先看一个八位组。设左侧有 r 个 <code>1</code>、右侧有 k 个 <code>0</code>，满足 r+k=8。八位全 <code>1</code> 的值是 2<sup>8</sup>−1；右侧 k 位全 <code>1</code> 的值是 2<sup>k</sup>−1。</p>
+<p>把右侧这 k 位清零，相当于去掉它们的贡献，因此该组的掩码值 M 为：</p>
+<blockquote>
+<p><strong>M = (2<sup>8</sup>−1) − (2<sup>k</sup>−1) = 2<sup>8</sup>−2<sup>k</sup>。</strong></p>
+</blockquote>
+<p>两个“减 1”相互抵消，才得到后面的形式。比如 <code>11000000</code> 的右侧有六个零，它的值就是 2<sup>8</sup>−2<sup>6</sup>；前面的两个 <code>1</code> 也可直接按位权写成 2<sup>7</sup>+2<sup>6</sup>。两条路径得到同一个结果。</p>
+<p>查表时常见的“256 减去掩码某一段”因此可以改写为：</p>
+<blockquote>
+<p><strong>2<sup>8</sup> − M = 2<sup>k</sup>。</strong></p>
+</blockquote>
+<p>右侧 k 位走完一个周期，下一块在这一组的值就增加 2<sup>k</sup>，这就是步长的来源。</p>
+<p>将这个步长用于整个子网时，<strong>应选择网络与主机分界所在的组：它之前的掩码组均为全 <code>1</code>，之后的掩码组均为全 <code>0</code>。</strong> 不能任意取一个掩码组计算容量。分界恰好位于两组之间时，可以选择相邻的最后一个全 <code>1</code> 组或第一个全 <code>0</code> 组，并对应统计后续的主机字节。</p>
+<p>还必须注明步长的单位。如果选定组之后还有 t 个完整的主机字节，那么一个地址块共有 k+8t 个主机位，容量为 <strong>2<sup>k+8t</sup></strong>。此时 2<sup>k</sup> 表示“当前这一组增加多少”，并不直接等于地址总数。</p>
+<p>组内的值增加到 2<sup>8</sup> 时，需要向前一组进位，本组归零；它不能继续写成一个超出八位范围的十进制段。</p>
+<p>全 <code>1</code> 的组也符合公式：k=0，所以 M=2<sup>8</sup>−1；全 <code>0</code> 的组则 k=8，M=0。掩码各段的取值都来自同一条关系。</p>
+<h3 id="14-跨字节的主机位">14. 跨字节的主机位</h3>
+<p>主机位的长度由 <strong>32−p</strong> 决定，不受点分十进制的分组限制。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>前缀</th>
+<th>主机位的分布</th>
+<th>总组合数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/24</code></td>
+<td>最后一组的 8 位</td>
+<td>2<sup>8</sup></td>
+</tr>
+<tr class="even">
+<td><code>/26</code></td>
+<td>最后一组中的 6 位</td>
+<td>2<sup>6</sup></td>
+</tr>
+<tr class="odd">
+<td><code>/23</code></td>
+<td>第三组末尾 1 位，加第四组 8 位</td>
+<td>2<sup>1+8</sup></td>
+</tr>
+<tr class="even">
+<td><code>/20</code></td>
+<td>第三组末尾 4 位，加第四组 8 位</td>
+<td>2<sup>4+8</sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>例如 <code>/23</code> 的主机字段长九位。判断网络地址或广播地址，必须检查这九位是否<strong>整体</strong>全零或全一。</p>
+<p>在 <code>192.168.0.0/23</code> 中，<code>192.168.0.255</code> 的九位主机字段是 <code>0｜11111111</code>，不是全一；<code>192.168.1.0</code> 的九位主机字段是 <code>1｜00000000</code>，不是全零。它们都位于普通可分配范围内。</p>
+<p>由此可见，<code>.0</code> 和 <code>.255</code> 只是最后一个八位组的取值。只有知道真实前缀、找到完整主机字段之后，才有依据判断地址用途。</p>
+<h3 id="15-地址块的边界对齐">15. 地址块的边界对齐</h3>
+<p>把一个 IPv4 地址视作一个 32 位非负整数 A。若主机位有 h 个，那么把低 h 位清零，就是去掉不足一个完整地址块的余量。</p>
+<blockquote>
+<p><strong>网络地址 N = 向下取整(A ÷ 2<sup>h</sup>) × 2<sup>h</sup>。</strong></p>
+</blockquote>
+<p>因此，网络地址必须是 2<sup>h</sup> 的整数倍。完整范围为 N 至 N+2<sup>h</sup>−1，下一块从 N+2<sup>h</sup> 开始。</p>
+<p>“包含 2<sup>h</sup> 个连续地址”只是成为一个 <code>/p</code> 地址块的必要条件之一，<strong>起点还必须按该容量对齐</strong>。从任意接口地址开始数同样多的地址，可能跨越两个子网边界。</p>
+<p>按位与和上述整除公式是同一个操作的两种表达：前者清除主机位，后者去掉低位对应的余数。实际输入 <code>地址/p</code> 时，需区分它表示的是某个接口地址，还是要求已经对齐的网络地址。</p>
+<h3 id="16-容量规划与-vlsm">16. 容量规划与 VLSM</h3>
+<p>普通 IPv4 子网需要 H 个可用接口地址时，选择最小的 h，使：</p>
+<blockquote>
+<p><strong>2<sup>h</sup> − 2 ≥ H；再令 p = 32 − h。</strong></p>
+</blockquote>
+<p>H 应包含终端、网关、管理接口及计划保留的地址，不能只统计电脑台数。选出数学上刚好够用的子网后，还应单独判断增长空间是否足够。</p>
+<p>不同部门或链路可以使用不同的前缀长度。这种按需求使用不同掩码长度的方式通常称为 VLSM，即 Variable Length Subnet Mask，中文为<strong>可变长子网掩码</strong>。规划时可以先安排较大的地址块，再安排较小的地址块；每个地址块都必须对齐、位于父块内部且互不重叠。<a href="https://www.rfc-editor.org/rfc/rfc4632.html">相关前缀分配原则：RFC 4632 §3.1</a></p>
+<p>容量只回答“可以容纳多少地址”。可用父块、地址占用、路由、网关与 DHCP 配置共同决定方案能否实施。只修改一台设备的掩码，并不会自动扩展整个网络。</p>
+<h3 id="17-同网段判断与路由">17. 同网段判断与路由</h3>
+<p>在使用同一掩码 M 的计算模型中，两个地址 A、B 属于同一子网的条件是：</p>
+<blockquote>
+<p><strong>A 按位与 M = B 按位与 M。</strong></p>
+</blockquote>
+<p>如果两端配置了不同掩码，就应分别从各端的视角判断。A 可能把 B 当成本地目标，B 却把 A 当成远程目标；不能拿其中一端的结论替代另一端的回程判断。<a href="https://www.rfc-editor.org/rfc/rfc1122.html">参考：RFC 1122 §3.3.1.1</a></p>
+<p>常见以太网环境中，本地目标通常通过 ARP 获取链路层地址；远程目标通常交给路由选择的下一跳。默认网关只是没有更具体匹配路由时的一种选择，并非所有流量都会经过它。<a href="https://www.rfc-editor.org/rfc/rfc826.html">参考：RFC 826</a>、<a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812 §5.2.4.3</a></p>
+<p>同一地址块只是地址关系。VLAN、无线客户端隔离、访问控制、服务监听状态以及更具体的路由，都会影响实际通信。应结合实际路由表与目标业务响应进行核验。</p>
+<h3 id="18-计算示例与工具核验">18. 计算示例与工具核验</h3>
+<p>取接口 <code>192.168.1.130/26</code>。前 24 位恰好占前三组，剩余两位网络前缀位于第四组。第四组的二进制为 <code>10000010</code>，可按边界写成：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>第四组中的网络位</th>
+<th>第四组中的主机位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>接口地址</td>
+<td><code>10</code></td>
+<td><code>000010</code></td>
+</tr>
+<tr class="even">
+<td>网络地址</td>
+<td><code>10</code></td>
+<td><code>000000</code></td>
+</tr>
+<tr class="odd">
+<td>广播地址</td>
+<td><code>10</code></td>
+<td><code>111111</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>主机字段有六位，所以完整地址数是 2<sup>6</sup>；最大偏移是 2<sup>6</sup>−1；普通可分配数量是 2<sup>6</sup>−2。前三组不变，第四组保留 <code>10</code>，只改变后六位，因此能直接确定边界。对应的十进制结果见 A3 速查表。</p>
+<p>下面的 Python 代码使用标准库 <code>ipaddress</code>，根据接口配置计算地址块，并单独处理特殊前缀。它不遍历整个地址空间。<a href="https://docs.python.org/3/library/ipaddress.html">参考：Python ipaddress 文档</a></p>
+<pre class="python"><code>from ipaddress import IPv4Address, IPv4Interface
+
+
+def describe_ipv4(text: str) -&gt; None:
+    interface = IPv4Interface(text)
+    network = interface.network
+    p = network.prefixlen
+    h = 32 - p
+    first = int(network.network_address)
+    last = first + network.num_addresses - 1
+
+    print(&quot;接口：&quot;, interface)
+    print(&quot;掩码：&quot;, network.netmask)
+    print(&quot;所属地址块：&quot;, network)
+    print(f&quot;主机位：32 - {p} = {h}&quot;)
+    print(f&quot;地址总数：2**{h} = {network.num_addresses}&quot;)
+    print(&quot;完整范围：&quot;, IPv4Address(first), &quot;～&quot;, IPv4Address(last))
+
+    if p == 0:
+        print(&quot;/0 匹配全部 IPv4 地址，不能作为普通单播地址池解释。&quot;)
+    elif p == 31:
+        print(&quot;支持 RFC 3021 的点到点链路可使用两个端点地址。&quot;)
+    elif p == 32:
+        print(&quot;/32 表示一个确定地址。&quot;)
+    else:
+        print(&quot;网络地址：&quot;, IPv4Address(first))
+        print(&quot;广播地址：&quot;, IPv4Address(last))
+        print(&quot;通常可分配范围：&quot;,
+              IPv4Address(first + 1), &quot;～&quot;, IPv4Address(last - 1))
+        print(&quot;通常可分配数量：&quot;, network.num_addresses - 2)
+
+
+describe_ipv4(&quot;192.168.1.130/26&quot;)</code></pre>
+<p>Python 中幂运算写成 <code>2 ** h</code>；<code>2 ^ h</code> 是按位异或，不能用于这里的乘方计算。代码给出数学范围与普通分配模型，地址的实际用途和占用情况仍需根据网络环境确认。</p>
+<h3 id="19-概念练习">19. 概念练习</h3>
+<p>以下问题以解释关系为目标，不要求背诵十进制掩码表。</p>
+<p><strong>问题一：为什么增加一个可变位，组合总数会翻倍？</strong></p>
+<p>每个已有组合都可以分别搭配新位置的 <code>0</code> 和 <code>1</code>。两种结果不同，且旧组合之间不重叠，因此总数乘以 2。</p>
+<p><strong>问题二：为什么没有可变位仍然对应一个地址？</strong></p>
+<p>全部位置已经确定，只剩唯一的完整取值，因此 2<sup>0</sup>=1。没有选择余地不等于没有结果。</p>
+<p><strong>问题三：组合数量与最大编号为什么相差 1？</strong></p>
+<p>数量包含所有状态；编号从零开始。2<sup>h</sup> 个状态对应编号 0 至 2<sup>h</sup>−1。</p>
+<p><strong>问题四：IPv4 的“减 2”能否由乘法原理直接推导？</strong></p>
+<p>不能。乘法原理只得到完整组合数。普通 IPv4 子网另外规定了网络地址和广播地址的用途，才需要从普通主机分配数量中减去它们。</p>
+<p><strong>问题五：从父块取两位划分子网，地址总量为什么不变？</strong></p>
+<p>两位产生 2<sup>2</sup> 个子网，每个子网的剩余位数减少 2，容量成为原来的 1/2<sup>2</sup>。两者相乘仍是父块的完整地址数。</p>
+<p><strong>问题六：2<sup>h</sup> 与 2<sup>k</sup> 为什么形式相似、含义不同？</strong></p>
+<p>前者用 h 个可变位置计算有多少种组合；后者用某位置右侧的 k 个低位计算一个完整进位周期，从而确定该位置的权重。幂的来源都与二选一有关，但正在描述的对象不同。</p>
+<h3 id="20-关键关系汇总">20. 关键关系汇总</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>关系</th>
+<th>幂或减法的来源</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>状态数 = 2<sup>h</sup></td>
+<td>h 个位置，每个位置有两种选择</td>
+</tr>
+<tr class="even">
+<td>位置 k 的位权 = 2<sup>k</sup></td>
+<td>右侧 k 位完成一个完整周期，向该位置进位</td>
+</tr>
+<tr class="odd">
+<td>最大偏移 = 2<sup>h</sup>−1</td>
+<td>2<sup>h</sup> 个编号从零开始</td>
+</tr>
+<tr class="even">
+<td>IPv4 主机位 h = 32−p</td>
+<td>总长度减去已经固定的前缀长度</td>
+</tr>
+<tr class="odd">
+<td>普通可用数量 = 2<sup>h</sup>−2</td>
+<td>普通 IPv4 子网的两个地址保留规则</td>
+</tr>
+<tr class="even">
+<td>取 s 位划分：2<sup>s</sup> 个子网</td>
+<td>s 个子网标识位的全部组合</td>
+</tr>
+<tr class="odd">
+<td>每个子网容量 = 2<sup>h−s</sup></td>
+<td>划分后仍可自由变化的位数</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="第三部分-ipv6-前缀规则">第三部分 IPv6 前缀规则</h2>
+<p>IPv6 仍然通过“固定前缀、允许其余位变化”来描述地址范围。变化的是地址宽度、书写方式和协议规则。本部分的全局单播示例使用文档专用前缀 <code>2001:db8::/32</code>，用于说明，不代表可直接投入生产的地址分配。<a href="https://www.rfc-editor.org/rfc/rfc3849.html" title="RFC 3849 — IPv6 Address Prefix Reserved for Documentation">RFC 3849</a></p>
+<h3 id="c1-地址与前缀">C1. 地址与前缀</h3>
+<p>IPv6 协议规定，一个地址有 <strong>128 个二进制位</strong>。通常使用“地址/前缀长度”配置地址及相关前缀，不使用 IPv4 的 <code>255.255.255.0</code> 这类点分十进制掩码。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2、§2.3</a></p>
+<p>例如 <code>2001:db8:1234:5678::abcd/64</code>：斜线左边是一个 IPv6 地址；右边的 <code>64</code> 表示左侧 64 位属于前缀。数学上仍可将它理解为一个“左边 64 位为 1、右边 64 位为 0”的掩码，但通常直接写 <code>/64</code>。</p>
+<p>将后面的可变位清零，得到所属前缀 <code>2001:db8:1234:5678::/64</code>。接口地址和所属前缀表达的是不同对象，不能把接口末尾的 <code>abcd</code> 当成前缀的一部分。</p>
+<p><strong>前缀长度数的是二进制位，不是十六进制字符，也不是冒号分隔的组数。</strong> 地址配置、路由前缀和链路是否直达之间还有协议层面的区别，见 C10。</p>
+<h3 id="c2-十六进制与位数">C2. 十六进制与位数</h3>
+<p>十六进制使用 <code>0、1、2、3、4、5、6、7、8、9、a、b、c、d、e、f</code> 共 16 个符号，其中 <code>a</code> 到 <code>f</code> 分别表示十到十五。</p>
+<p>为什么一个十六进制字符对应 4 位二进制？每个二进制位有 0、1 两种状态，4 位可以组成：</p>
+<blockquote>
+<p><strong>2 × 2 × 2 × 2 = 2<sup>4</sup> = 16。</strong></p>
+</blockquote>
+<p>种不同的状态。这恰好与 16 个十六进制符号逐一对应：<code>0000</code> 对应 <code>0</code>，<code>1000</code> 对应 <code>8</code>，<code>1111</code> 对应 <code>f</code>。这里的 <strong>4 表示参与组合的二进制位数</strong>。</p>
+<p>IPv6 常用冒号十六进制形式书写。完整写法有 8 组，每组 4 个十六进制字符，因此：<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2.2</a></p>
+<blockquote>
+<p><strong>每组：4 个十六进制字符 × 每个字符 4 位 = 16 位。</strong></p>
+<p><strong>整个地址：8 组 × 每组 16 位 = 128 位。</strong></p>
+</blockquote>
+<p>128 位是协议选定的地址宽度；8 组和每组 4 个字符，是把这些位写成十六进制后的组织方式。</p>
+<p>再从组合数核对一次：每个十六进制字符有 16 种取值，四个字符共有 <strong>16<sup>4</sup> = (2<sup>4</sup>)<sup>4</sup> = 2<sup>16</sup></strong> 种组合。它与十六个二进制位的状态总数恰好相同。这里不能把“字符数量 4”误当成“二进制位数 4”。</p>
+<figure><a class="image-link" href="assets/04_ipv6_prefix.png" aria-label="查看图片：IPv6 的八组十六进制写法，以及 /64 示例中的固定前缀与可变位"><img src="assets/04_ipv6_prefix.png" alt="IPv6 的八组十六进制写法，以及 /64 示例中的固定前缀与可变位" decoding="async"></a><figcaption>IPv6 的八组十六进制写法，以及 /64 示例中的固定前缀与可变位</figcaption></figure>
+<h3 id="c3-零的省略规则">C3. 零的省略规则</h3>
+<p>IPv6 可以缩短书写，但地址本身不会因此变短。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2.2</a></p>
+<ol type="1">
+<li><strong>一组内部可以省略前导零。</strong> <code>0db8</code> 可以写成 <code>db8</code>；<code>0000</code> 可以写成 <code>0</code>。不能省略末尾零，例如 <code>1200</code> 不能写成 <code>12</code>。</li>
+<li><strong>连续的全零组可以写成 <code>::</code>，一个地址最多出现一次。</strong> 若出现两次，就无法唯一确定各自代替多少组。</li>
+<li><strong>定位前缀时，先补足 8 组。</strong> 不要根据缩写后的冒号数量判断边界。</li>
+</ol>
+<p>例如：</p>
+<pre class="text"><code>缩写：2001:db8:1234:5678::abcd
+展开：2001:0db8:1234:5678:0000:0000:0000:abcd</code></pre>
+<p>缩写中明确写出的有 5 组，因此 <code>::</code> 代替 <code>8−5=3</code> 个全零组。推荐的规范化写法还要求使用小写字母、优先压缩最长的连续零组；并列时选择靠左的一段，且不使用 <code>::</code> 只压缩单独一组零。这些是书写规范，不改变地址的数值。<a href="https://www.rfc-editor.org/rfc/rfc5952.html" title="RFC 5952 — A Recommendation for IPv6 Address Text Representation">RFC 5952 §4</a></p>
+<h3 id="c4-幂与地址容量">C4. 幂与地址容量</h3>
+<p>设前缀长度为 <code>p</code>。128 位中，左侧 <code>p</code> 位固定，剩余可变化的位数记为 <code>h</code>：</p>
+<blockquote>
+<p><strong>h = 128 − p；地址总量 = 2<sup>h</sup>。</strong></p>
+</blockquote>
+<p><code>2^h</code> 的含义是：<strong>每个可变位置都允许取 0 或 1，h 个位置共同组成的不同地址有多少种。</strong> 这些是地址状态，不是网络里已经存在的设备，也不是必须安装的物理开关。</p>
+<p>固定一位，就将这个位置从两个可能值限定为一个值，使范围缩小一半。因此前缀从 <code>/p</code> 变成 <code>/(p+1)</code>，地址容量由 <code>2^h</code> 变成 <code>2^(h−1)</code>。若所有位都固定，<code>h=0</code>，仍有唯一的地址状态，所以 <code>2^0=1</code>，不是零个地址。</p>
+<p>还应区分“状态数量”和“最大编号”。若给范围内的地址从零开始编号，编号从 <code>0</code> 到 <code>2^h−1</code>，共有 <code>2^h</code> 个。最大编号少一，是因为零本身也占一个位置，与是否保留地址无关。</p>
+<p>例如 <code>/64</code> 留下 64 个可变位，地址总量就是 <code>2^64</code>。理解指数来自多少个可变位即可，无需展开并记忆巨大的十进制结果。</p>
+<h3 id="c5-64-的使用条件">C5. /64 的使用条件</h3>
+<p>常规 IPv6 局域网通常使用 <code>/64</code>。原因包含具体链路和自动配置规则，而不是二进制数学规定前缀只能取 64。<a href="https://www.rfc-editor.org/rfc/rfc2464.html" title="RFC 2464 — Transmission of IPv6 Packets over Ethernet Networks">RFC 2464 §4</a> <a href="https://www.rfc-editor.org/rfc/rfc4862.html" title="RFC 4862 — IPv6 Stateless Address Autoconfiguration">RFC 4862 §5.5.3</a></p>
+<p><strong>SLAAC（Stateless Address Autoconfiguration，无状态地址自动配置）</strong> 根据路由器提供的前缀与接口标识生成地址。相关条件是：</p>
+<blockquote>
+<p><strong>前缀长度 + 该链路的接口标识长度 = 128。</strong></p>
+</blockquote>
+<p>以常见以太网为例，接口标识长度为 64 位，因此用于这一自动配置过程的前缀长度也为 64 位。不满足长度条件的前缀信息不能用于该过程生成地址；这不等于它不能作为路由前缀存在。<a href="https://www.rfc-editor.org/rfc/rfc2464.html" title="RFC 2464 — Transmission of IPv6 Packets over Ethernet Networks">RFC 2464 §4</a> <a href="https://www.rfc-editor.org/rfc/rfc4862.html" title="RFC 4862 — IPv6 Stateless Address Autoconfiguration">RFC 4862 §5.5.3(d)</a></p>
+<p>因此，<code>/48</code>、<code>/56</code> 等可以描述组织获得的地址块；<code>/64</code> 常用于实际局域网子网；其他用途还会出现 <code>/127</code>、<code>/128</code>。不能将不同层次的前缀都当成同一种接口配置。</p>
+<p>路由与转发应能处理从 <code>/0</code> 到 <code>/128</code> 的各个整数前缀长度，并按最长前缀匹配选择路线。这个要求与某种链路上的自动配置条件可以同时成立。<a href="https://www.rfc-editor.org/rfc/rfc7608.html" title="RFC 7608 — IPv6 Prefix Length Recommendation for Forwarding">RFC 7608 §1、§2</a></p>
+<h3 id="c6-地址块与子网划分">C6. 地址块与子网划分</h3>
+<p>把 <code>/p</code> 地址块划分为 <code>/q</code> 子网，其中 <code>p≤q≤128</code>，多固定的位数是 <code>q−p</code>。这些位承担子网编号，每位有两种取值，所以：</p>
+<blockquote>
+<p><strong>子网数量 = 2<sup>q−p</sup>。</strong></p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>父地址块</th>
+<th>子网前缀</th>
+<th>用于子网编号的位</th>
+<th>子网数量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>2001:db8:1234::/48</code></td>
+<td><code>/64</code></td>
+<td>第四组的全部 16 位</td>
+<td><code>2^(64−48)=2^16</code></td>
+</tr>
+<tr class="even">
+<td><code>2001:db8:1234:5600::/56</code></td>
+<td><code>/64</code></td>
+<td>第四组末尾的 8 位</td>
+<td><code>2^(64−56)=2^8</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行中，前 3 组已经占用 <code>3×16=48</code> 位，第四组可从 <code>0000</code> 变化到 <code>ffff</code>，每一种取值选出一个 <code>/64</code>。</p>
+<p>第二行中，前 3 组加第四组开头的两个十六进制字符 <code>5</code>、<code>6</code>，共占用 <code>48+2×4=56</code> 位。第四组剩下两个十六进制字符，也就是 8 位，可以变化，因此子网从 <code>…:5600::/64</code> 排到 <code>…:56ff::/64</code>。</p>
+<p>这里数的是地址块中可以区分出多少个子网；每个 <code>/64</code> 内部还保留另外 64 个可变位。子网数量和单个子网的地址容量是两层计数。</p>
+<p>划分没有创造或丢失地址，只是把原有状态分组。例如第一行中，16 位负责选择子网，余下 64 位负责选择该子网内的地址，二者合起来仍然是父地址块的 80 个可变位：<code>2^16×2^64=2^80</code>。</p>
+<h3 id="c7-非四位对齐前缀">C7. 非四位对齐前缀</h3>
+<p>前缀长度不一定是 4 的倍数，因此边界可能落在一个十六进制字符内部。以 <code>2001:db8:1234:5678::abcd/62</code> 为例：</p>
+<ol type="1">
+<li>前 3 组占 <code>3×16=48</code> 位，还需固定 <code>62−48=14</code> 位。</li>
+<li>第四组 <code>5678</code> 中，<code>567</code> 占 <code>3×4=12</code> 位，最后一个字符还要固定 <code>14−12=2</code> 位。</li>
+<li><code>8</code> 的二进制是 <code>1000</code>。保留前两位，使用的局部掩码就是 <code>1100</code>：<code>1000 AND 1100 = 1000</code>。</li>
+<li>最后两位允许变化，所以最后一个字符可以是下表中的四种状态。</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>固定的前两位</th>
+<th>可变的后两位</th>
+<th>完整四位</th>
+<th>十六进制</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>10</code></td>
+<td><code>00</code></td>
+<td><code>1000</code></td>
+<td><code>8</code></td>
+</tr>
+<tr class="even">
+<td><code>10</code></td>
+<td><code>01</code></td>
+<td><code>1001</code></td>
+<td><code>9</code></td>
+</tr>
+<tr class="odd">
+<td><code>10</code></td>
+<td><code>10</code></td>
+<td><code>1010</code></td>
+<td><code>a</code></td>
+</tr>
+<tr class="even">
+<td><code>10</code></td>
+<td><code>11</code></td>
+<td><code>1011</code></td>
+<td><code>b</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>因此第四组范围是 <code>5678～567b</code>，后面的四组全部允许变化。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>网络前缀</td>
+<td><code>2001:db8:1234:5678::/62</code></td>
+</tr>
+<tr class="even">
+<td>范围下界</td>
+<td><code>2001:db8:1234:5678::</code></td>
+</tr>
+<tr class="odd">
+<td>范围上界</td>
+<td><code>2001:db8:1234:567b:ffff:ffff:ffff:ffff</code></td>
+</tr>
+<tr class="even">
+<td>可变位数</td>
+<td><code>128−62=66</code>，即第四组剩余 2 位，加后四组的 64 位</td>
+</tr>
+<tr class="odd">
+<td>地址总量</td>
+<td><code>2^66</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>这个 <code>/62</code> 还可以划成 <code>2^(64−62)=2^2</code> 个 <code>/64</code>。它描述一个地址范围，并不表示应该把整个范围直接配置成普通局域网。</p>
+<h3 id="c8-地址边界与分配">C8. 地址边界与分配</h3>
+<p><strong>IPv6 没有广播地址。</strong> 需要送达一组节点的相关功能使用组播等机制。因此，C7 中的范围上界只是所有可变位均为 1 的数值结果，不能称为广播地址。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2</a></p>
+<p>也不能照搬 IPv4 普通子网的 <code>2^h−2</code>。其中减去的两个地址来自 IPv4 的具体用途约定，二进制本身没有“必须减二”的规则。</p>
+<p>同样，<code>2^h</code> 只是范围内的地址总量，并不保证每个地址都能任意分配。例如 IPv6 存在子网路由器任播地址等规定；实际分配还要遵循地址用途、设备及网络规划。网关的接口地址也需要纳入规划。一台设备还可能拥有多个 IPv6 地址，因此地址总量不能直接换算成设备数量。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2.1、§2.6.1</a></p>
+<h3 id="c9-特殊前缀">C9. 特殊前缀</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>前缀</th>
+<th>可变位及地址状态</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/127</code></td>
+<td><code>128−127=1</code>，共 <code>2^1</code> 个地址</td>
+<td>路由器之间的点到点链路</td>
+</tr>
+<tr class="even">
+<td><code>/128</code></td>
+<td><code>128−128=0</code>，共 <code>2^0=1</code> 个地址</td>
+<td>精确指定单个地址，例如主机路由</td>
+</tr>
+<tr class="odd">
+<td><code>/0</code></td>
+<td>固定 0 位，覆盖整个 IPv6 地址空间</td>
+<td>路由表中的默认前缀 <code>::/0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>2001:db8:100::2/127</code> 包含 <code>2001:db8:100::2</code> 和 <code>2001:db8:100::3</code>。RFC 6164 专门规定了路由器间点到点链路使用 <code>/127</code> 的方式，包括相应的任播处理；不能据此认定普通局域网或 SLAAC 也应使用 <code>/127</code>。<a href="https://www.rfc-editor.org/rfc/rfc6164.html" title="RFC 6164 — Using 127-Bit IPv6 Prefixes on Inter-Router Links">RFC 6164 §5、§6</a></p>
+<p><code>/128</code> 和 <code>/0</code> 都可以从“固定多少位”直接理解：前者完全固定，后者没有限制。<code>::/0</code> 作为默认路由前缀，并不表示应该把普通接口配置成一个横跨全部 IPv6 地址空间的子网。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2.3</a> <a href="https://www.rfc-editor.org/rfc/rfc4191.html" title="RFC 4191 — Default Router Preferences and More-Specific Routes">RFC 4191 §2.2</a></p>
+<h3 id="c10-网关与链路判断">C10. 网关与链路判断</h3>
+<p>IPv6 默认网关可能使用链路本地地址，例如 <code>fe80::1</code>。链路本地地址属于 <code>fe80::/10</code> 范围，其通信范围限于所在链路；不能因为它与主机的 <code>2001:db8:…</code> 全局单播前缀不同，就判定网关配置错误。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291 §2.5.6</a></p>
+<p><strong>RA（Router Advertisement，路由器通告）</strong> 可以提供默认路由器及前缀信息。有效 RA 的源地址是链路本地地址。<strong>ND（Neighbor Discovery，邻居发现）</strong> 承担路由器发现、邻居地址解析等工作。使用链路本地下一跳时，必须结合正确的接口，才能确定它位于哪一条链路。<a href="https://www.rfc-editor.org/rfc/rfc4861.html" title="RFC 4861 — Neighbor Discovery for IP version 6 (IPv6)">RFC 4861 §3.1、§6.1.2</a></p>
+<p>还需区分两件事：前缀计算回答“一个地址是否属于某个数值范围”；主机的链路判断回答“数据包是否可以在本链路直接发送”。IPv6 的地址分配与链路直达判断在协议上分开处理；仅凭一个已分配的地址，不能断定它所属的整个前缀都在本链路上。RA 中用于自动配置与用于链路判断的信息也有各自的标志。因此排查时应同时查看实际地址、路由表、链路前缀信息和接口，不能只比较地址文本。<a href="https://www.rfc-editor.org/rfc/rfc5942.html" title="RFC 5942 — IPv6 Subnet Model: The Relationship between Links and Subnet Prefixes">RFC 5942 §1、§3</a> <a href="https://www.rfc-editor.org/rfc/rfc4861.html" title="RFC 4861 — Neighbor Discovery for IP version 6 (IPv6)">RFC 4861 §4.6.2</a></p>
+<h3 id="c11-ipv4-与-ipv6-对照">C11. IPv4 与 IPv6 对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>比较项</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>地址宽度</td>
+<td>32 位</td>
+<td>128 位</td>
+</tr>
+<tr class="even">
+<td>常见写法</td>
+<td>点分十进制</td>
+<td>冒号十六进制，可按规则压缩零</td>
+</tr>
+<tr class="odd">
+<td>前缀配置</td>
+<td>点分掩码或 <code>/p</code></td>
+<td>通常使用 <code>/p</code></td>
+</tr>
+<tr class="even">
+<td>可变位数</td>
+<td><code>h=32−p</code></td>
+<td><code>h=128−p</code></td>
+</tr>
+<tr class="odd">
+<td>地址总量</td>
+<td><code>2^h</code></td>
+<td><code>2^h</code></td>
+</tr>
+<tr class="even">
+<td>可分配地址</td>
+<td>普通广播子网常用 <code>2^h−2</code>，另有例外</td>
+<td>没有统一的“总量减二”公式，按地址用途与协议规则确定</td>
+</tr>
+<tr class="odd">
+<td>广播</td>
+<td>存在广播机制</td>
+<td>没有广播地址，相关功能使用组播等机制</td>
+</tr>
+<tr class="even">
+<td>点到点特殊前缀</td>
+<td><code>/31</code>，需符合相应链路规则</td>
+<td><code>/127</code>，用于规定的路由器间点到点链路</td>
+</tr>
+<tr class="odd">
+<td>默认路由前缀</td>
+<td><code>0.0.0.0/0</code></td>
+<td><code>::/0</code></td>
+</tr>
+<tr class="even">
+<td>网关判断</td>
+<td>常规配置结合本地前缀与路由核验</td>
+<td>还要正确理解链路本地下一跳、RA 和链路判断</td>
+</tr>
+</tbody>
+</table></div>
+<p>两者共同的数学基础是“固定前缀、枚举剩余位”。地址是否用于广播、任播、接口或其他用途，则由相应协议另行规定。<a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291</a> <a href="https://www.rfc-editor.org/rfc/rfc3021.html" title="RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links">RFC 3021</a> <a href="https://www.rfc-editor.org/rfc/rfc6164.html" title="RFC 6164 — Using 127-Bit IPv6 Prefixes on Inter-Router Links">RFC 6164</a></p>
+<h2 id="参考资料">参考资料</h2>
+<p>正文中的链接指向协议文档或官方库文档。下表按主题列出主要依据。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>主题</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IPv4 地址与主机行为</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc791.html">RFC 791</a>、<a href="https://www.rfc-editor.org/rfc/rfc1122.html">RFC 1122</a></td>
+</tr>
+<tr class="even">
+<td>CIDR 与地址块</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc4632.html">RFC 4632</a>、<a href="https://www.rfc-editor.org/rfc/rfc1878.html">RFC 1878</a></td>
+</tr>
+<tr class="odd">
+<td>IPv4 路由与地址解析</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812</a>、<a href="https://www.rfc-editor.org/rfc/rfc826.html">RFC 826</a></td>
+</tr>
+<tr class="even">
+<td>IPv4 点到点前缀</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc3021.html" title="RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links">RFC 3021</a></td>
+</tr>
+<tr class="odd">
+<td>IPv6 地址与文本形式</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc4291.html" title="RFC 4291 — IPv6 Addressing Architecture">RFC 4291</a>、<a href="https://www.rfc-editor.org/rfc/rfc5952.html" title="RFC 5952 — A Recommendation for IPv6 Address Text Representation">RFC 5952</a></td>
+</tr>
+<tr class="even">
+<td>IPv6 自动配置</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc2464.html" title="RFC 2464 — Transmission of IPv6 Packets over Ethernet Networks">RFC 2464</a>、<a href="https://www.rfc-editor.org/rfc/rfc4862.html" title="RFC 4862 — IPv6 Stateless Address Autoconfiguration">RFC 4862</a></td>
+</tr>
+<tr class="odd">
+<td>IPv6 前缀与转发</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc7608.html" title="RFC 7608 — IPv6 Prefix Length Recommendation for Forwarding">RFC 7608</a>、<a href="https://www.rfc-editor.org/rfc/rfc6164.html" title="RFC 6164 — Using 127-Bit IPv6 Prefixes on Inter-Router Links">RFC 6164</a></td>
+</tr>
+<tr class="even">
+<td>IPv6 邻居发现与链路判断</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc4861.html" title="RFC 4861 — Neighbor Discovery for IP version 6 (IPv6)">RFC 4861</a>、<a href="https://www.rfc-editor.org/rfc/rfc5942.html" title="RFC 5942 — IPv6 Subnet Model: The Relationship between Links and Subnet Prefixes">RFC 5942</a></td>
+</tr>
+<tr class="odd">
+<td>IPv6 默认路由与示例地址</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc4191.html" title="RFC 4191 — Default Router Preferences and More-Specific Routes">RFC 4191</a>、<a href="https://www.rfc-editor.org/rfc/rfc3849.html" title="RFC 3849 — IPv6 Address Prefix Reserved for Documentation">RFC 3849</a></td>
+</tr>
+<tr class="even">
+<td>Python 地址计算</td>
+<td><a href="https://docs.python.org/3/library/ipaddress.html">ipaddress 标准库</a></td>
+</tr>
+</tbody>
+</table></div>
+</main></div>
+<script>
+(() => {
+  const shell = document.querySelector('.nav-shell');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  const allLinks = Array.from(document.querySelectorAll('[data-nav]'));
+  const links = new Map(allLinks.map(link => [link.dataset.nav, link]));
+  const targets = ["第一部分-ipv4-基础应用", "a1-适用范围", "a2-核心概念", "a3-掩码速查", "a4-配置记录", "a5-应用示例", "a6-故障排查", "a7-阅读索引", "第二部分-ipv4-原理详解", "1-二进制位与状态", "2-状态组合与乘法原理", "3-指数的含义与零次幂", "4-位权与进位", "5-组合数量与最大编号", "6-ipv4-地址空间", "7-固定前缀与可变主机位", "8-掩码与按位与", "9-网络边界与广播地址", "10-地址数量与协议保留", "11-前缀长度与容量变化", "12-子网划分与地址守恒", "13-掩码取值与子网步长", "14-跨字节的主机位", "15-地址块的边界对齐", "16-容量规划与-vlsm", "17-同网段判断与路由", "18-计算示例与工具核验", "19-概念练习", "20-关键关系汇总", "第三部分-ipv6-前缀规则", "c1-地址与前缀", "c2-十六进制与位数", "c3-零的省略规则", "c4-幂与地址容量", "c5-64-的使用条件", "c6-地址块与子网划分", "c7-非四位对齐前缀", "c8-地址边界与分配", "c9-特殊前缀", "c10-网关与链路判断", "c11-ipv4-与-ipv6-对照"].map(id => document.getElementById(id)).filter(Boolean);
+  let current = null, scheduled = false;
+  const setActive = id => {
+    if (id === current) return;
+    current = id;
+    allLinks.forEach(link => link.removeAttribute('aria-current'));
+    const selected = links.get(id);
+    if (!selected) return;
+    selected.setAttribute('aria-current', 'location');
+    const group = selected.closest('.toc-group');
+    if (group && selected.classList.contains('toc-link')) group.open = true;
+    if (!mobile.matches) {
+      const parent = shell.getBoundingClientRect();
+      const row = selected.getBoundingClientRect();
+      if (row.top < parent.top + 15) shell.scrollTop -= parent.top + 15 - row.top;
+      else if (row.bottom > parent.bottom - 15) shell.scrollTop += row.bottom - parent.bottom + 15;
+    }
+  };
+  const update = () => {
+    scheduled = false;
+    let last = null;
+    for (const heading of targets) {
+      if (heading.getBoundingClientRect().top <= 155) last = heading.id;
+      else break;
+    }
+    setActive(last);
+  };
+  const schedule = () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  };
+  const adapt = () => { shell.open = !mobile.matches; schedule(); };
+  adapt();
+  if (mobile.addEventListener) mobile.addEventListener('change', adapt);
+  else mobile.addListener(adapt);
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('load', schedule);
+  allLinks.forEach(link => link.addEventListener('click', () => {
+    if (mobile.matches) shell.open = false;
+    const target = link.dataset.nav;
+    setActive(target);
+  }));
+})();
+</script></body></html>

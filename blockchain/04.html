@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>钱包与授权 · JobsDocs</title><meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="reader.css">
+<script defer src="search.js"></script><script defer src="reader.js"></script>
+</head><body>
+<a class="skip" href="#start">跳转到正文</a>
+<header><div class="wide bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="mark.svg" alt="">JobsDocs</a>
+  <span class="divider">/</span><a class="book" href="index.html">区块链</a>
+  <div class="spacer"></div><a class="ai" href="09.html">AI 与区块链</a>
+  <button id="search" aria-label="搜索全书"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索全书</span><kbd>⌘ K</kbd></button>
+  <button id="menu" aria-label="打开目录">目录</button>
+</div><div id="meter"></div></header>
+
+<div class="wide layout" id="start">
+  <aside class="chapters"><nav aria-label="专题目录"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" aria-current="page"><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></aside>
+  <main>
+    <div class="meta">专题 04　 /　 约 11 分钟</div>
+    <h1>钱包与授权</h1>
+    <article><p>知道一个公开地址就能查账，发起支出还需要相应权限。把查账、恢复、签名和授权分开，就能看清一款钱包实际交给你哪些权力。</p>
+<h2 id="wallets"><small>01</small><span>谁保管密钥，谁能批准支出</span></h2>
+<p>先分开三个维度。谁保管密钥，谁验证链上状态，谁能批准支出？同一套钱包可以用硬件签名、经第三方节点查余额，再由多签合约验证。若要给 AI 开权限，先明确它只能观察、能拟单，还是能在限定条件下执行，参见<a href="09.html#agent-permissions">代理权限检查</a>。</p>
+<h3 id="section-2"><small>1.1</small><span>收款地址与代币合约地址</span></h3>
+<p>收款地址用于指定链上的接收目标，可能对应密钥、脚本或合约。知道一个公开地址可以查询相关记录。花费权限则取决于签名、脚本或账户规则。</p>
+<p>合约地址用来定位代币的管理逻辑。在以太坊上接收 ERC-20 代币时，代币合约地址用于识别资产，收款地址用于指定余额归属。两者都是地址，作用完全不同。</p>
+<h3 id="section-3"><small>1.2</small><span>自己验证、远端查询与平台托管</span></h3>
+<ul>
+<li><strong>全节点</strong>。连接自有全节点的钱包可独立验证交易和区块。全节点可以在验证后修剪历史数据，参与验证本身没有普遍的自动奖励。</li>
+<li><strong>简化支付验证（SPV）</strong>。传统 SPV 钱包用区块头和交易包含证明检查交易，依赖的安全假设与全节点不同。许多移动钱包直接查询远端服务，两者也要区分。网页登录无需也不应向网站提交原始私钥。</li>
+<li><strong>平台托管</strong>。交易所可为用户分配充值地址，签名密钥由平台控制。用户能否提现还取决于平台账本和审批机制。</li>
+</ul>
+<h3 id="section-4"><small>1.3</small><span>冷钱包、暖钱包与热钱包</span></h3>
+<p><a href="https://bitcoin.org/en/secure-your-wallet" target="_blank" rel="noreferrer noopener"><strong>冷钱包</strong></a>强调密钥生成与签名环境隔离。联网端构造未签名交易，离线端独立核对收款地址、金额、费用及授权范围，签名后只把已签交易交回联网端广播。</p>
+<p>硬件设备、纸质备份和完全离线签名是不同的保护手段。备份泄露、设备丢失、恶意授权或在看不懂的消息上签字仍会造成损失。不要为了日常付款把冷端助记词导入联网钱包。</p>
+<p>“暖钱包”是一些托管服务对中间层的称呼。可能要求人工介入、延时或分级审批。要看密钥是否隔离、网络能否直接触发签名和每笔的额度上限。</p>
+<p>热钱包在联网环境中可发起签名。软件应隔离密钥并校验调用权限。适合高频操作的账户可单设小额预算，避免把长期储备交给自动化程序。</p>
+<h3 id="section-5"><small>1.4</small><span>观察钱包与浏览器插件</span></h3>
+<p>观察钱包仅需地址、脚本描述或相应的扩展公钥。它可查余额和历史，也可准备未签名交易，签名交给独立设备完成。把私钥或助记词导入观察端会破坏原有的隔离。</p>
+<p>浏览器插件钱包可以管理账户、发起转账和合约调用，也可以连接硬件签名器。看到插件界面还需核对它把密钥存在哪里，链上状态由哪个节点提供。</p>
+<h2 id="hd-wallet"><small>02</small><span>一份备份怎样管理多个地址</span></h2>
+<p>比特币钱包把可支配的<a href="01.html#chain-basics">未花费交易输出</a>汇总成余额。这些输出可能分属许多地址。为不同收款使用不同地址，可以减少公开复用造成的关联。</p>
+<p>分层确定性钱包（HD Wallet）从种子生成包含密钥与链码的扩展密钥，再按约定的路径派生子密钥。备份时要区分整棵树的恢复材料与某个子地址的单把私钥。把观察权限交给第三方也有隐私成本，对方可能关联一批收款地址。</p>
+<h3 id="section-7"><small>2.1</small><span>普通派生、硬化派生与观察权限</span></h3>
+<p><a href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank" rel="noreferrer noopener"><strong>BIP-32</strong></a> 区分普通与硬化派生。普通索引范围是 0 到 2³¹ − 1。路径中的 <code>44'</code> 表示硬化索引。只有扩展公钥时，不能跨过硬化层级继续派生。</p>
+<p>扩展私钥（<code>xprv</code>）可以派生普通和硬化分支。扩展公钥（<code>xpub</code>）只可继续派生普通子公钥。观察钱包能据此生成收款地址和查账，无法直接批准转账。</p>
+<details>
+<summary>展开查看密钥树、观察分支与路径示例</summary>
+<p>从根节点开始，每个分支都有自己的索引。</p>
+<div class="sample"><pre><code class="language-text">root
+│
+├─────────────┬─────────────┐
+│             │             │
+▼             ▼             ▼
+k0            k1            k2 ...
+│             │             │
+├──┬──┐       ├──┬──┐       ├──┬──┐
+│  │  │       │  │  │       │  │  │
+▼  ▼  ▼       ▼  ▼  ▼       ▼  ▼  ▼
+k0 k1 k2 ...  k0 k1 k2 ...  k0 k1 k2 ...
+</code></pre></div>
+<p>下面的普通派生分支可以单独交给观察钱包。</p>
+<div class="sample"><pre><code class="language-text">xprv ────────&gt; xpub
+  │              │
+  │              │
+  │              │
+  ▼              ▼
+xprv-0 ──────&gt; xpub-0
+
+xpub
+│
+├───────┬───────┐
+│       │       │
+▼       ▼       ▼
+xpub-0  xpub-1  xpub-2  ...
+</code></pre></div>
+<p>约定根节点写作 <code>m</code>。例如，<code>m/0/2</code> 先取索引 0，再从该分支取索引 2。</p>
+<div class="sample"><pre><code class="language-text">m
+│
+├──────────────────────┐
+│                      │
+▼                      ▼
+m/0                    m/1 ...
+│                      │
+├─────┬─────┐          ├─────┬─────┐
+│     │     │          │     │     │
+▼     ▼     ▼          ▼     ▼     ▼
+m/0/0 m/0/1 m/0/2 ...  m/1/0 m/1/1 m/1/2 ...
+</code></pre></div>
+</details>
+<p>备份根扩展私钥的同时要保护所有子账户的隐私。根备份泄露时，按整个钱包受影响处理。观察钱包只分发完成任务所需账户的扩展公钥，不向外部工具提供子私钥或助记词。</p>
+<h3 id="section-8"><small>2.2</small><span>地址监控和找零</span></h3>
+<p>钱包通常只监控自己已使用的地址和一段尚未使用的地址。以 BIP-44 为例，外部收款路径形如 <code>m/44'/0'/0'/0/x</code>，实际扫描范围取决于钱包的地址发现策略，还要单独关注找零分支。</p>
+<p>节点或索引器发现相关输出时记录它，后续输入引用并花费该输出时再扣除。</p>
+<details>
+<summary>扩展阅读 · 布隆过滤器怎样预筛选记录</summary>
+<p>哈希表用于精确查询。内存有限并且可以接受预筛选误报时，可使用 Burton Howard Bloom 于 1970 年提出的布隆过滤器。把元素映射到位数组的多个位置并置位。</p>
+<p>如果有相应位未设置，说明元素不在已正确插入的集合中。若相关位都设置了，仍可能误报，需要查原始数据。
+标准布隆过滤器添加容易、删除困难，需根据预计元素总量和可接受的误报率选择大小。
+类似方法还可用于垃圾邮件过滤与缓存查询。</p>
+</details>
+<h2 id="section-9"><small>03</small><span>助记词、私钥与恢复范围</span></h2>
+<blockquote>私钥和助记词一旦公开就不能再用于存放资产。</blockquote>
+<ul>
+<li>普通单签钱包会从密钥对应的公钥和脚本规则得到收款地址，私钥用于签名。</li>
+<li>单个私钥只能恢复相应的权限。多签、合约账户、托管平台和带找零地址的 HD 钱包都要按各自的恢复机制处理。</li>
+</ul>
+<h3 id="section-10"><small>3.1</small><span>如何识别备份格式</span></h3>
+<p>比特币私钥可以用 256 位二进制数表示。旧版主网钱包导出的 WIF 字符串常以 <code>5</code>、<code>K</code> 或 <code>L</code> 开头。使用 <a href="https://zh.wikipedia.org/wiki/Base58" target="_blank" rel="noreferrer noopener"><strong>Base58</strong></a> 编码时避开了容易混淆的 <code>0</code>、<code>O</code>、<code>I</code>、<code>l</code>，也省去了 <code>+</code>、<code>/</code>，便于人工录入和整串选择。</p>
+<p>常见的 HD 钱包把随机熵和校验信息编码成助记词。恢复时，钱包根据助记词和可选口令生成种子，再按派生路径得到相应密钥。签名由密钥完成。</p>
+
+<h3 id="section-11"><small>3.2</small><span>恢复后为什么看不到余额</span></h3>
+<ul>
+<li>
+<p>一组助记词可以派生许多账户。泄露一组助记词可能影响多个网络和账户，远超泄露单一子地址的范围。</p>
+</li>
+<li>
+<p>要恢复到原账户，须核对钱包标准、词序、附加口令、路径、脚本类型与账户索引。附加口令不同可能打开另一组有效但余额为空的账户。</p>
+</li>
+<li>
+<p>如果提示词组无效，在可信离线环境按原始备份复核词序和词表。不要把真实词组提交给网页、聊天机器人、客服或在线修复工具。参见<a href="https://ethereum.org/security/scams/" target="_blank" rel="noreferrer noopener"><strong>钱包防骗说明</strong></a>。</p>
+</li>
+<li>
+<p><a href="https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt" target="_blank" rel="noreferrer noopener"><strong>英文词库</strong></a></p>
+</li>
+<li>
+<p><a href="https://github.com/bitcoin/bips/blob/master/bip-0039/chinese_simplified.txt" target="_blank" rel="noreferrer noopener"><strong>简体中文词库</strong></a></p>
+</li>
+<li>
+<p>单签密钥及全部备份遗失，且没有恢复机制时，相应资产往往无法再动用，链上供应量不会因此自动减少。</p>
+</li>
+<li>
+<p>两条链即使采用相同签名算法，也要检查地址派生、实际控制人、合约部署和托管策略。同一私钥在多个网络复用会扩大泄露影响。具体处理见<a href="10.html#misdirected">错链 FAQ</a>。</p>
+</li>
+</ul>
+<h2 id="section-12"><small>04</small><span>BIP 钱包规范分别约定了什么</span></h2>
+<p>比特币改进提案（BIP）用来讨论互操作标准、设计指南和协作流程。早期的 BIP-1 和 BIP-2 记录了提案流程的演变。标准类提案可以涉及交易验证，信息类提供说明，流程类讨论协作方式。</p>
+<p><a href="https://github.com/bitcoin/bips" target="_blank" rel="noreferrer noopener"><strong>BIP 仓库</strong></a>用于公开提案、评审和记录状态。提案获得编号、实现进入某个客户端、网络按新规则运行，是三个不同的里程碑。钱包规范还需核对各个钱包实际支持的版本。</p>
+<blockquote>
+<p>恢复同一个钱包时，通常要同时核对助记词、密钥树和路径约定。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>提案</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIP-11</td>
+<td>多重签名输出</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki#extended-keys" target="_blank" rel="noreferrer noopener"><strong>BIP-32</strong></a></td>
+<td>规定扩展密钥和层级派生</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noreferrer noopener"><strong>BIP-39</strong></a></td>
+<td>定义助记词与种子的转换</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki" target="_blank" rel="noreferrer noopener"><strong>BIP-44</strong></a></td>
+<td>基于 BIP-32 和 BIP-43 定义多币种、多账户的路径层级</td>
+</tr>
+<tr>
+<td>BIP-152</td>
+<td>致密区块中继，与备份格式分属不同领域</td>
+</tr>
+</tbody>
+</table></div>
+<p>实现示例见 <a href="https://github.com/Bytom/bytom/blob/master/blockchain/signers/signers.go" target="_blank" rel="noreferrer noopener"><strong>Bytom 的签名账户代码</strong></a>。</p>
+<h2 id="smart-accounts"><small>05</small><span>多签、门限签名与可编程账户</span></h2>
+<h3 id="section-14"><small>5.1</small><span>签名人能否独立审批</span></h3>
+<p>单签通常只要一把密钥即可批准。多签按预先约定的门限执行，例如 2/3 表示三位签名人中至少两位批准。以太坊等网络可以用智能合约执行这类策略，便于角色分离，并容忍个别人临时离线。</p>
+<p>安全多方计算（MPC）允许多方按指定协议共同计算，限制各方能看到的输入。在门限签名钱包中，各参与方各自持有份额，满足门限时协作生成签名。链上可能只看到一个普通签名，无法仅凭这条记录确认背后有几人审批。</p>
+<p>与合约多签比较，先问清份额由谁控制、丢一份能否恢复、服务商停运如何迁移，以及能否绕过审批。若多个份额都受同一个后台管理员控制，形式上拆分了密钥，实际控制权仍可能集中。</p>
+<h3 id="section-15"><small>5.2</small><span>钱包可以把哪些限制写进账户规则</span></h3>
+<p>传统外部账户（EOA）通常靠一把私钥签署交易。直接发起普通交易还需要处理原生 Gas 费。可编程账户把下列策略放进可验证的账户逻辑，具体支持范围取决于钱包实现。</p>
+<ul>
+<li>多签、社交恢复和限额。</li>
+<li>Passkey、硬件密钥和多因素验证。</li>
+<li>批量操作与一次确认完成多步交易。</li>
+<li>第三方代付 Gas，或使用指定代币支付手续费。</li>
+<li>Session Key，只给某个游戏或应用有限权限和有限期限。</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>实际改变</th>
+<th>授权后要检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noreferrer noopener"><strong>ERC-4337</strong></a></td>
+<td>用户提交 <code>UserOperation</code>，打包者 Bundler 将操作交给 EntryPoint 合约，可由 Paymaster 赞助费用</td>
+<td>谁验证操作、谁代付、赞助何时失效、恢复人与升级权归谁</td>
+</tr>
+<tr>
+<td><a href="https://eips.ethereum.org/EIPS/eip-7702" target="_blank" rel="noreferrer noopener"><strong>EIP-7702</strong></a></td>
+<td>外部账户可以把执行逻辑委托给指定代码，委托跨交易保留，可以替换或清除</td>
+<td>委托指向哪个实现、实现能做什么、能否升级、如何清除</td>
+</tr>
+</tbody>
+</table></div>
+<p>两者可以组合。<strong>即便后续执行回滚，已经处理的 7702 委托也可能仍在。</strong> 点击一次“授权助手支付”后，应从链上检查实际委托。期限、额度与会话密钥要由钱包逻辑实现。<a href="https://ethereum.org/guides/how-to-check-and-remove-eip-7702-delegation/" target="_blank" rel="noreferrer noopener"><strong>清除账户委托</strong></a>后还得另查代币合约里的授权额度。</p>
+<h2 id="token-approval"><small>06</small><span>代币与 NFT 授权</span></h2>
+<p><strong>连接钱包、签名登录、给合约划款额度是三种不同操作。</strong> 普通转账可以直接发出。若去中心化交易所需要从用户账户转入代币，才可能需要预先取得相应权限。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table>
+<thead>
+<tr>
+<th>签署的内容</th>
+<th>生效范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noreferrer noopener"><strong>ERC-20</strong></a> 的 <code>approve(spender, amount)</code></td>
+<td>指定代币合约中的可用额度。受权方可在约定范围内调用 <code>transferFrom</code></td>
+</tr>
+<tr>
+<td><a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noreferrer noopener"><strong>ERC-721</strong></a> 的 <code>approve</code></td>
+<td>指定的一枚非同质化代币（NFT）</td>
+</tr>
+<tr>
+<td>ERC-721 或 <a href="https://eips.ethereum.org/EIPS/eip-1155" target="_blank" rel="noreferrer noopener"><strong>ERC-1155</strong></a> 的 <code>setApprovalForAll</code></td>
+<td>该持有人在<strong>这个合约内</strong>的全部相关代币，范围可能包含将来收到的资产</td>
+</tr>
+<tr>
+<td><a href="https://eips.ethereum.org/EIPS/eip-2612" target="_blank" rel="noreferrer noopener"><strong>ERC-2612 Permit</strong></a></td>
+<td>签名可由他人提交来设置额度。提交截止时间限制签名何时可用，已设置的额度未必随之到期</td>
+</tr>
+</tbody>
+</table></div>
+<p>断开网站连接后，链上授权仍可能存在。核对网络、代币合约、受权方和剩余额度，同时检查是否还留有可提交的签名。给 AI 的单次采购预算如果只写在提示词里，却给了执行合约无限额度，实际风险要按后者计算。</p>
+<p>NFT 可以指向画作、音乐、视频或游戏物品。链上持有人、文件存储者、著作权人和能否用于模型训练是四个独立问题，参见<a href="09.html#ai-proofs">内容来源与许可</a>。</p>
+<p>可用<a href="https://revoke.cash/zh" target="_blank" rel="noreferrer noopener"><strong>授权查询工具</strong></a>辅助核对。撤销前先确认网络与受权方，撤销后再查一次实际额度。</p>
+<h2 id="section-17"><small>07</small><span>延伸阅读</span></h2>
+<details>
+<summary>钱包、提案与开发资料</summary>
+<ul>
+<li><a href="https://www.investglass.com/zh/hot-vs-warm-vs-cold-which-crypto-wallet-is-right-for-me/" target="_blank" rel="noreferrer noopener"><strong>investglass/热与暖与冷：哪个加密货币钱包适合我？</strong></a></li>
+<li><a href="https://www.okx.com/cn" target="_blank" rel="noreferrer noopener"><strong>欧易官网</strong></a></li>
+<li><a href="https://token.im/" target="_blank" rel="noreferrer noopener"><strong>IMToken官网</strong></a></li>
+<li><a href="https://www.okx.com/cn/learn" target="_blank" rel="noreferrer noopener"><strong>欧易官网/新手学院</strong></a></li>
+<li><a href="https://zh.wikipedia.org/wiki/%E6%AC%8A%E7%9B%8A%E8%AD%89%E6%98%8E" target="_blank" rel="noreferrer noopener"><strong>权益证明</strong></a></li>
+<li><a href="https://www.odaily.news/post/5140472" target="_blank" rel="noreferrer noopener"><strong>小科普：助记词和私钥到底是什么?</strong></a></li>
+<li><a href="https://developer.aliyun.com/article/690942" target="_blank" rel="noreferrer noopener"><strong>阿里云/开发者社区/Bytom BIP-32协议和BIP-44协议</strong></a></li>
+<li><a href="https://wiki.bsatoshi.com/part-ii/protocol_bip" target="_blank" rel="noreferrer noopener"><strong>bip协议是什么</strong></a></li>
+<li><a href="https://www.8btc.com/article/6702629" target="_blank" rel="noreferrer noopener"><strong>巴比特/比特币Taproot升级终于要来了！一文了解它的过去、现在与未来</strong></a></li>
+</ul>
+</details>
+<details>
+<summary>多方计算与钱包服务的早期对比</summary>
+<ul>
+<li><a href="https://www.safeheron.com/zh-CN/mpc-wallet" target="_blank" rel="noreferrer noopener"><strong>MPC 钱包即服务 - Safeheron</strong></a></li>
+<li><a href="https://www.binance.com/zh-CN/news/top/7248497" target="_blank" rel="noreferrer noopener"><strong>钱包2.0时代：MPC钱包 vs 智能合约钱包</strong></a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/584460842" target="_blank" rel="noreferrer noopener"><strong>知乎/一文读懂MPC和智能合约钱包</strong></a></li>
+<li><a href="https://foresightnews.pro/article/detail/19288" target="_blank" rel="noreferrer noopener"><strong>Foresight News/详解MPC 和智能合约钱包的优缺点与面临的挑战</strong></a></li>
+<li><a href="https://www.qredo.com/zh-cn/blog/comparing-mpc-solutions" target="_blank" rel="noreferrer noopener"><strong>如何比较MPC 钱包提供商: 5大方面 - Qredo</strong></a></li>
+<li><a href="https://www.youtube.com/watch?v=Da9dhEK3vg0" target="_blank" rel="noreferrer noopener"><strong>YouTube/MPC钱包原理和实战</strong></a></li>
+<li><a href="https://www.blocktempo.com/why-mpc-wallet-safer-and-more-suitable-for-novices-than-traditional-wallets/" target="_blank" rel="noreferrer noopener"><strong>Web3入口革命：為何MPC錢包比Metamask 等傳統錢包更安全</strong></a></li>
+</ul>
+</details>
+</article>
+    <div id="bottom" class="pager"><a href="03.html">← 数字签名与证书</a>
+    <a href="05.html">数字资产与稳定币 →</a></div>
+    <footer>JobsDocs　·　区块链学习手册<a href="#start">回到篇首 ↑</a></footer>
+  </main>
+  <aside class="outline"><nav aria-label="本篇目录"><h3>本篇目录</h3><a href="#wallets">谁保管密钥，谁能批准支出</a><a href="#hd-wallet">一份备份怎样管理多个地址</a><a href="#section-9">助记词、私钥与恢复范围</a><a href="#section-12">BIP 钱包规范分别约定了什么</a><a href="#smart-accounts">多签、门限签名与可编程账户</a><a href="#token-approval">代币与 NFT 授权</a><a href="#section-17">延伸阅读</a></nav></aside>
+</div>
+<dialog id="finder" aria-label="搜索全书"><form method="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索概念、协议和案例" aria-label="搜索内容"><button>关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="drawer" aria-label="阅读目录"><form method="dialog"><strong>阅读目录</strong><button>关闭</button></form><nav class="outline"><a href="#wallets">谁保管密钥，谁能批准支出</a><a href="#hd-wallet">一份备份怎样管理多个地址</a><a href="#section-9">助记词、私钥与恢复范围</a><a href="#section-12">BIP 钱包规范分别约定了什么</a><a href="#smart-accounts">多签、门限签名与可编程账户</a><a href="#token-approval">代币与 NFT 授权</a><a href="#section-17">延伸阅读</a></nav><nav class="chapters"><h3>导读</h3>
+    <a href="index.html" ><em>00</em>区块链总览</a><h3>技术基础</h3>
+    <a href="01.html" ><em>01</em>区块与共识</a>
+    <a href="02.html" ><em>02</em>密码学与哈希</a>
+    <a href="03.html" ><em>03</em>数字签名与证书</a><h3>钱包与应用</h3>
+    <a href="04.html" aria-current="page"><em>04</em>钱包与授权</a>
+    <a href="05.html" ><em>05</em>数字资产与稳定币</a>
+    <a href="06.html" ><em>06</em>以太坊扩容与跨链</a>
+    <a href="07.html" ><em>07</em>DeFi 与交易平台</a>
+    <a href="08.html" ><em>08</em>TRON 与代币合约</a><h3>趋势与安全</h3>
+    <a href="09.html" ><em>09</em>AI 与区块链</a>
+    <a href="10.html" ><em>10</em>交易排查与安全</a></nav></dialog>
+</body></html>
