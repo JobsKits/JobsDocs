@@ -1,9 +1,9 @@
 ---
 title: "iOS 本地通知配置"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 770
-summary: "📚 目录（点击展开 / 收起） - 一、在AppDelegate里面进行配置 - 二、相关工具类 - 三、相关调用 ## 一、在AppDelegate里面进行配置 🔼 🔽 ## 二、相关工具类 🔼 🔽 JobsLocalNotificationModel JobsMakeLocalNotification ## 三、相关调用 🔼 🔽 * ```objecti"
+weight: 310
+summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、在AppDelegate里面进行配置 - 二、相关工具类 - 三、相关调用 ## 🔥 前言 > 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、在AppDelegate里面进行配置 🔼 🔽 ## 二、相关工具类 🔼 🔽 JobsLocalNotification"
 bookCollapseSection: false
 ---
 
@@ -22,14 +22,19 @@ bookCollapseSection: false
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、在AppDelegate里面进行配置](#jobs-toc-heading-1)
-- [二、相关工具类](#jobs-toc-heading-2)
-- [三、相关调用](#jobs-toc-heading-3)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、在AppDelegate里面进行配置](#jobs-toc-heading-2)
+- [二、相关工具类](#jobs-toc-heading-3)
+- [三、相关调用](#jobs-toc-heading-4)
 
 </details>
 <!-- jobs-toc:end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、在`AppDelegate`里面进行配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、在`AppDelegate`里面进行配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   ```objective-c
   #import "AppDelegate.h"
@@ -62,7 +67,7 @@ bookCollapseSection: false
   @end
   ```
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、相关工具类 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、相关工具类 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **JobsLocalNotificationModel**
 
@@ -158,7 +163,7 @@ bookCollapseSection: false
   @end
   ```
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、相关调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、相关调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```objective-c
   [JobsMakeLocalNotification.new triggerLocalNotification:JobsLocalNotificationModel.new];

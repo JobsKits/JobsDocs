@@ -1,8 +1,8 @@
 ---
 title: "iOS 逆向专题：静态分析"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 850
+weight: 1020
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、静态分析究竟在回答什么 - 1.1、四类核心问题 - 1.2、证据强度不要混在一起 - 二、IDA Pro 与 Hopper 怎样选 - 2.1、工具定位 - 2.2、同一份样本的标准打开顺序 - 三、自有 Lab 的只读命令 - 3.1、准备路径 - 3.2、确认身份与依赖 - 3.3、查看符号与字符串"
 bookCollapseSection: false
 ---
@@ -44,6 +44,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：79（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 静态分析是在不运行目标程序的前提下读取 App Bundle、Mach-O、符号、字符串、元数据、控制流和伪代码。本专题只分析自己编译、开源教学或明确授权的样本；重点是建立证据链，不是获取第三方业务秘密。
 

@@ -1,8 +1,8 @@
 ---
 title: "GitHub Actions 工作流"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 70
+weight: 1130
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、核心模型 - 二、触发器 - 三、权限与凭据 - 3.1、优先使用 GITHUB\\TOKEN - 3.2、最小权限 - 3.3、什么时候才用额外 Token - 四、第三方 Action 与依赖安全 - 五、Mermaid 自动生成示例 - 5.1、目标 - 5.2、工作流 - 5.3、输入要求 - 六、"
 bookCollapseSection: false
 ---
@@ -43,7 +43,11 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：146（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > GitHub Actions 是 GitHub 的事件驱动自动化平台。它不仅能跑 CI/CD，也能做定时任务、发布、依赖更新、文档生成和仓库治理；权限、外部 Action、第三方依赖与不受信任 Pull Request 同时构成供应链边界。
+
+部署静态官网时可以直接看[手动设置 GitHub Pages](./手动设置GitHub%20Pages.md)，从仓库设置到首次上线。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、核心模型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

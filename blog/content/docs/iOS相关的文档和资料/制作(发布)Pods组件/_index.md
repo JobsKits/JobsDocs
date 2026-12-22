@@ -1,9 +1,9 @@
 ---
 title: "制作(发布)Pods组件"
-date: 2026-10-04T15:57:04+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 170
-summary: "一、.podspec 模板 🔼 🔽 普通模板 带子Pod的模版 ## 二、自检（QSA@Cocoapods） 🔼 🔽 > 命令行操作需要定位于此库路径下 自检不一定靠谱。因为自检的时候，可能用的是本地源。在最后推送到远端的时候，也会自检，以此为准 ## 三、推送 🔼 🔽 > 命令行操作需要定位于此库路径下 推送到Github，并打对其打tag 注册邮箱会收到"
+weight: 440
+summary: "🔥 前言 > 当前总行数：119（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、.podspec 模板 🔼 🔽 普通模板 带子Pod的模版 ## 二、自检（QSA@Cocoapods） 🔼 🔽 > 命令行操作需要定位于此库路径下 自检不一定靠谱。因为自检的时候，可能用的是本地源。在最后推送到远端的时候，也会自检，以此为准 ## 三"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,10 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 前言
+
+> 当前总行数：119（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 一、`*.podspec` 模板 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

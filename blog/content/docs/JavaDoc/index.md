@@ -1,9 +1,9 @@
 ---
 title: "JavaDoc"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 960
-summary: "📚 目录（点击展开 / 收起） - Lambda 当前总行数：26 行 ## Lambda 🔼 🔽 Lambda表达式是Java 8引入的一种简洁的语法,用于编写函数式接口的实例； 在Java 8之前没有Lambda表达式的时候，通常使用匿名内部类的方式来实现回调； 函数式接口是只有一个抽象方法的接口。Lambda表达式可以让代码变得更加简洁紧凑，更易读； "
+weight: 1220
+summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - Lambda ## 🔥 前言 > 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## Lambda 🔼 🔽 Lambda表达式是Java 8引入的一种简洁的语法,用于编写函数式接口的实例； 在Java 8之前没有Lambda表达式的时候，通常使用匿名内部类的方式来实现回调；"
 bookCollapseSection: false
 ---
 
@@ -22,14 +22,17 @@ bookCollapseSection: false
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [Lambda](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [Lambda](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
-当前总行数：26 行
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">Lambda <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+> 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">Lambda <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * Lambda表达式是**Java 8**引入的一种简洁的语法,用于编写函数式接口的实例；
 * 在**Java 8**之前没有Lambda表达式的时候，通常使用匿名内部类的方式来实现回调；

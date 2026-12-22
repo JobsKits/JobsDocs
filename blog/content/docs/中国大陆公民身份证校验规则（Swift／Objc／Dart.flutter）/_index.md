@@ -1,9 +1,9 @@
 ---
 title: "中国大陆公民身份证校验规则（Swift/Objc/Dart.flutter）"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 920
-summary: "📚 目录（点击展开 / 收起） - 一、Swift的校验方法 - 三、Flutter.dart的校验方法 ## 一、Swift的校验方法 🔼 🔽 > 1️⃣ 统一校验规则：格式 → 出生日期 → 顺序码(≠\"000\") → 校验位。 > > 2️⃣ 策略 > > 按 GB 11643-1999 的 18 位规则：格式→生日→顺序码→校验位 > > 若输入为 "
+weight: 1200
+summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、Swift的校验方法 - 三、Flutter.dart的校验方法 ## 🔥 前言 > 当前总行数：318（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、Swift的校验方法 🔼 🔽 > 1️⃣ 统一校验规则：格式 → 出生日期 → 顺序码(≠\"000\") → 校验位。 > > "
 bookCollapseSection: false
 ---
 
@@ -22,15 +22,20 @@ bookCollapseSection: false
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、Swift的校验方法](#jobs-toc-heading-1)
-- [三、Flutter.dart的校验方法](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、Swift的校验方法](#jobs-toc-heading-2)
+- [三、Flutter.dart的校验方法](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ![中国公民身份证校验规则](./assets/中国公民身份证校验规则.jpg)
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、Swift的校验方法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：318（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Swift的校验方法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 > 1️⃣ 统一校验规则：格式 → 出生日期 → 顺序码(≠"000") → 校验位。
 >
 > 2️⃣ 策略
@@ -279,7 +284,7 @@ bookCollapseSection: false
   > NSLog(@"是否有效(15)：%d", [CNIDCardValidator isValid:id15]);
   > ```
   > 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">三、Flutter.dart的校验方法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、Flutter.dart的校验方法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 * ```dart
   // cn_id_card_validator.dart
   class CnIdValidationException implements Exception {

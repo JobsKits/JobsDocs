@@ -1,8 +1,8 @@
 ---
 title: "UIScene 生命周期迁移与 Xcode 27 启动适配"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 400
+weight: 570
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、先说准确：强制的是 scene 生命周期 - 1.1、三个版本维度不能混用 - 1.2、单窗口也必须有 scene，多窗口仍是产品选择 - 1.3、旧警告与实际失败要区分 - 二、以前与今天：真正改变的是启动流程 - 2.1、以前：AppDelegate 同时初始化进程与唯一主窗口 - 2.2、今天：先启"
 bookCollapseSection: false
 ---
@@ -66,15 +66,15 @@ bookCollapseSection: false
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：347（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 **资料核对日期：2026-10-15。** 本文面向 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 新旧工程、<u>[**Swift**](https://www.swift.org/)</u> / [**UIKit**](https://developer.apple.com/documentation/uikit) 工程，说明为什么必须迁移、启动流程具体改变了什么、代码该放在哪里，以及如何验收。
 
-从 [**iOS**](https://developer.apple.com/ios/) / [**iPadOS**](https://developer.apple.com/ipados/) 27 起，**使用最新 SDK 构建的 UIKit App 必须采用 scene 生命周期，否则无法启动。**“用 Xcode 27 编译就一定在所有系统上崩溃”不够准确：需要分清构建所链接的 SDK、运行系统，以及最低部署版本。`AppDelegate` 仍然存在；迁移的核心，是把进程初始化与每个窗口的 UI 初始化分开。[Apple 迁移文档](https://developer.apple.com/documentation/uikit/transitioning-to-the-uikit-scene-based-life-cycle)
-
-本文用可编辑的 [**Mermaid**](https://mermaid.js.org/) 时序图重点对照**以前和今天的启动流程**。图中的回调名缩短显示，完整 OC / Swift 名称见[回调对照](#callback-map)。普通前台启动、后台唤醒、恢复已有会话是不同路径，不把所有回调画成每次必定发生。
+## 一、<span id="requirement">先说准确：强制的是 scene 生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 快速入口：[强制门槛](#requirement) · [旧启动流程](#old-launch) · [新启动流程](#scene-launch) · [进程存活时的新建与重连](#warm-connection) · [配置](#manifest) · [入口事件](#entry-events) · [验收](#verification) · [工程落地记录](#implementation)
 
-## 一、<span id="requirement">先说准确：强制的是 scene 生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+从 [**iOS**](https://developer.apple.com/ios/) / [**iPadOS**](https://developer.apple.com/ipados/) 27 起，**使用最新 SDK 构建的 UIKit App 必须采用 scene 生命周期，否则无法启动。**“用 Xcode 27 编译就一定在所有系统上崩溃”不够准确：需要分清构建所链接的 SDK、运行系统，以及最低部署版本。`AppDelegate` 仍然存在；迁移的核心，是把进程初始化与每个窗口的 UI 初始化分开。[Apple 迁移文档](https://developer.apple.com/documentation/uikit/transitioning-to-the-uikit-scene-based-life-cycle)
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、三个版本维度不能混用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -102,6 +102,8 @@ bookCollapseSection: false
 旧系统会记录“尚未采用 scene、将来会触发断言”的迁移提示；新要求生效后，问题不再只是弃用警告。出现启动断言时，先查看运行日志、最终 App 的 `Info.plist` 和实际回调，不能只检查工程目录里是否存在 `SceneDelegate` 文件。[TN3187 的版本说明](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle)
 
 ## 二、<span id="launch-comparison">以前与今天：真正改变的是启动流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+本文用可编辑的 [**Mermaid**](https://mermaid.js.org/) 时序图重点对照**以前和今天的启动流程**。图中的回调名缩短显示，完整 OC / Swift 名称见[回调对照](#callback-map)。普通前台启动、后台唤醒、恢复已有会话是不同路径，不把所有回调画成每次必定发生。
 
 ### 2.1、<span id="old-launch">以前：AppDelegate 同时初始化进程与唯一主窗口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

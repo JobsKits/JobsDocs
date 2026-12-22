@@ -1,8 +1,8 @@
 ---
 title: "音视频"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 370
+weight: 640
 summary: "📚 目录（点击展开 / 收起） - 🔥前言 - 1、相关协议 - 1.1、TCP/IP 协议簇 - 1.1.1、TCP/IP 的分层模型 - 1.1.2、TCP/IP 的核心协议特点 - 1.1.3、TCP/IP 数据传输的完整流程 - 1.2、HTTP 协议簇 - 1.3、HTML协议簇 - 1.4、RTMP - 1.5、HLS - 1.6、WebRTC "
 bookCollapseSection: false
 ---
@@ -60,6 +60,8 @@ bookCollapseSection: false
 <!-- jobs-toc:end -->
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥<font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：699（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 * 对音视频相关概念的总结和梳理
 

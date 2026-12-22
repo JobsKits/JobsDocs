@@ -1,9 +1,9 @@
 ---
 title: "关于RAC框架中的@符号进行宏定义唤起的探究"
-date: 2026-10-04T15:57:04+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 510
-summary: "1、RAC地址 🔼 🔽 ## 2、关于仿写RAC@宏定义 🔼 🔽 ## 3、核心探究 🔼 🔽 宏定义 调用 来自GPT-3.5的回答 我是有底线的➤点我回到首页"
+weight: 160
+summary: "🔥 前言 > 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 1、RAC地址 🔼 🔽 ## 2、关于仿写RAC@宏定义 🔼 🔽 ## 3、核心探究 🔼 🔽 宏定义 调用 来自GPT-3.5的回答 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,10 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 前言
+
+> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 1、RAC地址 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

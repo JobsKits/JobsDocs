@@ -1,8 +1,8 @@
 ---
 title: "iOS 屏幕适配专题：从初代 iPhone 到折叠屏"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 390
+weight: 700
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、当前事实：折叠 iPhone 已发布，适配工具仍有 beta 边界 - 1.1、发布、预订与发售是三个时间点 - 1.2、SDK 版本会改变 App 获得的显示行为 - 1.3、先确认工程能采用新基线 - 二、从最开始说起：屏幕适配的历史主线 - 2.1、2007—2010：固定画布、iPad 与 Ret"
 bookCollapseSection: false
 ---
@@ -86,15 +86,15 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：272（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 **资料核对日期：2026-10-05。** 面向有 iOS 开发经验、需要理解历史并制定当前适配方案的开发者。覆盖 [**UIKit**](https://developer.apple.com/documentation/uikit)、[**SwiftUI**](https://developer.apple.com/documentation/swiftui) 与 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) / <u>[**Swift**](https://www.swift.org/)</u> 工程的共同布局思想。
 
-<font color=red>**屏幕适配的核心，是让同一项任务在不断变化的可用空间里继续完成。折叠屏让“空间变化”发生得更频繁，也让状态连续性成为验收重点。**</font>
+## 一、<span id="current">当前事实：折叠 iPhone 已发布，适配工具仍有 beta 边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 本文按“当前事实 → 历史沿革 → 核心概念 → 折叠屏方案 → 工程落地 → 验收”展开。带官方链接的事实用于核验；标为“工程建议”的设计、流程和测试标准是本文提出的实施方案，不代表已经在 Jobs 项目中完成或在折叠真机上验证。
 
 快速入口：[当前发布状态](#current) · [从 2007 年开始](#history) · [折叠屏的变化](#duo-layout) · [UIKit 落地](#uikit) · [SwiftUI 落地](#swiftui) · [验收矩阵](#testing) · [FAQ](#faq)
-
-## 一、<span id="current">当前事实：折叠 iPhone 已发布，适配工具仍有 beta 边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、发布、预订与发售是三个时间点 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -228,6 +228,8 @@ iPhone Duo 把这些已有能力汇合到同一台手机：紧凑外屏、宽内
 工程建议：先获得当前容器与边缘安全区域，再分别处理内容边距、键盘交叠和内部保留区域。内部区域可能把空间分成两块，不能只从总宽度减去一个数值。
 
 ## 四、<span id="duo-layout">折叠屏具体增加了哪些适配工作</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+<font color=red>**屏幕适配的核心，是让同一项任务在不断变化的可用空间里继续完成。折叠屏让“空间变化”发生得更频繁，也让状态连续性成为验收重点。**</font>
 
 ### <span id="jobs-toc-heading-17" data-jobs-toc="v2">4.1、同一台 iPhone 会跨越不同空间环境 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

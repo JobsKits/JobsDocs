@@ -1,9 +1,9 @@
 ---
 title: "OC模型解析（参见JobsComment）"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 650
-summary: "📚 目录（点击展开 / 收起） - 一、关注 @implementation BaseModel - 二、网络返回值 ➤ \\.json文件 ## 一、关注 @implementation BaseModel 🔼 🔽 值得注意的一点：如果是直接model网络数据的模型，无法手动在本类添加自定义的属性，则，必须用分类！ 比如： ## 二、网络返回值 ➤ *.js"
+weight: 300
+summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、关注 @implementation BaseModel - 二、网络返回值 ➤ \\.json文件 ## 🔥 前言 > 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、关注 @implementation BaseModel 🔼 🔽 值得注意的一点：如果是直接m"
 bookCollapseSection: false
 ---
 
@@ -22,19 +22,24 @@ bookCollapseSection: false
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、关注 @implementation BaseModel](#jobs-toc-heading-1)
-- [二、网络返回值 ➤ \*.json文件](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、关注 @implementation BaseModel](#jobs-toc-heading-2)
+- [二、网络返回值 ➤ \*.json文件](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ![模型解析01](./assets/模型解析01.jpg)
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ![模型解析02](./assets/模型解析02.jpg)
 
 ![模型解析03](./assets/模型解析03.jpg)
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、关注 `@implementation BaseModel` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、关注 `@implementation BaseModel` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// 装载本地假数据
@@ -156,7 +161,7 @@ bookCollapseSection: false
   @end
   ```
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、网络返回值 ➤ `*.json`文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、网络返回值 ➤ `*.json`文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```
 数组：   （ ==> [ 

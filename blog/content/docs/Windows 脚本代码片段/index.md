@@ -1,8 +1,8 @@
 ---
 title: "Windows 脚本代码片段"
-date: 2026-12-18T13:52:49+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 880
+weight: 1230
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从哪些成熟脚本提炼 - 1.1、🎯 来源与固定职责 - 1.2、🎯 观察结果不能机械提升为标准 - 二、🎯 PowerShell 入口基座 - 2.1、🎯 同名包装与三层说明 - 2.2、🎯 可复制的只读起步骨架 - 2.3、🎯 版本与文件编码必须显式 - 三、🎯 Batch 只作薄入口 - 3.1、"
 bookCollapseSection: false
 ---
@@ -63,13 +63,13 @@ bookCollapseSection: false
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：550（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 这份文档归纳 Jobs 本机已有 Windows 脚本中的固定写法，与 [**MacOS**](https://www.apple.com/macos/) 的 [Shell 范本](./Shell脚本代码片段.md)配套。以 `JobsGenesis` 为主要来源，也纳入散落在业务仓库中的原生部署入口；不是把 [**zsh**](https://www.zsh.org/) 命令逐行翻译成 Windows 命令。
 
-优先使用系统自带的 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)完成业务，用 `.cmd` / `.bat` 提供双击入口。确实使用 [**PowerShell 7**](https://learn.microsoft.com/powershell/scripting/overview)或新版运行库特性的脚本，单独声明最低版本，不能伪装成 5.1 兼容。这里的基线是既有桌面脚本的实现口径，不代表操作系统仍受厂商支持，也不代表所有 Windows 版本已经实测。
+## 一、🎯 <span id="windows-source-map">从哪些成熟脚本提炼</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 正文将**已有做法**与**归纳模板**分开：前者有本地来源和函数名；后者在这些做法上补齐当前约束、明确输入输出和失败语义，不能反推每个原脚本已具备模板的全部能力。本轮只整理文档，不执行原脚本的安装、部署、删除、注册表写入和任务注册。
-
-## 一、🎯 <span id="windows-source-map">从哪些成熟脚本提炼</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ### 1.1、🎯 <span id="source-functions">来源与固定职责</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -100,6 +100,8 @@ bookCollapseSection: false
 - 上游第三方、供应商、生成包装器及作者归属不明确的脚本，仅列为排除范围，不蒸馏成 Jobs 自有标准；本次不修改这些来源文件。
 
 ## 二、🎯 <span id="powershell-foundation">PowerShell 入口基座</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+优先使用系统自带的 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)完成业务，用 `.cmd` / `.bat` 提供双击入口。确实使用 [**PowerShell 7**](https://learn.microsoft.com/powershell/scripting/overview)或新版运行库特性的脚本，单独声明最低版本，不能伪装成 5.1 兼容。这里的基线是既有桌面脚本的实现口径，不代表操作系统仍受厂商支持，也不代表所有 Windows 版本已经实测。
 
 ### 2.1、🎯 <span id="script-package">同名包装与三层说明</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

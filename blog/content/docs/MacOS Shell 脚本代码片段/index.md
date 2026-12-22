@@ -1,8 +1,8 @@
 ---
 title: "MacOS Shell 脚本代码片段"
-date: 2026-12-18T13:52:49+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 890
+weight: 1240
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从成熟脚本提取的固定写法 - 1.1、🎯 先自述，再初始化，最后编排业务 - 1.2、🎯 自身路径、参数数组与拖入路径 - 1.3、🎯 纯文本日志与管道真实退出码 - 1.4、🎯 确认、选择与返回是不同状态 - 1.5、🎯 自检：发现、运行验证、定点修复、复检 - 1.5.1、Homebrew 活动版"
 bookCollapseSection: false
 ---
@@ -126,14 +126,16 @@ bookCollapseSection: false
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：1921（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本文从本机自维护脚本中提取经常复用的结构、交互和恢复机制，面向新脚本编写及已有脚本维护。[**WindowsOS**](https://www.microsoft.com/windows) 的原生实现单独放在[Windows 脚本代码片段](./Windows脚本代码片段.md)，不把 MacOS 命令逐字替换成另一端命令。
+
+## 一、🎯 <span id="distilled-patterns">从成熟脚本提取的固定写法</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - **先读公约和脚本 Skill，再读对应平台的本文片段，最后对照当前来源脚本。** 片段解释可复用的思路及边界，不能代替项目真实参数、权限、业务确认与平台验证。
 - 本文使用 [**zsh**](https://zsh.sourceforge.io/)；独立入口使用 `#!/bin/zsh`，`# shell: zsh` 仅是编辑器提示。原生 Shell 可以减少额外解释器依赖，但性能与兼容性仍取决于调用的工具和实现。
 - [固定写法](#distilled-patterns)优先用于新代码。[专项片段](#specialized-snippets)保留原资料；其中历史独立示例可能依赖上下文，不能把旧安装菜单、未定义变量、直接覆盖和全局修改当作现行生产基座。
 - 文中标为“归纳模板”的代码经过必要简化，不声称与来源逐字相同；真实来源、适用范围和验证边界见[来源与维护](#sources-and-maintenance)。文档里的相对来源链接要求本机兄弟仓保持现有相对布局；单独克隆 JobsDocs 时不一定存在。
-
-## 一、🎯 <span id="distilled-patterns">从成熟脚本提取的固定写法</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ### 1.1、🎯 <span id="runtime-skeleton">先自述，再初始化，最后编排业务</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

@@ -1,9 +1,9 @@
 ---
 title: "JXCategoryView框架的使用02（结合使用 JXPagerView）"
-date: 2026-06-01T05:08:26+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 800
-summary: "当前总行数：0 行 一些共同的准备工作 Demo = JXPagerView + JXCategoryView 用JXPagerView管理的区别："
+weight: 620
+summary: "🔥 前言 > 当前总行数：189（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 示例将分类标题栏和分页列表组合在同一页面，并说明子页面怎样配合滚动。 ## 一、代理协议 🔼 🔽 一些共同的准备工作 ## 二、分页与分类栏的组合示例 🔼 🔽 Demo = JXPagerView + JXCategoryView ## 三、列表管理与滚动回调 "
 bookCollapseSection: false
 ---
 
@@ -17,7 +17,13 @@ bookCollapseSection: false
   allowfullscreen>
 </iframe>
 
-当前总行数：0 行
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：189（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+示例将分类标题栏和分页列表组合在同一页面，并说明子页面怎样配合滚动。
+
+## 一、<span id="pager-setup">代理协议</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *一些共同的准备工作*
 
@@ -26,6 +32,8 @@ bookCollapseSection: false
 ,JXCategoryViewDelegate
 ,JXPagerViewDelegate>
 ```
+
+## 二、<span id="pager-example">分页与分类栏的组合示例</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *Demo =  JXPagerView + JXCategoryView*
 
@@ -168,6 +176,8 @@ bookCollapseSection: false
 }
 ```
 
+## 三、<span id="pager-integration">列表管理与滚动回调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 *用JXPagerView管理的区别：*
 
 ```objective-c
@@ -227,3 +237,4 @@ bookCollapseSection: false
     7.4、或者直接导入类：#import "UIViewController+JXPagerViewListViewDelegate.h"
 ```
 
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

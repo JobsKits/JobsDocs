@@ -1,8 +1,8 @@
 ---
 title: "iOS 逆向专题：砸壳工具"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 210
+weight: 490
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、先分清“加密、签名、压缩、混淆” - 1.1、四件事不是同义词 - 1.2、为什么运行时会出现解密内容 - 二、CrackXI 与 Dumpdecrypted 的历史位置 - 2.1、工具地图 - 2.2、一个完整转储器理论上要处理什么 - 三、为什么现代样本更复杂 - 3.1、体系结构和工具链变化 - "
 bookCollapseSection: false
 ---
@@ -42,6 +42,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：63（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > “砸壳”通常指取得 App Store FairPlay 保护内容在运行时解密后的可执行页，并重建便于分析的 Mach-O。这个主题天然涉及平台保护和软件权利。本专题只解释术语、历史工具与合规替代路线，不提供提取第三方 App、规避 FairPlay 或重新分发解密二进制的方法。
 

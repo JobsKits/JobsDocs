@@ -1,8 +1,8 @@
 ---
 title: "iOS 逆向专题：Hook 工具"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 230
+weight: 520
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、先按被改变的位置分类 - 1.1、四类常见 Hook - 1.2、Hook、注入和动态调试的关系 - 二、工具地图 - 2.1、MobileSubstrate / Cydia Substrate - 2.2、Substitute - 2.3、fishhook - 2.4、HookZz 与 Dobby - "
 bookCollapseSection: false
 ---
@@ -45,6 +45,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：57（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > Hook 是让调用在到达原目标前后经过观察或替代逻辑。Objective-C 消息替换、Mach-O 符号重绑定和 ARM64 Inline Hook 原理不同。MobileSubstrate、fishhook、HookZz、Dobby、Substitute 也不是同一层工具。本专题只在自有 Lab 中讲机制与检测，不提供修改第三方 App 行为或绕过安全判断的操作链。
 

@@ -1,8 +1,8 @@
 ---
 title: "Git 仓库治理与高级工具"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 50
+weight: 1160
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、Revision 选择与历史查询 - 1.1、常用选择器 - 1.2、按路径、内容和函数定位 - 二、worktree：一个仓库同时检出多个分支 - 三、stash 与临时上下文 - 四、复用冲突解决：rerere - 五、二分定位回归：bisect - 六、Hook 与自动化边界 - 七、Commit "
 bookCollapseSection: false
 ---
@@ -44,6 +44,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：143（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 高级 Git 的价值不在于命令更冷门，而在于能缩小历史、工作区、性能和安全问题的搜索空间。本文覆盖 revision 选择、worktree、stash、rerere、bisect、Hook、签名、稀疏仓库、LFS、离线备份与维护边界。
 

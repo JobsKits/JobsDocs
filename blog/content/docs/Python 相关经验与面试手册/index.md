@@ -1,8 +1,8 @@
 ---
 title: "Python 相关经验与面试手册"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 30
+weight: 1040
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、先建立 iOS 开发者的 Python 地图 - 1.1、Python 适合替我做什么 - 1.2、把熟悉概念对上号 - 1.3、怎样查这篇文档最快 - 二、解释器、脚本入口与最小语法 - 2.1、.py 文件怎样变成运行中的程序 - 2.2、先确定究竟在运行哪一个 Python - 2.3、第一个完整脚"
 bookCollapseSection: false
 ---
@@ -193,19 +193,13 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：1745（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 写给已经会 [**Swift**](https://www.swift.org/) / [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)，但还不熟悉 Python 的 Jobs。目标是看懂脚本、自己改工具、知道库怎么安装、界面怎么做、产物怎么交付，并能把关键原理在面试中讲清楚。
 
-本文参考《Swift相关经验》《OC相关经验》的专题、对比表、短 Demo 与选型方式；采用“**问题 → 期望回答 → 短 Demo 与预期结果 → 使用场景与边界 → 追问答案**”的阅读路径。语言之间的对应关系只是理解桥梁，不代表实现完全相同。
-
-**版本与运行约定：** 基础示例面向 Python 3.11 及以上；涉及 3.13 / 3.14 的能力单独标记。资料核对日期为 **2026-08-30**，本机验证解释器为 **CPython 3.14.7**。第三方库、打包工具、系统 SDK 的兼容范围需要按实际项目重新确认，不能把本文当作所有版本的兼容承诺。
-
-**读代码的约定：** `python` 代码块是 Python；`shell` 是 macOS / Linux 终端命令；`powershell` 是 Windows PowerShell 命令。代码中 `#` 后面是注释，`>>>` 是交互解释器提示符而不是源码，本文可复制的片段不带 `>>>`。普通短 Demo 默认独立运行；需要保存文件、安装依赖、联网、打开窗口的示例会明确说明。
-
-**执行边界：** 阅读文档不会自动安装任何东西。涉及安装依赖、创建环境、构建、发布的命令只供你按需执行。先在练习目录和虚拟环境中操作，不改系统 Python，不用 `sudo pip`，不把证书、密码、Token 写进源码或文档。
-
-**快速入口：** [安装依赖](#ch17) · [常用库](#ch18) · [并发](#ch20) · [打包](#ch23) · [GUI](#ch26) · [40 道面试 FAQ](#ch30) · [报错速查](#ch31)。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先建立 iOS 开发者的 Python 地图 <a id="ch01"></a> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+本文参考《Swift相关经验》《OC相关经验》的专题、对比表、短 Demo 与选型方式；采用“**问题 → 期望回答 → 短 Demo 与预期结果 → 使用场景与边界 → 追问答案**”的阅读路径。语言之间的对应关系只是理解桥梁，不代表实现完全相同。
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、Python 适合替我做什么 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -245,6 +239,8 @@ bookCollapseSection: false
 
 ### <span id="jobs-toc-heading-5" data-jobs-toc="v2">1.3、怎样查这篇文档最快 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+**快速入口：** [安装依赖](#ch17) · [常用库](#ch18) · [并发](#ch20) · [打包](#ch23) · [GUI](#ch26) · [40 道面试 FAQ](#ch30) · [报错速查](#ch31)。
+
 | 你现在的问题 | 去哪里 |
 | --- | --- |
 | 连代码都读不懂 | 第 2—8 章：运行、变量、容器、函数、闭包 |
@@ -256,6 +252,12 @@ bookCollapseSection: false
 | 明天要面试 / 现在遇到报错 | 第 30—32 章 |
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">二、解释器、脚本入口与最小语法 <a id="ch02"></a> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+**版本与运行约定：** 基础示例面向 Python 3.11 及以上；涉及 3.13 / 3.14 的能力单独标记。资料核对日期为 **2026-08-30**，本机验证解释器为 **CPython 3.14.7**。第三方库、打包工具、系统 SDK 的兼容范围需要按实际项目重新确认，不能把本文当作所有版本的兼容承诺。
+
+**读代码的约定：** `python` 代码块是 Python；`shell` 是 macOS / Linux 终端命令；`powershell` 是 Windows PowerShell 命令。代码中 `#` 后面是注释，`>>>` 是交互解释器提示符而不是源码，本文可复制的片段不带 `>>>`。普通短 Demo 默认独立运行；需要保存文件、安装依赖、联网、打开窗口的示例会明确说明。
+
+**执行边界：** 阅读文档不会自动安装任何东西。涉及安装依赖、创建环境、构建、发布的命令只供你按需执行。先在练习目录和虚拟环境中操作，不改系统 Python，不用 `sudo pip`，不把证书、密码、Token 写进源码或文档。
 
 ### <span id="jobs-toc-heading-7" data-jobs-toc="v2">2.1、`.py` 文件怎样变成运行中的程序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

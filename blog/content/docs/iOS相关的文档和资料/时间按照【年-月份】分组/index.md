@@ -1,9 +1,9 @@
 ---
 title: "时间按照【年-月份】分组"
-date: 2026-06-01T05:08:26+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 610
-summary: "DDWaterBillBaseModel.h DDWaterBillBaseModel.m"
+weight: 40
+summary: "🔥 前言 > 当前总行数：175（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 按账单的创建年月分组，分别保存月份标题和各月的明细列表。 ## 一、账单与分组模型 🔼 🔽 DDWaterBillBaseModel.h ## 二、按年月整理账单明细 🔼 🔽 DDWaterBillBaseModel.m 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,14 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：175（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+按账单的创建年月分组，分别保存月份标题和各月的明细列表。
+
+## 一、<span id="bill-models">账单与分组模型</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *DDWaterBillBaseModel.h*
 
@@ -141,6 +149,8 @@ NS_ASSUME_NONNULL_END
 
 ```
 
+## 二、<span id="bill-grouping">按年月整理账单明细</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 *DDWaterBillBaseModel.m*
 
 ```
@@ -223,3 +233,4 @@ NS_ASSUME_NONNULL_END
 @end
 ```
 
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

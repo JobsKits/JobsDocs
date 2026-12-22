@@ -1,9 +1,9 @@
 ---
 title: "运维成长路线"
-date: 2026-10-04T15:57:04+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1040
-summary: "1、服务器系统 🔼 🔽 提纲 单片机 = single-chip microcomputer = 单晶片 = 单片微型计算机 = 微控制器单元 = microcontroller unit 单片机的基本构成、工作原理 快懂百科/单片机 资料来源 类UNIX操作系统家族发展时间线图谱（1969-2020） 知乎/一图看懂UNIX、BSD、MINIX&GNU/L"
+weight: 1090
+summary: "🔥 前言 > 当前总行数：407（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 1、服务器系统 🔼 🔽 提纲 单片机 = single-chip microcomputer = 单晶片 = 单片微型计算机 = 微控制器单元 = microcontroller unit 单片机的基本构成、工作原理 快懂百科/单片机 资料来源 类UNIX"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,10 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 前言
+
+> 当前总行数：407（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 1、服务器系统 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

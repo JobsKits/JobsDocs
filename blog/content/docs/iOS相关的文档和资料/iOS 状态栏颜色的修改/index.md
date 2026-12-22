@@ -1,9 +1,9 @@
 ---
 title: "iOS 状态栏颜色的修改"
-date: 2026-06-01T05:08:26+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 490
-summary: "全局修改 局部修改"
+weight: 30
+summary: "🔥 前言 > 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 根据状态栏样式由谁控制，选择应用级配置或单个页面的配置。 ## 一、全局修改 🔼 🔽 ## 二、局部修改 🔼 🔽 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---
 
@@ -17,7 +17,13 @@ bookCollapseSection: false
   allowfullscreen>
 </iframe>
 
-*全局修改*
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+根据状态栏样式由谁控制，选择应用级配置或单个页面的配置。
+
+## 一、<span id="global-style">全局修改</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```objective-c
  1、在Info.plist里面加入如下键值对：
@@ -29,7 +35,7 @@ bookCollapseSection: false
 1.2 和 2 任意选一个即可
 ```
 
-*局部修改*
+## 二、<span id="controller-style">局部修改</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```objective-c
 1、在Info.plist里面加入如下键值对：
@@ -46,3 +52,4 @@ bookCollapseSection: false
   }
 ```
 
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

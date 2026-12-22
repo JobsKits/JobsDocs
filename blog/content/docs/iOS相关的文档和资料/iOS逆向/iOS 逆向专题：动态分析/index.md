@@ -1,8 +1,8 @@
 ---
 title: "iOS 逆向专题：动态分析"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 220
+weight: 480
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、静态结论为什么必须动态验证 - 1.1、动态分析回答的是“这一次实际发生了什么” - 1.2、动态证据也有边界 - 二、LLDB：第一优先级工具 - 2.1、为什么先学 LLDB - 2.2、最小命令集 - 2.3、地址三件套 - 2.4、安全的观察动作 - 三、Frida：脚本化只读观测 - 3.1、它"
 bookCollapseSection: false
 ---
@@ -48,6 +48,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：86（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 动态分析是在程序运行时观察真实控制流、参数、返回值、线程和内存。本专题以 LLDB 为主、Frida 只读观测为进阶，并说明 Cycript 的历史位置。所有实验仅限自己编译、公开教学或明确授权且可调试的 App。
 

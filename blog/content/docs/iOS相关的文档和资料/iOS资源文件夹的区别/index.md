@@ -1,9 +1,9 @@
 ---
 title: "iOS资源文件夹的区别"
-date: 2026-06-01T05:08:26+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 590
-summary: ""
+weight: 120
+summary: "🔥 前言 > 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,10 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ```
 Xcode 有黄色文件夹 和 蓝色文件夹 来管理资源

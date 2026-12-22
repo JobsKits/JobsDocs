@@ -1,8 +1,8 @@
 ---
 title: "Git 故障诊断与恢复手册"
-date: 2026-11-27T19:54:14+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 100
+weight: 1170
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、六层状态模型 - 二、通用止损清单 - 2.1、先保存现场 - 2.2、确认真实仓库与 Git 目录 - 三、无法 Commit - 3.1、先区分“无法暂存”与“无法创建提交” - 3.2、错误分流 - 3.3、身份、Hook 与签名 - 3.4、锁文件 - 3.5、残留锁、子模块与 Jobs Comm"
 bookCollapseSection: false
 ---
@@ -52,6 +52,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：224（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 这是一份“先恢复开发节奏，再追根因”的故障手册。目标不是背诵清理命令，而是先判断失败发生在工作区、索引、本地对象库、引用、远端传输还是托管平台，然后只修改真正阻塞的那一层。
 

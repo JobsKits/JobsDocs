@@ -1,9 +1,9 @@
 ---
 title: "SwiftPackageDependence使用指南🧭"
-date: 2026-10-04T15:57:04+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 640
-summary: "一、集成 🔼 🔽 Xcode 👉 File 👉 Add Package Dependencies ## 二、删除（涉及到3处） 🔼 🔽 Xcode 👉 File 👉 Add Package Dependencies 工程x.xcodeproj 👉 PROJECT 👉 Package Dependencies 工程x.xcodeproj 👉 TARGETS 👉"
+weight: 240
+summary: "🔥 前言 > 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、集成 🔼 🔽 Xcode 👉 File 👉 Add Package Dependencies ## 二、删除（涉及到3处） 🔼 🔽 Xcode 👉 File 👉 Add Package Dependencies 工程x.xcodeproj 👉 PROJE"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,10 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 前言
+
+> 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 一、集成 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

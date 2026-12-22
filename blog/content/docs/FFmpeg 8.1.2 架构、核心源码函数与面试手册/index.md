@@ -1,8 +1,8 @@
 ---
 title: "FFmpeg 8.1.2 架构、核心源码函数与面试手册"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1060
+weight: 1000
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、面试先背这组结论 - 1.1、30 秒介绍 FFmpeg - 1.2、10 秒架构回答 - 1.3、函数题的万能回答模板 - 二、版本基线与库版本 - 2.1、为什么选 FFmpeg 8.1.2 - 2.2、FFmpeg 8.1.2 的库版本 - 2.3、版本号怎么理解 - 三、FFmpeg 到底由什么组"
 bookCollapseSection: false
 ---
@@ -120,17 +120,15 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 这不是一份只教命令的速查表，而是一份面向音视频面试、源码追问和工程落地的 FFmpeg 手册。阅读主线是：先能说清整体架构，再能画出数据流，最后能解释关键结构体、关键函数、状态机、时间戳和平台打包。
+> 当前总行数：628（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-- 文档版本基线：[`FFmpeg 8.1.2 "Hoare"`](https://ffmpeg.org/download.html)。
-- FFmpeg 发布日期：`2026-06-17`。
-- 文档版本核验日期：`2026-08-04`，时区 `Asia/Shanghai`。
-- 选型口径：以核验日的“最新稳定发行版”为准，不以每日变化的 `master` / snapshot 作为面试源码基线。
-- 源码定位口径：公开 API 以 FFmpeg 8.1.2 的头文件和官方文档为准；`fftools` 内部函数不承诺跨版本兼容。
-
-> 一句话先定性：[`FFmpeg`](https://ffmpeg.org) 不是“一个转码函数”，而是“一组音视频基础库 + 三个主要命令行工具 + 一套可裁剪、可跨平台编译的构建系统”。
+> 这不是一份只教命令的速查表，而是一份面向音视频面试、源码追问和工程落地的 FFmpeg 手册。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、面试先背这组结论 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+阅读主线是：先能说清整体架构，再能画出数据流，最后能解释关键结构体、关键函数、状态机、时间戳和平台打包。
+
+> 一句话先定性：[`FFmpeg`](https://ffmpeg.org) 不是“一个转码函数”，而是“一组音视频基础库 + 三个主要命令行工具 + 一套可裁剪、可跨平台编译的构建系统”。
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、30 秒介绍 FFmpeg <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -182,6 +180,12 @@ FFmpeg 是分层流水线架构。最下层由 `libavutil` 提供公共数据结
 > `avcodec_send_packet()` 属于 `libavcodec` 的解码输入端，把含压缩码流的 `AVPacket` 送进已经由 `avcodec_open2()` 打开的解码器。它不保证一包立刻对应一帧；送入后要循环调用 `avcodec_receive_frame()` 取出零到多帧。`EAGAIN` 表示要先取输出，送 `NULL` 表示开始 drain，最终由 receive 返回 `AVERROR_EOF`。
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">二、版本基线与库版本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- 文档版本基线：[`FFmpeg 8.1.2 "Hoare"`](https://ffmpeg.org/download.html)。
+- FFmpeg 发布日期：`2026-06-17`。
+- 文档版本核验日期：`2026-08-04`，时区 `Asia/Shanghai`。
+- 选型口径：以核验日的“最新稳定发行版”为准，不以每日变化的 `master` / snapshot 作为面试源码基线。
+- 源码定位口径：公开 API 以 FFmpeg 8.1.2 的头文件和官方文档为准；`fftools` 内部函数不承诺跨版本兼容。
 
 ### <span id="jobs-toc-heading-7" data-jobs-toc="v2">2.1、为什么选 FFmpeg 8.1.2 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

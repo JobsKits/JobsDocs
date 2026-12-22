@@ -1,9 +1,9 @@
 ---
 title: "MJExtension用法"
-date: 2026-06-01T05:08:26+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 260
-summary: "MyVCModel.h MyVCModel.m"
+weight: 720
+summary: "🔥 前言 > 当前总行数：373（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 以钱包请求为例，演示如何将响应数据转成模型对象和视频列表。 ## 一、解析请求结果 🔼 🔽 ## 二、模型声明 🔼 🔽 MyVCModel.h ## 三、字段与数组映射 🔼 🔽 MyVCModel.m 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,14 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：373（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+以钱包请求为例，演示如何将响应数据转成模型对象和视频列表。
+
+## 一、<span id="response-models">解析请求结果</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```objective-c
 -(void)netWorking_MKWalletMyWalletPOST{
@@ -46,6 +54,8 @@ bookCollapseSection: false
     }];
 }
 ```
+
+## 二、<span id="model-declarations">模型声明</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *MyVCModel.h*
 
@@ -374,6 +384,8 @@ NS_ASSUME_NONNULL_END
 //}
 ```
 
+## 三、<span id="model-implementation">字段与数组映射</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 *MyVCModel.m*
 
 ```objective-c
@@ -409,5 +421,4 @@ NS_ASSUME_NONNULL_END
 @end
 ```
 
-
-
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

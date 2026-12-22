@@ -1,9 +1,9 @@
 ---
 title: "关于WMZBanner的怪异写法探究"
-date: 2026-10-04T15:57:04+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 820
-summary: "1、看懂宏定义 🔼 🔽 定义部分 调用环节 以上写法等同于👇🏻 ## 2、点语法的外界调用 🔼 🔽 定义部分 Hello.h文件 Hello.m文件 调用环节 在其他的类引入Hello.h 我是有底线的➤点我回到首页"
+weight: 540
+summary: "🔥 前言 > 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 1、看懂宏定义 🔼 🔽 定义部分 调用环节 以上写法等同于👇🏻 ## 2、点语法的外界调用 🔼 🔽 定义部分 Hello.h文件 Hello.m文件 调用环节 在其他的类引入Hello.h 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---
 
@@ -16,6 +16,10 @@ bookCollapseSection: false
   style="border:0; display:block;"
   allowfullscreen>
 </iframe>
+
+## 🔥 前言
+
+> 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 1、看懂宏定义 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

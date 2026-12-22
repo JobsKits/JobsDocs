@@ -1,8 +1,8 @@
 ---
 title: "通过SSH连接到GitHub"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 120
+weight: 1120
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、先检查已有密钥 - 二、生成新密钥 - 三、权限与文件结构 - 四、配置 ~/.ssh/config - 4.1、单一 GitHub 账号 - 4.2、多个 GitHub 账号 - 五、加入 ssh-agent 与 macOS Keychain - 六、把公钥添加到 GitHub - 七、校验主机身份并测"
 bookCollapseSection: false
 ---
@@ -36,6 +36,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：131（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > SSH 用本机私钥证明身份，GitHub 账户只保存公钥。私钥、私钥口令、Token 和 Cookie 不得上传到仓库或发给他人；公钥虽然不是秘密，也应避免在通用示例中固化个人邮箱和机器身份。
 

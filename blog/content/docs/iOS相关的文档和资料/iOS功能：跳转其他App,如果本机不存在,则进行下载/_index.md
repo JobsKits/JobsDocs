@@ -1,9 +1,9 @@
 ---
 title: "iOS功能：跳转其他App,如果本机不存在,则进行下载"
-date: 2026-10-04T15:57:04+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 160
-summary: "1、资料来源 🔼 🔽 https://www.jianshu.com/p/5d813fbba559 ## 2、跳转对方App的方法 🔼 🔽 ## 3、对方App跳转自己App的方法 🔼 🔽 我是有底线的➤点我回到首页"
+weight: 230
+summary: "🔥 前言 > 当前总行数：15（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 1、资料来源 🔼 🔽 https://www.jianshu.com/p/5d813fbba559 ## 2、跳转对方App的方法 🔼 🔽 ## 3、对方App跳转自己App的方法 🔼 🔽 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---
 
@@ -18,6 +18,10 @@ bookCollapseSection: false
 </iframe>
 
 
+
+## 🔥 前言
+
+> 当前总行数：15（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 1、资料来源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

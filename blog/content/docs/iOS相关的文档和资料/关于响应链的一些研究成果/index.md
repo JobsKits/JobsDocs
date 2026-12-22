@@ -1,9 +1,9 @@
 ---
 title: "关于响应链的一些研究成果"
-date: 2026-06-01T05:08:26+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 570
-summary: "假设我们有一个VC1，VC1上面加盖一个View0 和 View1，点击VC跳转进VC2； 现在的需求是：点击View0不跳转，但是点击View1跳转 1、在View0的子类实现如下方法即可： 2、如果需要截断View1的事件响应，那么在View1里面实现 以上代码亲测有效 科普在前 子视图超出父视图的解决方案 ：在父视图里面写"
+weight: 150
+summary: "🔥 前言 > 当前总行数：49（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 假设我们有一个VC1，VC1上面加盖一个View0 和 View1，点击VC跳转进VC2； 现在的需求是：点击View0不跳转，但是点击View1跳转 ## 一、拦截指定子视图的点击 🔼 🔽 1、在View0的子类实现如下方法即可： 2、如果需要截断View1的事"
 bookCollapseSection: false
 ---
 
@@ -17,8 +17,14 @@ bookCollapseSection: false
   allowfullscreen>
 </iframe>
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：49（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 **假设我们有一个VC1，VC1上面加盖一个View0 和 View1，点击VC跳转进VC2；**
 **现在的需求是：点击View0不跳转，但是点击View1跳转**
+
+## 一、<span id="touch-interception">拦截指定子视图的点击</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *1、在View0的子类实现如下方法即可：*
 
@@ -47,6 +53,8 @@ bookCollapseSection: false
 
 **以上代码亲测有效**
 
+## 二、<span id="touch-routing">命中测试与事件传递</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 **科普在前**
 
 ```
@@ -55,6 +63,8 @@ bookCollapseSection: false
 3、手势本质来讲就是对touch的封装，但是默认情况下手势会禁止touchBegin的响应
 4、如果要打开，手势有一个属性，BOOL类型，可以让手势和touch的那一套方法共存
 ```
+
+## 三、<span id="touch-outside-bounds">响应父视图范围外的点击</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *子视图超出父视图的解决方案  ：在父视图里面写*
 
@@ -74,3 +84,4 @@ bookCollapseSection: false
 }
 ```
 
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

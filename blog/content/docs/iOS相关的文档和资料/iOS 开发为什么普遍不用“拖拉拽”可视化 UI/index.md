@@ -1,8 +1,8 @@
 ---
 title: "iOS 开发为什么普遍不用“拖拉拽”可视化 UI"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 790
+weight: 250
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、四种 UI 方式先分清 - 1.1、它们不是“可视化”和“代码”两个简单阵营 - 1.2、SwiftUI 不是“没有可视化”，而是可视化方式变了 - 二、中大型项目为什么偏向代码式 UI - 2.1、XML 能比较，但不容易“读懂变化” - 2.2、多人同时修改同一张画布，合并成本高 - 2.3、真实页面"
 bookCollapseSection: false
 ---
@@ -44,9 +44,9 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 先纠正一个容易误解的前提：现代 iOS 开发不是“完全不用可视化 UI”，而是很多中大型项目不再把 Storyboard / XIB 当作页面结构的唯一事实来源。现在更常见的是“代码声明界面 + 实时预览 + 自动化验证”，其中 [**SwiftUI**](https://developer.apple.com/documentation/swiftui/) 本身就是这种变化的代表。
+> 当前总行数：91（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-拖拉拽解决的是“快速摆出一个界面”；工程团队真正长期面对的，却是多人协作、需求变化、组件复用、动态布局、代码审查、自动化测试和跨版本维护。两者关注的问题不在同一个尺度上。
+> 先纠正一个容易误解的前提：现代 iOS 开发不是“完全不用可视化 UI”，而是很多中大型项目不再把 Storyboard / XIB 当作页面结构的唯一事实来源。现在更常见的是“代码声明界面 + 实时预览 + 自动化验证”，其中 [**SwiftUI**](https://developer.apple.com/documentation/swiftui/) 本身就是这种变化的代表。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、四种 UI 方式先分清 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -78,6 +78,8 @@ SwiftUI 把界面结构写在源码中，Preview 再把结果实时渲染出来�
 ```
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">二、中大型项目为什么偏向代码式 UI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+拖拉拽解决的是“快速摆出一个界面”；工程团队真正长期面对的，却是多人协作、需求变化、组件复用、动态布局、代码审查、自动化测试和跨版本维护。两者关注的问题不在同一个尺度上。
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.1、XML 能比较，但不容易“读懂变化” <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

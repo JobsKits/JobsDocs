@@ -1,8 +1,8 @@
 ---
 title: "Git 子模块使用"
-date: 2026-10-18T23:42:55+08:00
+date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 110
+weight: 1180
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、状态模型 - 二、添加子模块 - 2.1、基本命令 - 2.2、相对 URL - 2.3、已有目录 - 三、克隆与初始化 - 3.1、一次递归克隆 - 3.2、同步 URL 变化 - 四、日常更新 - 4.1、跟随父仓锁定版本 - 4.2、主动升级子模块版本 - 4.3、--remote - 五、在子模块"
 bookCollapseSection: false
 ---
@@ -46,6 +46,8 @@ bookCollapseSection: false
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：128（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 子模块不是“父仓自动跟踪另一个目录的全部内容”，而是父仓记录另一个 Git 仓库的特定提交。理解 gitlink、`.gitmodules`、子模块工作树和 `.git/modules` 四层状态，才能正确处理克隆、更新、改名、删除与恢复。
 
