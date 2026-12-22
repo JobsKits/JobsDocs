@@ -89,18 +89,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> iOS 逆向工程不是天然违法，也不等于“破解”。它是一组在缺少完整源码、调试信息或设计文档时，通过二进制、运行状态、日志和系统行为理解软件的技术。是否合法，取决于目标归属、授权范围、所在地法律、软件协议、知识产权、隐私数据以及是否绕过访问控制。本篇不是法律意见，所有实验只针对自己编写的 App、公开教学样本、模拟器或书面授权目标。
+> 当前总行数：449（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-本文面向已经会用 [**Xcode**](https://developer.apple.com/xcode)、[**Swift**](https://www.swift.org/) 或 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 的 iOS 开发者。重点回答四件事：
-
-1. iOS 逆向究竟在研究什么。
-2. 逆向工作的合理目标和动机是什么。
-3. `Mach-O`、`dyld`、符号、反汇编等名词是什么意思。
-4. 初学者应该按什么顺序使用哪些工具。
+本文面向已经会用 [**Xcode**](https://developer.apple.com/xcode)、[**Swift**](https://www.swift.org/) 或 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 的 iOS 开发者。
 
 ---
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先建立正确边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+> iOS 逆向工程不是天然违法，也不等于“破解”。它是一组在缺少完整源码、调试信息或设计文档时，通过二进制、运行状态、日志和系统行为理解软件的技术。是否合法，取决于目标归属、授权范围、所在地法律、软件协议、知识产权、隐私数据以及是否绕过访问控制。本篇不是法律意见，所有实验只针对自己编写的 App、公开教学样本、模拟器或书面授权目标。
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、允许且有价值的研究场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -168,6 +165,13 @@ flowchart LR
 ---
 
 ## <span id="jobs-toc-heading-9" data-jobs-toc="v2">三、学习提纲 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+重点回答四件事：
+
+1. iOS 逆向究竟在研究什么。
+2. 逆向工作的合理目标和动机是什么。
+3. `Mach-O`、`dyld`、符号、反汇编等名词是什么意思。
+4. 初学者应该按什么顺序使用哪些工具。
 
 ### <span id="jobs-toc-heading-10" data-jobs-toc="v2">3.1、基础层：先知道程序如何变成 App <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

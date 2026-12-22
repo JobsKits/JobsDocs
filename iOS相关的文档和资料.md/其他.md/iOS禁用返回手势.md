@@ -9,6 +9,14 @@
   allowfullscreen>
 </iframe>
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：23（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+示例分别说明系统返回手势和全屏返回手势的禁用方式。
+
+## 一、<span id="disable-pop">页面中的手势设置</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 ```
 -(void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
@@ -28,3 +36,4 @@
 }
 ```
 
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

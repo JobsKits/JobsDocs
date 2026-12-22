@@ -1,4 +1,4 @@
-# `iOS 逆向专题：网络分析`
+# `iOS 逆向专题/网络分析`
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -37,6 +37,8 @@
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：87（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 网络分析的第一步不是“抓包”，而是先判断要看应用层 HTTP(S)、TLS 会话元数据，还是 TCP / UDP / QUIC 等传输层数据。Charles、mitmproxy 与 Wireshark 位于不同观察层，不能互相简单替代。本专题仅调试自有 App、自有服务和明确授权流量。
 

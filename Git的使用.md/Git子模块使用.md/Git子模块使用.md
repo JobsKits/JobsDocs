@@ -39,6 +39,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：128（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 子模块不是“父仓自动跟踪另一个目录的全部内容”，而是父仓记录另一个 Git 仓库的特定提交。理解 gitlink、`.gitmodules`、子模块工作树和 `.git/modules` 四层状态，才能正确处理克隆、更新、改名、删除与恢复。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、状态模型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

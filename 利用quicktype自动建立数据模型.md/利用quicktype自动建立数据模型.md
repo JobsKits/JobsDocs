@@ -14,16 +14,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、安装](#jobs-toc-heading-1)
-  - [1、手动安装](#jobs-toc-heading-2)
-  - [2、脚本安装](#jobs-toc-heading-3)
-- [二、在.zshrc里面配置全局函数](#jobs-toc-heading-4)
-  - [使用方式](#jobs-toc-heading-5)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、安装](#jobs-toc-heading-2)
+  - [1、手动安装](#jobs-toc-heading-3)
+  - [2、脚本安装](#jobs-toc-heading-4)
+- [二、在.zshrc里面配置全局函数](#jobs-toc-heading-5)
+  - [使用方式](#jobs-toc-heading-6)
 
 </details>
 <!-- jobs-toc:end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：354（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > [**quicktype@网页端**](https://app.quicktype.io/)
 
@@ -31,7 +36,7 @@
 > quicktype --version # 验证安装
 > ```
 
-### <span id="jobs-toc-heading-2" data-jobs-toc="v2">1、手动安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1、手动安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 利用[**npm**](https://www.npmjs.com/)安装
 
@@ -49,7 +54,7 @@
   brew install quicktype
   ```
 
-### <span id="jobs-toc-heading-3" data-jobs-toc="v2">2、脚本安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2、脚本安装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 #!$SYSTEM_USR_DIR/bin/env bash
@@ -275,7 +280,7 @@ main() {
 main "$@"
 ```
 
-## <span id="jobs-toc-heading-4" data-jobs-toc="v2">二、在`.zshrc`里面配置全局函数 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">二、在`.zshrc`里面配置全局函数 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 # ================================== 内部工具：选择 JSON 文件 ==================================
@@ -483,7 +488,7 @@ qt() {
 }
 ```
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">使用方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">使用方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 路径定位于目标文件夹，使用如下命令
   * `qt`

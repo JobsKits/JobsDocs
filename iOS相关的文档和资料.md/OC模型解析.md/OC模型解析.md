@@ -14,19 +14,24 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、关注 @implementation BaseModel](#jobs-toc-heading-1)
-- [二、网络返回值 ➤ \*.json文件](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、关注 @implementation BaseModel](#jobs-toc-heading-2)
+- [二、网络返回值 ➤ \*.json文件](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ![模型解析01](./assets/模型解析01.jpg)
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ![模型解析02](./assets/模型解析02.jpg)
 
 ![模型解析03](./assets/模型解析03.jpg)
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、关注 `@implementation BaseModel` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、关注 `@implementation BaseModel` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// 装载本地假数据
@@ -148,7 +153,7 @@
   @end
   ```
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、网络返回值 ➤ `*.json`文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、网络返回值 ➤ `*.json`文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```
 数组：   （ ==> [ 

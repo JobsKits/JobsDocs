@@ -1,0 +1,48 @@
+JobsDocs 和区块链学习手册 · GitHub Pages
+
+入口
+  https://jobskits.github.io/JobsDocs/
+  https://jobskits.github.io/JobsDocs/blockchain/
+
+从 JobsDocs 仓库根目录执行，使用 Node.js 22.12 以上版本、npm 和 Git。
+
+  npm --prefix "区块链.md/.web" ci --ignore-scripts
+  npm --prefix "区块链.md/.web" run build
+  npm --prefix "区块链.md/.web" test
+
+输出在 区块链.md/.web/dist/。本机可以直接打开 dist/blockchain/index.html 阅读。
+验证两个站点互跳时，应把 dist/ 挂载到 HTTP 服务的 /JobsDocs/ 路径下，主站使用这个项目路径。
+
+发布前
+  主站取自当前 HEAD 中已提交的 blog/public/。请先核对当前分支已包含希望发布的 Hugo 产物。
+  专题取自上级目录的区块链.md、连续编号的专题和实际引用的本地图片。
+  请检查这 11 份工作区文档的未提交改动。网页会包含这些内容。
+  新增篇目时，同步调整仓库 .gitattributes、.jobs-markdown-toc/manifest.json 和主文导读。
+  已从网页中排除旧版密钥、助记词、证书详细输出及含联系方式的三张截图。
+  新增内容仍需人工复核，不应将个人资料或真实密钥加入笔记。
+
+预检与发布
+  需已登录的 GitHub CLI、JobsKits/JobsDocs 仓库的 GitHub 远端和推送权限。
+  npm --prefix "区块链.md/.web" run deploy
+  上述命令只构建并校验发布树。确认公开后使用以下命令。
+  npm --prefix "区块链.md/.web" run deploy -- --publish
+
+  发布命令仅更新 gh-pages。它从独立临时索引读取真实 Git clean 过滤结果，
+  检查目录和正文可往返，再将生成的静态文件快进推送到 GitHub。
+  本地源码、依赖、.git 和 Markdown 不随网页产物上传，不改 main、用户暂存区或码云。
+  现有 Cloudflare 博客仍按原流程构建。GitHub Pages 跟踪 gh-pages 的根目录。
+  单纯编辑笔记、git add 或推送 main 都不会执行这条独立发布命令。
+
+核验发布
+  gh api repos/JobsKits/JobsDocs/pages
+  gh run list --repo JobsKits/JobsDocs --branch gh-pages --limit 3
+  比较发布提交与对应的 Pages 部署记录，访问两个入口进行核验。
+
+源码
+  source.mjs 读取 11 份笔记并核验 Git 目录过滤结果。
+  blog.mjs 与 routes.mjs 适配 Hugo 站点路径、搜索、旧入口和未发布资料。
+  build.mjs 和 template.mjs 创建专题正文、目录、搜索数据和站点资源。
+  reader.css 与 reader.js 控制排版、检索、目录和 Mermaid 图。
+  scene.js、visual.js 与 mark.svg 提供 Three.js 区块模型和静态回退。
+  verify.mjs 与 publish.mjs 负责检验、预检和独立分支发布。
+  .项目相关报告/网页资产盘点.txt 记录验收范围及限制。

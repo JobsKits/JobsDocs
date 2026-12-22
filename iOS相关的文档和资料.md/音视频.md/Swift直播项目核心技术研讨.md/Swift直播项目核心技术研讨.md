@@ -1,4 +1,4 @@
-# <span id="前言">Swift直播项目核心技术研讨</span>
+# Swift直播项目核心技术研讨
 
 <iframe
   src="https://dragonir.github.io/3d/#/earth"
@@ -14,23 +14,30 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、前言](#jobs-toc-heading-1)
-- [二、推流端（主播）架构](#jobs-toc-heading-2)
-- [三、推流端（主播）开源框架](#jobs-toc-heading-3)
-  - [1、传统直播（RTMP/SRT/CDN）](#jobs-toc-heading-4)
-  - [2、互动直播 / 连麦（WebRTC 路线）](#jobs-toc-heading-5)
-- [四、滤镜](#jobs-toc-heading-6)
-- [五、礼物特效](#jobs-toc-heading-7)
-  - [1、可选方案](#jobs-toc-heading-8)
-  - [2、建议](#jobs-toc-heading-9)
-- [六、整体构架](#jobs-toc-heading-10)
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、直播开发的准备工作与技术选型](#streaming-preparation)
+  - [1.1、播放器选型](#player-selection)
+  - [1.2、音视频处理与各端分工](#media-workload)
+- [二、推流端（主播）架构](#jobs-toc-heading-5)
+- [三、推流端（主播）开源框架](#jobs-toc-heading-6)
+  - [1、传统直播（RTMP/SRT/CDN）](#jobs-toc-heading-7)
+  - [2、互动直播 / 连麦（WebRTC 路线）](#jobs-toc-heading-8)
+- [四、滤镜](#jobs-toc-heading-9)
+- [五、礼物特效](#jobs-toc-heading-10)
+  - [1、可选方案](#jobs-toc-heading-11)
+  - [2、建议](#jobs-toc-heading-12)
+- [六、整体构架](#jobs-toc-heading-13)
 
 </details>
 <!-- jobs-toc:end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2"><span id="前言">一、前言</span></span><!-- jobs-toc:heading-end -->
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：179（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 * 直播项目的核心难点，在于视频数据的处理，以及礼物特效
+
+## 一、<span id="streaming-preparation">直播开发的准备工作与技术选型</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * 音视频这块是一个独立的领域，没有涉及过的技术人员，从理解基本原理到相关概念入手会比较吃力（在没有AI为辅助的基础上，目测需要3个月时间）
 
@@ -39,11 +46,15 @@
   * 寻找适合的SDK或者相关开源框架
   * 后端同样需要统一的齐平配合（统一的数据封装协议，流媒体服务器）
 
+### 1.1、<span id="player-selection">播放器选型</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 * 对于海外项目，特别是涉灰产业，直播这块如果定位于长期战略，<font color=red>**强烈建议自建播放器**</font>
 
   * 需要将最核心的组件部分，牢牢掌控在自己手里，防止因为政策变动，导致不可用
   * 一定是有内容过滤。是否启用全凭政策，而政策又是摇摆的
   * 大厂的播放器虽然稳定，对程序员来讲极度友好，但是代价（或者是隐患）就是：核心部分还是会打成`*.framework`或者`*.a`/`*.o`文件，如果涉及到特殊需求，可能难以入手
+
+### 1.2、<span id="media-workload">音视频处理与各端分工</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * 音视频的控制粒度很细，全球公认的一个基础起点是[**ffmpeg**](https://www.ffmpeg.org/)（持续更新中...）**至今无人超越**
 
@@ -88,7 +99,7 @@
   
 * 画中画效果：实现端是具体的设备端，比如iOS/Android层
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、推流端（主播）架构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">二、推流端（主播）架构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **采集模块**
 
@@ -131,9 +142,9 @@
 
   * 错误上报、码率统计、丢帧统计、日志上报
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、<font color=red>推流端（主播）开源框架</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-6" data-jobs-toc="v2">三、<font color=red>推流端（主播）开源框架</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-4" data-jobs-toc="v2">1、传统直播（RTMP/SRT/CDN） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">1、传统直播（RTMP/SRT/CDN） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ![image-20251207142142317](./assets/image-20251207142142317.png)
 
@@ -146,7 +157,7 @@
   * RTMP / RTMPS / SRT 推流
   * 支持 iOS / macOS / tvOS / visionOS，一直在更新，10 年老项目。
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">2、互动直播 / 连麦（WebRTC 路线） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">2、互动直播 / 连麦（WebRTC 路线） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ![image-20251207143654489](./assets/image-20251207143654489.png)
 
@@ -160,7 +171,7 @@
     * 发布本地 tracks（主播）
     * 订阅远端 tracks（观众 / 其他麦位）
 
-## <span id="jobs-toc-heading-6" data-jobs-toc="v2">四、滤镜 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">四、滤镜 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 本质：对音视频信号做一层「加工处理」的算法或效果
   * 对**图像/视频**来说
@@ -181,11 +192,11 @@
   * Banuba / 其他 Beauty AR SDK
   * 腾讯系美颜（TRTC / Beauty AR SDK）
 
-## <span id="jobs-toc-heading-7" data-jobs-toc="v2">五、礼物特效 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-10" data-jobs-toc="v2">五、礼物特效 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 大部分「礼物特效」**严格意义上不叫滤镜**，但实现上会用到跟滤镜类似的渲染技术。<font color=red>**意味着礼物特效的播放是单独的播放引擎来处理**</font>
 
-### <span id="jobs-toc-heading-8" data-jobs-toc="v2">1、可选方案 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-11" data-jobs-toc="v2">1、可选方案 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**SVGA**](https://svga.dev/)
 
@@ -266,7 +277,7 @@
     * 价格：定制报价，更贵
     * 资格条件：最近 12 个月相关收入/融资 ≥ 2500 万美金 
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2、建议 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">2、建议 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 不建议用`*.gif`格式做动效
   * 帧率和画质很不耐看
@@ -278,7 +289,7 @@
 * 视频播放也可以作为一个参考面
 * 3D特效需要更大的成本开销，在前期试探市场反应的情况下，不建议继续探索。成本更应该用在播放器的推拉流稳定性上
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">六、整体构架 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-13" data-jobs-toc="v2">六、整体构架 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 底层：视频播放器（OC用[**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)，Swift项目用[**BMPlayer**](https://github.com/BrikerMan/BMPlayer)）
 * 中间：普通 UI：弹幕、在线人数、主播信息等

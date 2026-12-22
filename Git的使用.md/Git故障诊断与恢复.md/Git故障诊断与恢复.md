@@ -45,6 +45,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：224（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 这是一份“先恢复开发节奏，再追根因”的故障手册。目标不是背诵清理命令，而是先判断失败发生在工作区、索引、本地对象库、引用、远端传输还是托管平台，然后只修改真正阻塞的那一层。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、六层状态模型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

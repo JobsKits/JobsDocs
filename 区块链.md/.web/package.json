@@ -1,0 +1,21 @@
+{
+  "name": "jobs-blockchain-reader",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs",
+    "deploy": "node publish.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "esbuild": "0.28.2",
+    "markdown-it": "15.1.1",
+    "mermaid": "13.0.0",
+    "sanitize-html": "2.19.0",
+    "three": "0.187.0"
+  }
+}

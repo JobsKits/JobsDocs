@@ -9,7 +9,15 @@
   allowfullscreen>
 </iframe>
 
+## 🔥 前言
+
+> 当前总行数：240（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ***FTP** = **F**ile **T**ransfer **P**rotocol = **文件传输协议***
+
+## 1、前置条件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+### 1.1、<span id="ftp-connection">协议、端口与连接模式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```
 1、是在计算机网络的用户端和服务器间传输文件的应用层协议;
@@ -42,7 +50,7 @@ SFTP协议（Secure Shell FTP，安全壳FTP）是FTP协议的安全版本。
 SFTP协议通过加密数据传输，提供更高的安全性。SFTP协议使用SSH协议进行数据传输和控制连接。SFTP协议也需要通过用户名和密码进行身份验证。
 ```
 
-## 1、前置条件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### 1.2、<span id="vsftpd-requirements">服务端软件与运行条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 *资料来源*
 

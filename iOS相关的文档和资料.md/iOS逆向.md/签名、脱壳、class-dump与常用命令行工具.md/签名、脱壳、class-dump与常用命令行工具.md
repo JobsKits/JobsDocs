@@ -43,6 +43,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：78（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 本专题把容易混在一起的签名、脱壳、类声明恢复和终端观察工具放回各自层次。命令均用于自己的 `.app`、Mach-O、dSYM 或明确授权样本；`ssh`、`ps`、`ls` 只演示本机或自管实验设备的运维观察，不包含第三方设备访问、凭据获取或防护绕过。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、代码签名到底证明什么 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

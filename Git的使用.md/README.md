@@ -22,6 +22,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 本目录不只记录命令，还要回答“Git 正在修改哪一层状态、为什么失败、怎样止损、怎样恢复、什么时候不该执行某条命令”。遇到临时故障时，先从故障手册按错误类型分流，再回到专题文档理解原理。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、知识地图 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -35,6 +37,7 @@
 | 子模块 | [Git 子模块使用](./Git子模块使用.md/Git子模块使用.md) | gitlink、`.gitmodules`、克隆、更新、改 URL、改路径、删除和常见错位。 |
 | GitHub SSH | [通过 SSH 连接 GitHub](./通过SSH连接到GitHub/通过SSH连接到GitHub.md) | Ed25519 密钥、macOS Keychain、多账号、Host Key 校验和连接排错。 |
 | GitHub Actions | [GitHub Actions 工作流](./Github.workflow.md/Github.workflow.md) | Workflow、Event、Job、Step、Runner、权限、Token、Mermaid 自动生成和安全边界。 |
+| GitHub Pages | [手动开启官网发布](./Github.workflow.md/手动设置GitHub%20Pages.md) | 选择仓库、设置发布来源、手动运行、推送自动发布、核对站点和排查 404。 |
 | Mermaid 样例 | [Mermaid 输入样例](./Github.workflow.md/mermaid.md) | 供工作流验证 Markdown 内 Mermaid 图块的解析与输出。 |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、故障发生时先看哪一层 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

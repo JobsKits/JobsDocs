@@ -9,6 +9,14 @@
   allowfullscreen>
 </iframe>
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：24（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+从应用包内的 `MetaData.plist` 读取 `appType`，首次调用后复用读取结果。
+
+## 一、<span id="site-type">读取配置与缓存站点类型</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 ```objective-c
 + (TYFSITE)siteType{
     static NSInteger site = 6;
@@ -25,3 +33,4 @@
 }
 ```
 
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

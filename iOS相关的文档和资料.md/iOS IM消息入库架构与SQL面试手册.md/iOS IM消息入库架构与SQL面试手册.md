@@ -78,21 +78,19 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-**专题归属：** 本篇是 [《iOS IM 开发研究手册》](<../iOS IM开发研究手册.md/iOS IM开发研究手册.md>) 的数据库与消息入库专题。完整研发体系、协议、多端同步、聊天 UI、媒体、安全和通话从总册进入；原始面试题作为本篇案例保留。
-
-**适用前提：** 本地 SQL 练习不需要后端环境；文中的稳定 ID、同步游标、重投和业务确认是需要逐项核对的协议条件。后端未提供某项能力时，参照 [不同后端能力下的客户端适配](<../iOS IM开发研究手册.md/专题/不同后端能力下的客户端适配.md>) 调整保证范围，不能用本地唯一约束代替远端幂等。完整场景问答见 [生产场景与面试 FAQ](<../iOS IM开发研究手册.md/专题/生产场景与面试FAQ.md>)。
+> 当前总行数：415（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 面向有 iOS 开发经验、尚未深入即时通讯数据库的工程师。从“大量消息到达后如何插入”出发，建立可落地、可追问、可验证的回答。
 
-**IM（Instant Messaging，即时通讯）消息入库同时涉及吞吐、延迟和可靠性。** 把数据库操作搬到子线程，只解决了其中一部分问题。
+## 一、<span id="answer">面试问题与可直接说出口的回答</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-本文以 [**SQLite**](https://sqlite.org/) 为机制基线，讨论 [**WCDB**](https://github.com/Tencent/wcdb) 等框架的适用位置。资料核对日期：**2026-09-25**。架构方案为教学设计，不代表微信等产品的内部实现；示例规模、批量阈值和评分均不是行业统一标准。
+**专题归属：** 本篇是 [《iOS IM 开发研究手册》](<../iOS IM开发研究手册.md/iOS IM开发研究手册.md>) 的数据库与消息入库专题。完整研发体系、协议、多端同步、聊天 UI、媒体、安全和通话从总册进入；原始面试题作为本篇案例保留。
 
 **阅读顺序：** [直接背诵](#answer) → [原回答评分](#review) → [入库架构](#architecture) → [防丢与恢复](#reliability) → [SQL 实操](#sql) → [性能优化](#performance) → [框架认知](#framework) → [iOS 边界](#ios) → [验证](#validation) → [追问与答案](#faq)。
 
-## 一、<span id="answer">面试问题与可直接说出口的回答</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
-
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、原始问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+**IM（Instant Messaging，即时通讯）消息入库同时涉及吞吐、延迟和可靠性。** 把数据库操作搬到子线程，只解决了其中一部分问题。
 
 > 做 IM，一下来了很多消息，需要插入本地数据库，如何在架构上优化？
 
@@ -152,6 +150,10 @@
 </details>
 
 ## 三、<span id="architecture">消息入库架构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**适用前提：** 本地 SQL 练习不需要后端环境；文中的稳定 ID、同步游标、重投和业务确认是需要逐项核对的协议条件。后端未提供某项能力时，参照 [不同后端能力下的客户端适配](<../iOS IM开发研究手册.md/专题/不同后端能力下的客户端适配.md>) 调整保证范围，不能用本地唯一约束代替远端幂等。完整场景问答见 [生产场景与面试 FAQ](<../iOS IM开发研究手册.md/专题/生产场景与面试FAQ.md>)。
+
+本文以 [**SQLite**](https://sqlite.org/) 为机制基线，讨论 [**WCDB**](https://github.com/Tencent/wcdb) 等框架的适用位置。资料核对日期：**2026-09-25**。架构方案为教学设计，不代表微信等产品的内部实现；示例规模、批量阈值和评分均不是行业统一标准。
 
 ### <span id="jobs-toc-heading-10" data-jobs-toc="v2">3.1、先确定四条不变量 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -1,0 +1,5 @@
+# JobsDocs 的区块链阅读器在 .web 下排除可重新安装的 Node.js 依赖和可重建的网页。
+node_modules/
+# dist 存放阅读器的发布文件，.preview-* 是构建时为每次预览新建的临时目录。
+dist/
+.preview-*/

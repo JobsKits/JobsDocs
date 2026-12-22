@@ -9,7 +9,19 @@
   allowfullscreen>
 </iframe>
 
+## 🔥 前言
+
+> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 这个示例给你一个**不需要 3D 素材、不需要模型文件、不需要外部 JS 库**的 3D 效果图。
+
+## 立刻查看 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+直接双击打开：
+
+```text
+index.html
+```
 
 它用：
 
@@ -24,14 +36,6 @@
 - 点击节点查看说明
 - 细胞教材模式
 - 代码地图模式
-
-## 立刻查看 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
-
-直接双击打开：
-
-```text
-index.html
-```
 
 ## 在 Markdown 里放入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
