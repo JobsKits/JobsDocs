@@ -1041,6 +1041,8 @@ should_skip_common_path() {
 
     # IM 只从这两篇正文生成文章，递归前就排除下载工具及其旁边的源码。
     case "$rel_path" in
+        # 官网由 Pages 独立发布，不能把缺少配套脚本的首页嵌入博客。
+        .官网/*) return 0 ;;
         IM.md/|IM.md/telegram/|IM.md/IM.md|IM.md/telegram/telegram.md) return 1 ;;
         IM.md/*) return 0 ;;
         # Bazel 教程将实验包嵌入首页，网站工具与实验源码不用再展开成博客栏目。

@@ -1,12 +1,15 @@
 import {execFileSync} from 'node:child_process'
-import {mkdtempSync,rmSync,readdirSync,statSync} from 'node:fs'
+import {mkdtempSync,rmSync,readdirSync,statSync,mkdirSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
-import {repo,dist} from './source.mjs'
-import {verify} from './verify.mjs'
+import {repo,dist,buildPortal} from './source.mjs'
+import {portalHome} from './blog.mjs'
+import {verify,verifyPortal} from './verify.mjs'
 
 const publish = process.argv.includes('--publish')
+const portalOnly = process.argv.includes('--portal-only')
+assert(process.argv.slice(2).every(arg=>['--publish','--portal-only'].includes(arg)),'未知发布参数')
 const branch='gh-pages', name='JobsKits/JobsDocs', ref='refs/heads/'+branch
 function command(bin,args,cwd=repo,input) {
   return execFileSync(bin,args,{encoding:'utf8',cwd,input,stdio:['pipe','pipe','inherit'],maxBuffer:32*1024*1024}).trim()
@@ -19,14 +22,21 @@ const remote=command('git',['remote','get-url','--push','GitHub'])
 assert(['git@github.com:JobsKits/JobsDocs.git','https://github.com/JobsKits/JobsDocs.git'].includes(remote),'发布地址不在预期范围内')
 const target=command('git',['ls-remote','--get-url',remote])
 assert.equal(target,remote,'请先核对 Git 的 URL 重写')
-console.log('GitHub ·',remote,'→',branch,publish?'发布':'仅预检')
-await import('./build.mjs')
-verify(dist)
+console.log('GitHub ·',remote,'→',branch,portalOnly?'官网与博客导航':'全站',publish?'发布':'仅预检')
+if(!portalOnly){
+  await import('./build.mjs')
+  verify(dist)
+}
 const temp=mkdtempSync(join(tmpdir(),'jobs-pages-'))
 try {
   const repoDir=join(temp,'git')
+  const output=portalOnly ? join(temp,'site') : dist
+  if(portalOnly){
+    mkdirSync(output)
+    buildPortal(output)
+  }
   command('git',['init','--quiet','--bare',repoDir],temp)
-  const git=(...args)=>command('git',['--git-dir='+repoDir,'--work-tree='+dist,...args],dist)
+  const git=(...args)=>command('git',['--git-dir='+repoDir,'--work-tree='+output,...args],output)
   git('remote','add','pages',remote)
   const remoteRef=()=>git('ls-remote','--heads',remote,ref).split(/\s/)[0]
   const previous=remoteRef()
@@ -42,21 +52,41 @@ try {
     assert.equal(git('rev-parse','FETCH_HEAD'),previous)
     assert.equal(JSON.parse(git('show',previous+':jobs-pages.json')).site,'JobsDocs','分支非本程序管理')
   }
-  // 空索引中只装入静态站点，按普通快进规则发布。没有默认分支的历史和暂存内容。
-  git('add','--force','--','.')
-  const tree=git('write-tree')
+  if(portalOnly){
+    assert(previous && site.has_pages,'增量发布需要已部署的博客与专题')
+    const home=execFileSync('git',['--git-dir='+repoDir,'show',previous+':index.html'],{cwd:output,encoding:'utf8'})
+    writeFileSync(join(output,'index.html'),portalHome(home),{flag:'wx'})
+    verifyPortal(output)
+    // 复用已发布的树，旧博客的资源与索引保持原有对象。
+    git('read-tree',previous)
+    git('add','--force','--','index.html','portal')
+  } else {
+    git('add','--force','--','.')
+  }
+  // 增量模式的历史对象仍在远端，避免为重写根树而逐个下载旧资源。
+  const tree=portalOnly ? git('write-tree','--missing-ok') : git('write-tree')
   const items=git('ls-tree','-r','-z','--name-only',tree).split('\0').filter(Boolean)
-  const expected=readdirSync(dist,{recursive:true}).filter(p=>statSync(join(dist,p)).isFile()).map(p=>p.replaceAll('\\','/'))
-  assert.deepEqual(new Set(items),new Set(expected))
-  assert(items.includes('.nojekyll')&&items.includes('blockchain/index.html'))
+  const expected=readdirSync(output,{recursive:true}).filter(p=>statSync(join(output,p)).isFile()).map(p=>p.replaceAll('\\','/'))
+  const changes=previous ? git('diff','--name-only','--no-renames','-z',previous,tree).split('\0').filter(Boolean) : items
+  if(portalOnly){
+    assert(changes.every(path=>expected.includes(path)),'检测到官网与博客入口以外的变化')
+    assert.deepEqual(new Set(items.filter(p=>p.startsWith('portal/')||p==='index.html')),new Set(expected))
+    for(const path of expected){
+      assert.equal(git('rev-parse',tree+':'+path),git('hash-object','--no-filters','--',path),path)
+    }
+  } else {
+    assert.deepEqual(new Set(items),new Set(expected))
+  }
+  assert(items.includes('.nojekyll')&&items.includes('blockchain/index.html')&&items.includes('portal/index.html'))
   console.log(items.length,'个文件，发布树',tree)
-  if(previous)console.log('变化文件数',git('diff','--name-only','--no-renames',previous,tree).split('\n').filter(Boolean).length)
-  if(!publish) console.log('未推送。公开发布使用 npm run deploy -- --publish')
+  if(previous)console.log('变化文件数',changes.length,portalOnly ? changes : '')
+  if(!publish) console.log('未推送。公开发布使用 npm run deploy -- '+(portalOnly?'--portal-only ':'')+'--publish')
   else {
     let sha=previous
     if(!previous||git('rev-parse',previous+'^{tree}')!==tree){
       const identity=['-c','user.name=JobsKits','-c','user.email='+site.owner.id+'+JobsKits@users.noreply.github.com']
-      sha=git(...identity,'commit-tree',tree,...(previous?['-p',previous]:[]),'-m','[CF-Pages-Skip] 发布 JobsDocs 与区块链学习手册')
+      const title=portalOnly?'更新 JobsDocs 官网和博客导航':'发布 JobsDocs 官网、博客与区块链学习手册'
+      sha=git(...identity,'commit-tree',tree,...(previous?['-p',previous]:[]),'-m','[CF-Pages-Skip] '+title)
       assert.equal(remoteRef(),previous,'发布分支发生变化')
       git('push','--no-thin','--porcelain','pages',sha+':'+ref)
     }

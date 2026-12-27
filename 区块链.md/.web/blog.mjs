@@ -9,6 +9,12 @@ const origin = 'https://jobskits.github.io'
 const topic = base + 'blockchain/'
 const old = 'docs/区块链/'
 const route = /docs\/(?:区块链|%E5%8C%BA%E5%9D%97%E9%93%BE)\//gi
+const chapters = [
+  '区块与共识', '密码学与哈希', '数字签名与证书', '钱包与授权', '数字资产与稳定币',
+  '以太坊扩容与跨链', 'DeFi 与交易平台', 'TRON 与代币合约', 'AI 与区块链', '交易排查与安全'
+]
+const chapterPaths = chapters.map(title => 'docs/' + title.toLowerCase().replaceAll(' ', '-') + '/')
+const chapterRoute = new RegExp(chapterPaths.flatMap(path => [path, encodeURI(path)]).join('|'), 'gi')
 const digest = (data, encoding = 'hex') => createHash('sha256').update(data).digest(encoding)
 
 function check(ok, reason) {
@@ -44,8 +50,9 @@ function snapshot(repo) {
     const [, id, bytes, name] = match
     check(!name.includes('�') && !/[\\\x00-\x1f]/.test(name) && name.split('/').every(p =>
       p && !p.startsWith('.') && !/^cname$/i.test(p)), '拒绝不安全的路径 ' + name)
-    if (name.startsWith(old)) continue
-    check(!/^blockchain(?:\/|$)/i.test(name), '主站已占用专题路径')
+    // Hugo 将同一份 assets 复制到了每个章节。只发布经正文与插图检查的独立手册。
+    if (name.startsWith(old) || chapterPaths.some(path => name.startsWith(path))) continue
+    check(!/^(?:blockchain|portal)(?:\/|$)/i.test(name), '主站已占用独立页面路径')
     const size = Number(bytes)
     check(size < 24 * 1024 ** 2, '单个资源超过批量读取上限 ' + name)
     if (total + size > 24 * 1024 ** 2) readBatch()
@@ -70,6 +77,11 @@ function searchAssets(files) {
   const keep = records.filter(row => {
     const path = decodeURIComponent(row.href)
     check(path.startsWith('/docs/'), '搜索索引含未知路由')
+    const chapter = chapterPaths.indexOf(path.slice(1))
+    if (chapter >= 0) {
+      check(row.title === chapters[chapter], '请核对专题搜索条目 ' + path)
+      return false
+    }
     return !path.startsWith('/' + old) && row.title !== '区块链'
   })
   check(keep.length < records.length && keep.length, '未识别到旧专题或搜索索引为空')
@@ -91,7 +103,10 @@ function searchAssets(files) {
   files.set(nextScript, js)
   const oldSri = 'sha256-' + digest(source, 'base64')
   const nextSri = 'sha256-' + digest(js, 'base64')
-  return html => html.replaceAll(scriptFile, nextScript).replaceAll(oldSri, nextSri)
+  return {
+    patch: html => html.replaceAll(scriptFile, nextScript).replaceAll(oldSri, nextSri),
+    articles: keep.map(({title,href}) => ({title, url:origin + href}))
+  }
 }
 
 const feature = `<a class="jobs-chain-link" href="${topic}" target="_top">
@@ -111,7 +126,31 @@ const bannerStyle = `<style>
 @media(max-width:21rem){.jobs-chain-link span{display:none}}
 </style>`
 
-export function buildBlog(repo, output) {
+const links = `<nav class="jobs-pages-links" aria-label="JobsDocs 站点导航">
+<a class="jobs-chain-link" href="${base}portal/" target="_top"><strong>JobsDocs 官网</strong></a>
+${feature}</nav>`
+
+const linksStyle = `<style id="jobs-pages-links">
+.jobs-pages-links{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;background:#143967}
+:root[data-jobs-theme=dark] .jobs-pages-links{background:#192c47}
+.jobs-pages-links a{min-height:44px;box-sizing:border-box;white-space:nowrap}
+.jobs-pages-links a+a{border-inline-start:1px solid #ffffff4a}
+@media(max-width:34rem){.jobs-pages-links a{padding-inline:.68rem}.jobs-pages-links span{display:none}}
+</style>`
+
+// 局部发布沿用已上线的博客页面，保留原搜索资源、内嵌路径和播放器。
+export function portalHome(html) {
+  if (html.includes(links) && html.includes(linksStyle)) return html
+  check(html.includes('<div class=jobs-docs-shell>' + feature) && html.includes('</head>') &&
+    !html.includes('jobs-pages-links'), '线上导航结构已改变，请先检查博客首页')
+  return html.replace('</head>', linksStyle + '</head>').replace(feature, links)
+}
+
+export function buildBlog(repo, output, docs) {
+  for (const [i,title] of chapters.entries()) {
+    check(docs[i+1]?.md.startsWith('# ' + title + '\n'), '请核对专题章节顺序 ' + title)
+  }
+  const chapterTarget = path => 'blockchain/' + docs[chapterPaths.indexOf(decodeURIComponent(path).toLowerCase()) + 1].url
   check(isAbsolute(repo) && isAbsolute(output), '必须提供绝对路径')
   const out = lstatSync(output)
   check(out.isDirectory() && !out.isSymbolicLink() && !readdirSync(output).length, '输出必须是独立空目录')
@@ -129,9 +168,18 @@ export function buildBlog(repo, output) {
     if (!/\.(?:xml|html)$/.test(name) || name.startsWith('jobs-html/')) continue
     let page = bytes.toString('utf8').replaceAll('https://jobsdocs.ccwu.cc/', origin + base)
     if (name.endsWith('.xml')) {
-      page = page.replace(route, 'blockchain/')
+      // RSS 不保留原始章节摘要。站点地图的十个地址指向独立阅读页。
+      page = page.replace(/<item>[\s\S]*?<\/item>/g, item => item.match(chapterRoute) ? '' : item)
+        .replace(route, 'blockchain/').replace(chapterRoute, chapterTarget)
     } else {
-      page = search(page)
+      page = search.patch(page)
+        .replace(/<li><a href=(?:\.\.\/)+docs\/([^/<>]+)\/>[^<>]+<\/a><\/li>/g,
+          item => item.match(chapterRoute) ? '' : item)
+        .replace(/href=(["']?)(?:\.\.\/|\.\/)*docs\/([^/<>]+)\/\1(?=[\s>])/gi,
+          (link,quote,slug) => {
+            const path = 'docs/' + slug + '/'
+            return path.match(chapterRoute) ? 'href="' + base + chapterTarget(path) + '" target="_top"' : link
+          })
         .replace(/href=(["']?)(?:\.\.\/|\.\/)*docs\/(?:区块链|%E5%8C%BA%E5%9D%97%E9%93%BE)\/\1(?=[\s>])/gi,
           'href="' + topic + '" target="_top"')
         .replaceAll('"/icon.png?', '"' + base + 'icon.png?')
@@ -139,10 +187,12 @@ export function buildBlog(repo, output) {
         check(page.includes('<div class=jobs-docs-shell>'), '主页模板已变化')
         page = page.replace('</head>', bannerStyle + '</head>')
           .replace('<div class=jobs-docs-shell>', '$&' + feature)
+        page = portalHome(page)
       }
       if (name === '404.html') page = page.replace('<head>', '<head><base href="' + base + '">')
       check(!page.match(route), '页面仍指向旧专题 ' + name)
     }
+    check(!page.match(chapterRoute), '页面仍指向旧章节 ' + name)
     files.set(name, page)
   }
 
@@ -166,6 +216,6 @@ export function buildBlog(repo, output) {
     writeFileSync(join(root, name), bytes, { flag: 'wx' })
     size += Buffer.byteLength(bytes)
   }
-  return { files: files.size, bytes: size }
+  return { files: files.size, bytes: size, articles: search.articles }
 }
 

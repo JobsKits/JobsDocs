@@ -16,7 +16,8 @@
   - [2.2、本地同步与预览](#jobs-toc-heading-5)
   - [2.3、自动发布与手动发布](#jobs-toc-heading-6)
   - [2.4、GitHub Actions 运行边界](#jobs-toc-heading-7)
-- [三、维护规则](#jobs-toc-heading-8)
+  - [2.5、官网与 GitHub Pages](#jobs-toc-heading-8)
+- [三、维护规则](#jobs-toc-heading-9)
 
 </details>
 <!-- jobs-toc:end -->
@@ -25,7 +26,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：47（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[**JobsDocs 官网**](https://jobskits.github.io/JobsDocs/portal/) · [本地打开官网](./.官网/index.html) · [技术博客](https://jobskits.github.io/JobsDocs/) · [区块链学习手册](https://jobskits.github.io/JobsDocs/blockchain/)
 
 这里用于长期收集、整理和沉淀 Jobs 日常技术文档。文档优先服务复用：能快速定位主题、能直接复制命令、能看清风险边界。
 
@@ -94,7 +97,19 @@
 - 如果 `Commit generated files` 报 `403` 或分支保护错误，需要检查仓库 `Settings` → `Actions` → `General` 中的 Workflow permissions，以及 `main` 的分支规则是否允许 GitHub Actions 写入。
 - 打开 `https://jobsdocs.ccwu.cc/jobs-git-version.js`，可以核对线上短提交号是否已更新。
 
-## <span id="jobs-toc-heading-8" data-jobs-toc="v2">三、维护规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">2.5、官网与 GitHub Pages <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [**GitHub Pages**](https://pages.github.com/) 从 `gh-pages` 根目录提供博客、官网和专题。博客顶栏可直接进入官网。双击本地 `.官网/index.html` 可查看导航，阅读线上文章需联网。
+- 在仓库根目录使用 [**Node.js**](https://nodejs.org/) 22.12 或更高版本。先按[发布说明](./区块链.md/.web/使用说明.txt)准备依赖和 [**GitHub CLI**](https://cli.github.com/)，再运行以下命令。第一条只预检，第二条将官网和博客顶部入口发布到 `gh-pages`，保留其他已上线内容。
+
+  ```shell
+  npm --prefix "区块链.md/.web" run deploy -- --portal-only
+  npm --prefix "区块链.md/.web" run deploy -- --portal-only --publish
+  ```
+
+- 发布器在临时索引校验本页的 [**Git**](https://git-scm.com/) 目录过滤结果，仅从标有 `jobs-pages` 的官网文件中提取允许的静态资源。操作不改用户暂存区，推送 `main` 仍走原博客流程。
+
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">三、维护规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 新增文档优先写清楚问题背景、适用版本、操作步骤和验证方式。
 - 第三方原文资料尽量保留原貌；Jobs 自己的补充说明单独成段，避免混淆来源。

@@ -1,6 +1,7 @@
-JobsDocs 和区块链学习手册 · GitHub Pages
+JobsDocs 官网、博客和区块链学习手册 · GitHub Pages
 
 入口
+  https://jobskits.github.io/JobsDocs/portal/
   https://jobskits.github.io/JobsDocs/
   https://jobskits.github.io/JobsDocs/blockchain/
 
@@ -11,17 +12,34 @@ JobsDocs 和区块链学习手册 · GitHub Pages
   npm --prefix "区块链.md/.web" test
 
 输出在 区块链.md/.web/dist/。本机可以直接打开 dist/blockchain/index.html 阅读。
-验证两个站点互跳时，应把 dist/ 挂载到 HTTP 服务的 /JobsDocs/ 路径下，主站使用这个项目路径。
+验证三个入口互跳时，应把 dist/ 挂载到 HTTP 服务的 /JobsDocs/ 路径下，主站使用这个项目路径。
 
-发布前
+仅更新官网和博客顶栏
+  本地可双击仓库根目录下的 .官网/index.html 查看导航。阅读线上文章需联网。
+  安装完上述依赖后，使用有推送权限的 GitHub 远端和已登录的 GitHub CLI。
+  先运行预检，检查文件差异。确认需要公开时再执行第二条命令。
+  npm --prefix "区块链.md/.web" run deploy -- --portal-only
+  npm --prefix "区块链.md/.web" run deploy -- --portal-only --publish
+
+  以上两条命令都在独立临时目录取当前 gh-pages 快照，保留已发布的博客、搜索索引、资源及专题。
+  只有博客首页 index.html 和 portal/ 的指定资源允许发生变化。原主页结构不匹配时停止。
+  根 README.md 由临时 Git 索引核验 clean 目录和 smudge 往返，不进入页面产物。
+  根 .gitattributes 的 jobs-pages 属性与 source.mjs 的 portalFiles 共同限定官网文件。
+  发布器从工作区中取这些文件的当前内容，包括尚未提交的改动。修改清单时需同步两处。
+  blog/sync_docs.sh 排除 .官网/，避免将只有 HTML 的副本作为文章收录。
+
+全站发布前
   主站取自当前 HEAD 中已提交的 blog/public/。请先核对当前分支已包含希望发布的 Hugo 产物。
+  全站构建按这份博客的检索清单生成官网文章、三个快捷入口和无脚本目录，并检查所有目标是否存在。
+  此步骤只更新 dist/。增量模式直接使用根 .官网/ 的目录，若博客换版，需要先核对本地目录与已发布文章。
   专题取自上级目录的区块链.md、连续编号的专题和实际引用的本地图片。
+  blog.mjs 排除 Hugo 的重复章节和图片副本。调整文章标题、顺序或路由时，需同步核对章节映射。
   请检查这 11 份工作区文档的未提交改动。网页会包含这些内容。
   新增篇目时，同步调整仓库 .gitattributes、.jobs-markdown-toc/manifest.json 和主文导读。
   已从网页中排除旧版密钥、助记词、证书详细输出及含联系方式的三张截图。
   新增内容仍需人工复核，不应将个人资料或真实密钥加入笔记。
 
-预检与发布
+全站预检与发布
   需已登录的 GitHub CLI、JobsKits/JobsDocs 仓库的 GitHub 远端和推送权限。
   npm --prefix "区块链.md/.web" run deploy
   上述命令只构建并校验发布树。确认公开后使用以下命令。
@@ -36,10 +54,10 @@ JobsDocs 和区块链学习手册 · GitHub Pages
 核验发布
   gh api repos/JobsKits/JobsDocs/pages
   gh run list --repo JobsKits/JobsDocs --branch gh-pages --limit 3
-  比较发布提交与对应的 Pages 部署记录，访问两个入口进行核验。
+  比较发布提交与对应的 Pages 部署记录，访问三个入口进行核验。
 
 源码
-  source.mjs 读取 11 份笔记并核验 Git 目录过滤结果。
+  source.mjs 从临时索引提取授权官网文件，核验根 README 及全站构建所需的 11 份笔记。
   blog.mjs 与 routes.mjs 适配 Hugo 站点路径、搜索、旧入口和未发布资料。
   build.mjs 和 template.mjs 创建专题正文、目录、搜索数据和站点资源。
   reader.css 与 reader.js 控制排版、检索、目录和 Mermaid 图。

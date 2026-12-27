@@ -114,3 +114,11 @@
 "/\345\244\251\345\267\245\345\274\200\347\211\251.md/\345\244\251\345\267\245\345\274\200\347\211\251.md" filter=jobs-markdown-toc
 "/\350\277\220\347\273\264\346\210\220\351\225\277\350\267\257\347\272\277.md/\350\277\220\347\273\264\346\210\220\351\225\277\350\267\257\347\272\277.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
+
+# JobsDocs 官网发布清单。其他本地文件不进入 portal/。
+/.官网/index.html jobs-pages
+/.官网/site.css jobs-pages
+/.官网/app.js jobs-pages
+/.官网/content.js jobs-pages
+/.官网/Scene.runtime.js jobs-pages linguist-generated -whitespace
+/.官网/Vendor/LICENSE jobs-pages

@@ -4,7 +4,7 @@ import MarkdownIt from 'markdown-it'
 import sanitize from 'sanitize-html'
 import {load} from 'cheerio'
 import {build} from 'esbuild'
-import {base, notes, repo, dist, read, filteredNotes, number} from './source.mjs'
+import {base, notes, repo, dist, read, filteredNotes, number, buildPortal} from './source.mjs'
 import {page} from './template.mjs'
 import {buildBlog} from './blog.mjs'
 
@@ -103,7 +103,8 @@ function format(doc) {
 }
 
 async function run(){
-  buildBlog(repo,release)
+  const {articles} = buildBlog(repo,release,docs)
+  buildPortal(release,articles)
   check(!existsSync(out),'区块链目录冲突')
   mkdirSync(join(out,'assets'),{recursive:true})
   docs.forEach(format)
