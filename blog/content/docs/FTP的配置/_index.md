@@ -2,7 +2,7 @@
 title: "FTP的配置"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1080
+weight: 1090
 summary: "🔥 前言 > 当前总行数：240（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） FTP = File Transfer Protocol = 文件传输协议 ## 1、前置条件 🔼 🔽 ### 1.1、协议、端口与连接模式 🔼 🔽 FTP主要有两种：FTP协议和SFTP协议。 ### 1.2、服务端软件与运行条件 🔼 🔽 资料来源 Akama"
 bookCollapseSection: false
 ---

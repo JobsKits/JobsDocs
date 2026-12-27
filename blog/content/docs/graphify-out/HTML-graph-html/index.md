@@ -1,7 +1,7 @@
 ---
 title: "graph.html"
 draft: false
-weight: 1070
+weight: 1080
 bookToC: false
 jobsHtmlAsset: "jobs-html/docs/graphify-out/graph.html"
 ---

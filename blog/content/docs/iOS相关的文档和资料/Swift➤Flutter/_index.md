@@ -2,7 +2,7 @@
 title: "Swift➤Flutter"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 660
+weight: 630
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、集成前的准备与经验总结 - 二、集成步骤 - 1、目录结构 - 2、Product ➤ Scheme ➤ Edit Scheme - 3、配置 Podfile ➤ pod install - 4、iOS侧的入口配置 ## 🔥 前言 > 当前总行数：137（有效行，不计空行、以 # 开头的行和代码围栏行，代"
 bookCollapseSection: false
 ---

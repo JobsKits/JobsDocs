@@ -2,7 +2,7 @@
 title: "Mermaid 类图输入样例"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1140
+weight: 1150
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、类图样例 --- ## 🔥 前言 > 当前总行数：348（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） > 这是 GitHub Actions 与 Mermaid CLI 的复杂输入样例，用于验证 Markdown 内 mermaid fenced code block 的解析。图中 O"
 bookCollapseSection: false
 ---

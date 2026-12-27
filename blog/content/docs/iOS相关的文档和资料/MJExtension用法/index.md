@@ -2,7 +2,7 @@
 title: "MJExtension用法"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 720
+weight: 680
 summary: "🔥 前言 > 当前总行数：373（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 以钱包请求为例，演示如何将响应数据转成模型对象和视频列表。 ## 一、解析请求结果 🔼 🔽 ## 二、模型声明 🔼 🔽 MyVCModel.h ## 三、字段与数组映射 🔼 🔽 MyVCModel.m 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---

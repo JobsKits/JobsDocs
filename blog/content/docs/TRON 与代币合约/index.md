@@ -2,7 +2,7 @@
 title: "TRON 与代币合约"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 800
+weight: 780
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、TRON 网络与 TRX - 1.1、为什么转 TRX 和转 TRC-20 的费用不同 - 1.2、谁记录资产余额 - 二、TRON 账户与地址 - 2.1、谁能发起操作 - 2.2、同一个地址的两种写法 - 2.3、生成地址和激活账户 - 2.4、合约地址从哪里来 - 三、通证与合约设计 - 3.1、通"
 bookCollapseSection: false
 ---

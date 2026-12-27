@@ -2,7 +2,7 @@
 title: "数字签名与证书"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 880
+weight: 860
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、数字签名怎样验证 - 1.1、开发时把密钥放在哪里 - 二、证书怎样把公钥和身份联系起来 - 2.1、从 HTTP 到 HTTPS 的 TLS 握手 - 三、用 Apple 代码签名理解多层授权 - 3.1、查看证书签名请求 - 3.2、从开发证书核对公钥 - 3.3、检查 iOS 描述文件 - 四、延伸"
 bookCollapseSection: false
 ---

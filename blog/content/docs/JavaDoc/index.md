@@ -2,7 +2,7 @@
 title: "JavaDoc"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1220
+weight: 1230
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - Lambda ## 🔥 前言 > 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## Lambda 🔼 🔽 Lambda表达式是Java 8引入的一种简洁的语法,用于编写函数式接口的实例； 在Java 8之前没有Lambda表达式的时候，通常使用匿名内部类的方式来实现回调；"
 bookCollapseSection: false
 ---

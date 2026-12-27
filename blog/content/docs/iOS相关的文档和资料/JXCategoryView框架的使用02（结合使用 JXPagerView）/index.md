@@ -2,7 +2,7 @@
 title: "JXCategoryView框架的使用02（结合使用 JXPagerView）"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 620
+weight: 590
 summary: "🔥 前言 > 当前总行数：189（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 示例将分类标题栏和分页列表组合在同一页面，并说明子页面怎样配合滚动。 ## 一、代理协议 🔼 🔽 一些共同的准备工作 ## 二、分页与分类栏的组合示例 🔼 🔽 Demo = JXPagerView + JXCategoryView ## 三、列表管理与滚动回调 "
 bookCollapseSection: false
 ---

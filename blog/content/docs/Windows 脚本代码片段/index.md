@@ -2,7 +2,7 @@
 title: "Windows 脚本代码片段"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1230
+weight: 1240
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、🎯 从哪些成熟脚本提炼 - 1.1、🎯 来源与固定职责 - 1.2、🎯 观察结果不能机械提升为标准 - 二、🎯 PowerShell 入口基座 - 2.1、🎯 同名包装与三层说明 - 2.2、🎯 可复制的只读起步骨架 - 2.3、🎯 版本与文件编码必须显式 - 三、🎯 Batch 只作薄入口 - 3.1、"
 bookCollapseSection: false
 ---

@@ -2,7 +2,7 @@
 title: "OC模型解析（参见JobsComment）"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 300
+weight: 270
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、关注 @implementation BaseModel - 二、网络返回值 ➤ \\.json文件 ## 🔥 前言 > 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、关注 @implementation BaseModel 🔼 🔽 值得注意的一点：如果是直接m"
 bookCollapseSection: false
 ---

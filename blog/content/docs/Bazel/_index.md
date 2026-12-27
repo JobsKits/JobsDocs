@@ -1,8 +1,8 @@
 ---
 title: "Bazel"
-date: 2026-12-27T03:20:00+0800
+date: 2026-12-27T11:16:03+08:00
 draft: false
-weight: 1290
+weight: 690
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、Xcode 已经能编译，Bazel 多做了什么 - 1.1、先分清三个入口 - 1.2、加一个 Swift 文件，谁说了算 - 1.3、为什么你做了很多 App 才第一次遇到 - 二、从 Google 的 Blaze 到今天的 Bazel - 2.1、从写一串命令到声明结果 - 2.2、为什么网上的教程有"
 bookCollapseSection: false
 ---

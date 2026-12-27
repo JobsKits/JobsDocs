@@ -2,7 +2,7 @@
 title: "iOS 本地通知配置"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 310
+weight: 280
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、在AppDelegate里面进行配置 - 二、相关工具类 - 三、相关调用 ## 🔥 前言 > 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、在AppDelegate里面进行配置 🔼 🔽 ## 二、相关工具类 🔼 🔽 JobsLocalNotification"
 bookCollapseSection: false
 ---

@@ -2,7 +2,7 @@
 title: "中国大陆公民身份证校验规则（Swift/Objc/Dart.flutter）"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1200
+weight: 1210
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、Swift的校验方法 - 三、Flutter.dart的校验方法 ## 🔥 前言 > 当前总行数：318（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、Swift的校验方法 🔼 🔽 > 1️⃣ 统一校验规则：格式 → 出生日期 → 顺序码(≠\"000\") → 校验位。 > > "
 bookCollapseSection: false
 ---

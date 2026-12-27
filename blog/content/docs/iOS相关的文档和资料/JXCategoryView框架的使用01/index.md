@@ -2,7 +2,7 @@
 title: "JXCategoryView框架的使用01"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 610
+weight: 580
 summary: "🔥 前言 > 当前总行数：275（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 其他功能 🔼 🔽 ## 一些共同的准备工作 🔼 🔽 ## 图文结合 🔼 🔽 方式一 方式二 方式三 方式四 公共部分 我是有底线的➤点我回到首页"
 bookCollapseSection: false
 ---

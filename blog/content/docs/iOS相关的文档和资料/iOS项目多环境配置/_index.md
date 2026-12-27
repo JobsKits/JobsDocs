@@ -2,7 +2,7 @@
 title: "iOS项目多环境配置"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 420
+weight: 390
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、打开项目并找到 🔼 - 三、代码中使用 🔼 - 四、配置 Podfile 🔼 - 五、如果需要安装多个app包 🔼 ## 🔥 前言 > 当前总行数：42（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、打开项目并找到 🔼 🔽 🔼 * 找到build setting 👉搜索 Swi"
 bookCollapseSection: false
 ---
