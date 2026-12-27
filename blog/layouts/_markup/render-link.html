@@ -24,5 +24,7 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-<a href="{{ $destination | safeURL }}"{{ with $target }} target="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- $imFiles := slice "【MacOS】Telegram 源代码下载.command" "【MacOS】Telegram API 配置.command" "【WindowsOS】Telegram 源代码下载.zip" -}}
+{{- $imDownload := and (not $url.IsAbs) (not $url.Host) (strings.HasSuffix (path.Dir $url.Path) "/jobs-html/docs/IM") (in $imFiles (path.Base $url.Path)) -}}
+<a href="{{ $destination | safeURL }}"{{ if $imDownload }} download="{{ path.Base $url.Path }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- /**/ -}}

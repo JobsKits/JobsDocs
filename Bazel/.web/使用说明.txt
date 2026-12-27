@@ -1,0 +1,19 @@
+Bazel 实战手册
+
+双击上级目录的 index.html 即可学习。演示、搜索、图解、源文和实验压缩包均已嵌入。阅读本身不需要 Bazel 或 Node.js。外部参考资料需要联网，跳转 Telegram 专题需要同时保留 JobsDocs/IM.md/index.html。
+
+修改正文与实验
+  正文以 Bazel/Bazel.md 为准。章节编号和标题锚点在 Markdown 里维护，站点基于同一份正文生成。修改章节时核对 build.mjs 中的侧栏短标题、图名和首页导航。
+  实验文件在 lab/。改动规则或输入后，在单独复制的实验目录里重新运行第五、六章的对照试验，核对 reader.js 中的 samples。网页只是实测过程的可视化，不会在浏览器中执行 Shell 命令。
+  build.mjs 中的 labFiles 为下载包的完整文件清单。若增删实验文件，同步修改验证和正文。请勿加入 bazel-* 输出链接或私人配置。
+
+在当前 .web 目录生成
+  使用 Node.js 22.12 或更新版本、npm、zip、unzip 和 Chrome / Chromium。找不到浏览器时用 CHROME_PATH 指向可执行文件。
+  npm ci --ignore-scripts
+  npm run build
+  npm test
+  验证时若给 LAB_EXPORT 指定文件路径，会在该位置留下从浏览器下载的 lab.zip。不要指向需要保留的文件。
+  修改 Markdown 后在 JobsDocs 根目录另执行 node .jobs-markdown-toc/MarkdownToc.mjs verify。
+
+发布边界
+  配套实验 ZIP 和源文由本地页面提供下载。博客采用现有 blog/sync_docs.sh 的内容映射。公开站点的两本手册位于同级的 jobs-html/docs/Bazel/ 和 jobs-html/docs/IM/。本机预览与外部发布分开。

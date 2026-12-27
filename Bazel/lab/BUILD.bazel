@@ -1,0 +1,41 @@
+load(":preview.bzl", "preview_test", "show_preview")
+
+# 两个输入各占一行，先分别去掉行尾换行。
+genrule(
+    name = "author",
+    srcs = ["sender.txt"],
+    outs = ["author.txt"],
+    cmd = "tr -d '\\r\\n' < '$<' > '$@'",
+)
+
+genrule(
+    name = "body",
+    srcs = ["message.txt"],
+    outs = ["body.txt"],
+    cmd = "tr -d '\\r\\n' < '$<' > '$@'",
+)
+
+# 合并时只读上面两个目标的输出，改正文无须重做署名。
+genrule(
+    name = "preview",
+    srcs = [":author", ":body"],
+    outs = ["preview.txt"],
+    cmd = """
+        cat "$(location :author)" > "$@"
+        printf '：' >> "$@"
+        cat "$(location :body)" >> "$@"
+        printf '\\n' >> "$@"
+    """,
+)
+
+show_preview(
+    name = "show",
+    src = ":preview",
+)
+
+preview_test(
+    name = "preview_test",
+    size = "small",
+    src = ":preview",
+    expected = "expected.txt",
+)

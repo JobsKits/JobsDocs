@@ -1,0 +1,10 @@
+{{- $toc := .TableOfContents -}}
+{{- with .File -}}
+  {{- if in (slice "docs/bazel/_index.md" "docs/im/_index.md" "docs/im/telegram/_index.md") (lower .Path) -}}
+    {{- /* 手机和桌面目录都会复用标题。保留跳转链接，让浏览器只在正文里找到目标。 */ -}}
+    {{- $toc = replaceRE `(<span|<nav) id="[^"]+"` "$1" $toc | safeHTML -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "docs/inject/toc-before" . -}}
+{{- $toc -}}
+{{- partial "docs/inject/toc-after" . -}}

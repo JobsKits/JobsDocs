@@ -1039,6 +1039,14 @@ should_skip_common_path() {
 
     lower_path="$(to_lower "$rel_path")"
 
+    # IM 只从这两篇正文生成文章，递归前就排除下载工具及其旁边的源码。
+    case "$rel_path" in
+        IM.md/|IM.md/telegram/|IM.md/IM.md|IM.md/telegram/telegram.md) return 1 ;;
+        IM.md/*) return 0 ;;
+        # Bazel 教程将实验包嵌入首页，网站工具与实验源码不用再展开成博客栏目。
+        Bazel/.web/*|Bazel/lab/*) return 0 ;;
+    esac
+
     case "/$lower_path/" in
         */.git/*|*/.github/*|*/.codegraph/*|*/node_modules/*|*/vendor/*|*/pods/*|*/.dart_tool/*|*/build/*|*/deriveddata/*|*/dist/*|*/public/*|*/coverage/*|*/.cache/*)
             return 0
@@ -1203,6 +1211,9 @@ collect_direct_publishable_html_files() {
     find "$dir" -maxdepth 1 -type f \( -iname "*.html" -o -iname "*.htm" \) -print0 > "$tmp_file"
 
     while IFS= read -r -d '' file; do
+        if [[ "$dir" == "$ROOT_DIR/IM.md" || "$dir" == "$ROOT_DIR/IM.md/telegram" ]]; then
+            [[ "$file" == "$ROOT_DIR/IM.md/index.html" ]] || continue
+        fi
         if is_cloudflare_pages_oversized_file "$file"; then
             continue
         fi
@@ -1272,7 +1283,7 @@ copy_assets() {
     local source_dir="$1"
     local target_dir="$2"
 
-    if [[ ! -d "$source_dir/assets" ]]; then
+    if [[ "$source_dir" == "$ROOT_DIR/IM.md" || "$source_dir" == "$ROOT_DIR/IM.md/telegram" || ! -d "$source_dir/assets" ]]; then
         return
     fi
 
@@ -1281,6 +1292,38 @@ copy_assets() {
 
     cp -R "$source_dir/assets/." "$target_dir/assets/"
 }
+
+# 仅发布两个 Mac 入口、Windows 整包和手册插图。脚本旁的本地配置和源码不能发布。
+copy_im_attachments() {
+    local source_dir="$ROOT_DIR/IM.md/telegram"
+    local target_dir="$1"
+    local mac="【MacOS】Telegram 源代码下载.command"
+    local mac_config="【MacOS】Telegram API 配置.command"
+    local windows="【WindowsOS】Telegram 源代码下载.zip"
+    local file image
+
+    if [[ -L "$source_dir" || -L "$source_dir/$mac" ]]; then
+        log_error "IM 下载工具目录不能是符号链接。"
+        return 1
+    fi
+    for file in "$source_dir/$mac/$mac" "$source_dir/$mac/$mac_config" "$source_dir/$windows"; do
+        if [[ ! -f "$file" || ! -s "$file" || -L "$file" ]]; then
+            log_error "IM 下载文件缺失或不可用：$file"
+            return 1
+        fi
+        cp "$file" "$target_dir/"
+    done
+    if [[ ! -d "$source_dir/Images" || -L "$source_dir/Images" ]]; then
+        return 0
+    fi
+    mkdir -p "$target_dir/Images"
+    for image in ack-reply.png download-speed.png fzf-menu.png fzf-project.png fzf-open.png telegram-welcome.png; do
+        file="$source_dir/Images/$image"
+        [[ -f "$file" && ! -L "$file" ]] || continue
+        cp "$file" "$target_dir/Images/"
+    done
+}
+
 # HTML 放入专用静态目录，避免 index.html 与文档页冲突，也避免被当作 Hugo 内容。
 copy_same_dir_html() {
     local source_dir="$1"
@@ -1295,11 +1338,16 @@ copy_same_dir_html() {
 
     static_target_dir="$HTML_STATIC_DIR/docs${target_dir#$CONTENT_DIR}"
     mkdir -p "$static_target_dir"
+    if [[ "$source_dir" == "$ROOT_DIR/IM.md" ]]; then
+        copy_im_attachments "$static_target_dir"
+    fi
     for file in "${PUBLISHABLE_HTML_FILES[@]}"; do
         if [[ ! -f "$static_target_dir/$(basename "$file")" ]]; then
             cp "$file" "$static_target_dir/$(basename "$file")"
         fi
-        copy_html_saved_resources "${file%.*}_files" "$static_target_dir/$(basename "${file%.*}")_files"
+        if [[ "$source_dir" != "$ROOT_DIR/IM.md" ]]; then
+            copy_html_saved_resources "${file%.*}_files" "$static_target_dir/$(basename "${file%.*}")_files"
+        fi
         log "Synced HTML: ${file#$ROOT_DIR/} -> ${static_target_dir#$BLOG_DIR/}/$(basename "$file")"
     done
     if [[ ! -d "$static_target_dir/assets" ]]; then
@@ -1384,7 +1432,7 @@ copy_same_dir_pdfs() {
 write_single_markdown_body() {
     local source_file="$1"
 
-    awk '
+    awk -v source_path="${source_file#"$ROOT_DIR/"}" '
         BEGIN {
             removed_first_heading = 0
             in_front_matter = 0
@@ -1426,6 +1474,34 @@ write_single_markdown_body() {
                 next
             }
 
+            # 独立学习页使用静态目录的原始大小写，Hugo 文章页使用小写路由。
+            im_assets = ""
+            if (!in_code_block && source_path == "Bazel/Bazel.md") {
+                gsub(/\]\(\.\.\/IM\.md\/index\.html/, "](../../jobs-html/docs/IM/index.html", line)
+                gsub(/\]\(\.\/index\.html/, "](../../jobs-html/docs/Bazel/index.html", line)
+            } else if (!in_code_block && source_path == "IM.md/IM.md") {
+                im_assets = "../../jobs-html/docs/IM/"
+                gsub(/\]\(\.\/telegram\/telegram\.md/, "](./telegram/", line)
+                gsub(/\]\((\.\/)?telegram\/Images\//, "](../../jobs-html/docs/IM/Images/", line)
+                gsub(/src="(\.\/)?telegram\/Images\//, "src=\"../../jobs-html/docs/IM/Images/", line)
+            } else if (!in_code_block && source_path == "IM.md/telegram/telegram.md") {
+                im_assets = "../../../jobs-html/docs/IM/"
+                gsub(/\]\(\.\.\/\.\.\/Bazel\/Bazel\.md\)/, "](../../bazel/)", line)
+                gsub(/\]\(\.\.\/\.\.\/Bazel\/index\.html\)/, "](../../../jobs-html/docs/Bazel/index.html)", line)
+                gsub(/\]\(\.\.\/IM\.md/, "](../", line)
+                gsub(/\]\(\.\.\/index\.html\)/, "](../html-index-html/)", line)
+                gsub(/\]\((\.\/)?Images\//, "](../../../jobs-html/docs/IM/Images/", line)
+                gsub(/src="(\.\/)?Images\//, "src=\"../../../jobs-html/docs/IM/Images/", line)
+            }
+            if (im_assets != "") {
+                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/【MacOS】Telegram%20源代码下载\.command\)/, "](" im_assets "【MacOS】Telegram%20源代码下载.command)", line)
+                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/【MacOS】Telegram%20API%20配置\.command\)/, "](" im_assets "【MacOS】Telegram%20API%20配置.command)", line)
+                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/README\.md\)/, "](" im_assets "index.html#shell)", line)
+                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/README\.md#/, "](" im_assets "index.html#", line)
+                gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\.zip\)/, "](" im_assets "【WindowsOS】Telegram%20源代码下载.zip)", line)
+                gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\/README\.md\)/, "](" im_assets "index.html#windows)", line)
+                gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\/README\.md#/, "](" im_assets "index.html#", line)
+            }
             print line
         }
     ' "$source_file" | normalize_markdown_body

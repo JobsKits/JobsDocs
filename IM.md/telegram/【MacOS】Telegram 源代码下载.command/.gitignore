@@ -1,0 +1,10 @@
+# 本机下载的 Git 工作树、临时检出和覆盖保护备份。
+/Telegram-iOS-*/
+/Telegram-Android-*/
+/Telegram-X-*/
+/tdesktop-*/
+/telegram-macos-*/
+/tweb-*/
+/telegram-tt-*/
+/td-*/
+/.tg-*/

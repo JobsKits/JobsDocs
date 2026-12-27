@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IM学习研讨 · iOS 聊天开发与 Telegram 源码</title>
+<meta name="description" content="从消息重复、列表跳屏、推送空白和通话无声开始，动手复现 iOS 聊天问题，跟读 Telegram 源码。">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.mode = ['dark','light'].includes(localStorage.imMode) ? localStorage.imMode : 'auto' } catch {}</script>
+<style>@@styles@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home" aria-label="IM学习研讨 首页"><i></i>IM学习研讨</a>
+    <nav aria-label="章节">
+      <a href="#cases">故障研讨</a><a href="#basics">IM 基础</a><a href="#protocols">协议全景</a>
+      <a href="#tg-source">Telegram 专题</a><a href="#faq">面试 FAQ</a>
+    </nav>
+    <div class="actions">
+      <button class="search" aria-label="搜索手册"><i></i><span>搜索手册</span><kbd>⌘ K</kbd></button>
+      <div class="modeBox">
+        <button id="mode" aria-label="主题" title="主题" aria-expanded="false" aria-controls="modes"><span>◐</span></button>
+        <div id="modes" inert>
+          <button data-value="auto">跟随系统</button>
+          <button data-value="light">白天</button>
+          <button data-value="dark">黑夜</button>
+        </div>
+      </div>
+      <button class="mobile outline" aria-label="目录">☰</button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+  <section class="night" id="home">
+    <div class="wrap sky">
+      <div class="space">
+        <img alt="" src="@@poster@@">
+        <canvas aria-label="可拖动旋转的三维地球，发光弧线演示消息传递"></canvas>
+      </div>
+      <div class="pitch">
+        <a class="revision" href="https://github.com/TelegramMessenger/Telegram-iOS/tree/@@rev@@" rel="noreferrer" target="_blank"><b></b>Telegram iOS &nbsp; / &nbsp; 13.5 &nbsp; · &nbsp; 4334a02 ↗</a>
+        <h1>聊天页出问题了</h1>
+        <p>消息发了两遍，翻页跳屏，通话只有一边有声。<br>如果今天你来修，第一个断点打在哪儿？</p>
+        <div class="launch">
+          <a class="primary" href="#cases">选个问题 <span>→</span></a>
+          <a class="download" download="@@macName@@" href="@@shell@@" aria-label="下载 Mac 版 Telegram 源码脚本"><i>↓</i> Mac 脚本</a>
+          <a class="download" download="@@winName@@.zip" href="@@winDownload@@" aria-label="下载 Windows 版 Telegram 源码脚本包"><i>↓</i> Windows 包</a>
+        </div>
+        <div class="reading-links">
+          <a class="guide topic-link" href="#tg-source">Telegram 从下载到运行 →</a>
+          <a class="guide" href="#shell">Mac 使用说明 ↗</a>
+          <a class="guide" href="#windows">Windows 使用说明 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap picker">
+      <div class="topics" role="group" aria-label="选择开发场景"></div>
+      <div class="examples" aria-live="polite"></div>
+    </div>
+    <div class="wrap navigator">
+      <div class="route-title">沿着 Telegram 源码走一遍<a href="#tg-files">查源码文件名 →</a></div>
+      <div class="rail" role="group" aria-label="逐步跟踪单聊文本消息">
+        <button aria-pressed="true">提交文本</button><button>本地入库</button><button>调度发送</button>
+        <button>请求云端</button><button>确认回写</button><button>对方已读</button>
+      </div>
+      <div class="step" aria-live="polite">
+        <div><strong id="symbol">ChatController</strong><p id="lesson">输入框把文本交给发送流程。此时对方还看不到消息。</p></div>
+        <a id="deep" href="#tg-send">阅读对应源码 ↗</a>
+        <button id="prev" aria-label="上一步">←</button><button id="next" aria-label="下一步">→</button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap reader" id="reader">
+    <aside>
+      <div class="sidehead"><strong>学习目录</strong><button class="mobile" id="close" aria-label="收起目录">×</button></div>
+      <div id="toc"></div>
+      <a class="resume" hidden></a>
+    </aside>
+    <div class="sheet">
+      <div class="byline"><button class="mobile outline">☰ &nbsp;目录</button><span id="crumb"></span><span class="grow"></span><button id="shrink" aria-label="缩小正文字号">A−</button><button id="enlarge" aria-label="放大正文字号">A+</button></div>
+      <article>@@articles@@</article>
+      <div class="pager"><a id="back"></a><a id="forward"></a></div>
+      <footer><a href="#cases">按现象排查</a>　·　<a href="#tg-source">源码版本与下载说明</a>　·　<a href="#home">回到顶部 ↑</a></footer>
+    </div>
+  </section>
+</main>
+<div id="shade" hidden></div>
+<dialog id="finder">
+  <form method="dialog"><input type="search" name="q" placeholder="搜索文件名、函数、面试问题…" aria-label="全文搜索" autocomplete="off"><button aria-label="关闭搜索">×</button></form>
+  <div id="matches"></div>
+</dialog>
+<dialog id="viewer"><form method="dialog"><button aria-label="关闭大图">×</button></form><div></div></dialog>
+<script>@@bundle@@</script>
+</body>
+</html>

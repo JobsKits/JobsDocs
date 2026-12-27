@@ -1,0 +1,2 @@
+# IM 学习网页的本地构建依赖，由 npm ci 恢复。
+/node_modules/
