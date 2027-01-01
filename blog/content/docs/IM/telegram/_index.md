@@ -190,7 +190,7 @@ bookCollapseSection: false
 
 **第一步，认准源码入口。** 打开 [Telegram Apps](https://telegram.org/apps#source-code)，往下找 **Source code**，点 **Telegram for iOS** 旁的 GitHub 链接。页面上方同名的移动应用入口通向 App Store。遇到扫码登录页面，先回到 Source code。
 
-**第二步，确认仓库归属。** 浏览器里应显示 [TelegramMessenger / Telegram-iOS](https://github.com/TelegramMessenger/Telegram-iOS)。在文件列表上方点 [Code → Local → HTTPS](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)，复制框里的地址。你会拿到 `https://github.com/TelegramMessenger/Telegram-iOS.git`。下载公开源码不需要 Telegram 账号。`my.telegram.org` 用于之后申请接入服务的应用凭据。
+**第二步，确认仓库归属。** 浏览器里应显示 [TelegramMessenger / Telegram-iOS](https://github.com/TelegramMessenger/Telegram-iOS)。在文件列表上方点 [Code → Local → HTTPS](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)，复制框里的地址。你会拿到 `https://github.com/TelegramMessenger/Telegram-iOS.git`。下载公开源码不需要 Telegram 账号。[Telegram 应用管理页](https://my.telegram.org/apps)用于之后申请接入服务的应用凭据。
 
 **第三步，选一个版本。** 已有源码就直接做第四步。第一次手动练习，在终端进入打算存放源码的父目录。下面两种下载方式只选一种，都会创建 `Telegram-iOS`。若已存在同名目录，先核实内容，不要覆盖。
 
@@ -226,7 +226,7 @@ grep -n UIApplicationMain Telegram/Telegram-iOS/main.m
 
 #### 1.1.1、<span id="tg-download-helper">对照一下，下载脚本替你做了什么</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-**跟着本文找行号，选 iOS 的固定版本。** 在 Mac 上，保存 [Mac 脚本](../../../jobs-html/docs/IM/【MacOS】Telegram%20源代码下载.command)，双击 `.command`，回车进入 [**fzf** 菜单](../../../jobs-html/docs/IM/index.html#shell)，选 iOS 和「下载报告对应版本」。在 Windows 上，把 [Windows 工具包](../../../jobs-html/docs/IM/【WindowsOS】Telegram%20源代码下载.zip) 完整解压，双击 `【WindowsOS】Telegram 源代码下载.cmd`，也选 iOS 的固定版本。两端都用 [**Git**](https://git-scm.com/) 浅拉主仓，先取指定提交的代码，省去旧历史。只读代码用不到 Python、Bazel 或 Telegram 账号。
+**跟着本文找行号，选 iOS 的固定版本。** 在 Mac 上，保存 [Mac 脚本](../../../jobs-html/docs/IM/【MacOS】Telegram%20源代码下载.command)，双击 `.command`，回车进入 [**fzf** 菜单](../../../jobs-html/docs/IM/index.html#shell)，选 iOS 和「下载报告对应版本」。在 Windows 上，打开 [Windows 工具包](../../../jobs-html/docs/IM/【WindowsOS】Telegram%20源代码下载.zip)（网页下载的先解压），双击 `【WindowsOS】Telegram 源代码下载.cmd`，也选 iOS 的固定版本。两端都用 [**Git**](https://git-scm.com/) 浅拉主仓，先取指定提交的代码，省去旧历史。只读代码用不到 Python、Bazel 或 Telegram 账号。
 
 **拿到代码先做个小验证。** 打开 `Telegram-iOS-4334a025cfdf/Telegram/Telegram-iOS/main.m`，找到 `UIApplicationMain`，看最后两个参数。能看到这行，就可以按[启动与会话列表](#tg-files-start)往下读。Windows 上也能直接查这些文件。要编译这款 iOS App，换到装有 Xcode 的 Mac 看[模拟器实测](#tg-simulator)。
 
@@ -340,7 +340,7 @@ python3 -I -B -c 'import ast, json.tool, ssl, zipfile, sys; print(sys.executable
 | --- | --- | --- |
 | 阅读与搜索源码 | Git 拉下来的主仓 | 能打开这篇报告引用的文件 |
 | 生成工程 | Git 子模块、Python 3、匹配版本的 [**Xcode**](https://developer.apple.com/xcode)、[**Bazel**](https://bazel.build/) 和本地配置 | 生成可打开的工程，仍需编译 |
-| 使用自己的客户端访问服务 | 在 [**开发者后台**](https://my.telegram.org/) 用账号登录，进入 API development tools，按[官方申请说明](https://core.telegram.org/api/obtaining_api_id)创建应用 | 获得应用级 `api_id` 和 `api_hash`，不要提交到仓库 |
+| 使用自己的客户端访问服务 | 打开 [**Telegram 应用管理页**](https://my.telegram.org/apps)，查看已有应用或按[官方申请说明](https://core.telegram.org/api/obtaining_api_id)创建应用 | 获得应用级 `api_id` 和 `api_hash`，不要提交到仓库 |
 | 登录、收发与真机调试 | 账号授权，真机还要配置应用标识、开发团队、签名及相关能力 | 能在目标设备运行并实际收发。应用凭据不能代替用户登录 |
 
 **已经用脚本下载过 iOS 主仓**，在 Mac 上双击 `.command`，选「生成官方 Xcode 工程」。指定刚才的源码根目录，也就是能看到 `versions.json` 的那一层。已有匹配工程时，回车打开，无需再跑 Python 或 Bazel。
@@ -407,7 +407,7 @@ test -s Telegram/Telegram.xcodeproj/project.pbxproj && echo '找到主工程'
 | --- | --- |
 | 仓库根目录主要是 `BUILD.bazel`、`MODULE.bazel` 和工具脚本 | 打开 `submodules/TelegramCore/Sources`。Bazel 组织构建依赖，主仓里已有实际业务代码 |
 | 密钥串中看到了 Apple Development 证书 | 按官方流程核对详情中的 Organizational Unit，即开发团队标识。它和 Telegram 的应用标识各有用途 |
-| 网页要求手机号、验证码 | 先确认是否已走到 `my.telegram.org` 的应用注册步骤。只取主仓代码时关掉这个页面即可 |
+| 网页要求手机号、验证码 | 先确认是否已走到 [Telegram 应用管理页](https://my.telegram.org/apps)的应用注册步骤。只取主仓代码时关掉这个页面即可 |
 | `Git 主仓` 报 `curl 18`、`early EOF` | 主仓传输中断。先等脚本重试，已退出就重选刚才的下载版本 |
 | `Git 子模块` 报同样的错误 | 主仓已经在了。如果重试中断，回到「生成官方 Xcode 工程」，选同一个源码根目录继续准备依赖 |
 | 只在编译第三方依赖时失败 | 在源码根目录运行 `git submodule status --recursive`，行首 `-` 表示未初始化，`+` 表示检出提交与父仓记录不符 |
@@ -542,7 +542,7 @@ DEVICE='替换成你的模拟器 UDID'
 
 没有付费会员也可先尝试 [Personal Team](https://developer.apple.com/help/account/basics/about-your-developer-account/)，需要定期重新签名安装。请按 [Apple 能力表](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) 核对自己的团队能否开通所需能力。能装主应用，不能据此推断推送、iCloud 或所有扩展都能用。
 
-**第四步，给 Bazel 同样的一套信息。** 把 [最小开发配置模板](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/build-system/template_minimal_development_configuration.json) 复制到仓库外的私有目录。`bundle_id` 填上表的 Bundle ID，`team_id` 填同一团队的 ID，`enable_siri` 和 `enable_icloud` 先保持 `false`。走官方接入流程，请到 [my.telegram.org](https://my.telegram.org/) 的 API development tools 申请自己的 [`api_id` 和 `api_hash`](https://core.telegram.org/api/obtaining_api_id)，替换模板中的提示文字。真实凭据不要发进聊天、截图或提交到仓库。生成结果和缓存里也可能有这些值。
+**第四步，给 Bazel 同样的一套信息。** 把 [最小开发配置模板](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/build-system/template_minimal_development_configuration.json) 复制到仓库外的私有目录。`bundle_id` 填上表的 Bundle ID，`team_id` 填同一团队的 ID，`enable_siri` 和 `enable_icloud` 先保持 `false`。走官方接入流程，请到 [Telegram 应用管理页](https://my.telegram.org/apps)申请自己的 [`api_id` 和 `api_hash`](https://core.telegram.org/api/obtaining_api_id)，替换模板中的提示文字。真实凭据不要发进聊天、截图或提交到仓库。生成结果和缓存里也可能有这些值。
 
 **第五步，带着新配置重新生成。** 只在 Xcode 的下拉框改 Team，Bazel 仍可能按旧配置找描述文件。先保存工作，关掉本次 Telegram 工程窗口。若已有 `Telegram/Telegram.xcodeproj`，把这个工程包移到仓库外备份。脚本发现已有工程会直接打开，跳过选择配置。不要移走源码目录。
 
@@ -563,27 +563,27 @@ DEVICE='替换成你的模拟器 UDID'
 
 | 你现在用的电脑 | 准备好这两样 | 能做到哪一步 |
 | --- | --- | --- |
-| Mac | 把 [Mac API 配置向导](../../../jobs-html/docs/IM/【MacOS】Telegram%20API%20配置.command) 和 [Mac 源码下载器](../../../jobs-html/docs/IM/【MacOS】Telegram%20源代码下载.command) 存在同一个文件夹，保留原文件名 | 向导可独立保存配置。下载器负责在已有源码上刷新工程 |
-| Windows | 解压 [Windows 工具包](../../../jobs-html/docs/IM/【WindowsOS】Telegram%20源代码下载.zip)，保留同名的 `.cmd` 和 `.ps1` | 完成第 1 至 5 步，将 JSON 安全传到自己的 Mac，接着做第 6 步 |
+| Mac | 把 [Mac API 配置向导](../../../jobs-html/docs/IM/【MacOS】Telegram%20API%20配置.command) 和 [Mac 源码下载器](../../../jobs-html/docs/IM/【MacOS】Telegram%20源代码下载.command) 存在同一个文件夹，保留原文件名。仓库内保留两个平级的同名脚本目录 | 向导可独立保存配置。下载器负责在已有源码上刷新工程 |
+| Windows | 打开 [Windows 工具包](../../../jobs-html/docs/IM/【WindowsOS】Telegram%20源代码下载.zip)，保留同名的 `.cmd` 和 `.ps1` | 下方步骤用于导出给 Mac。本机编译运行请看 [Windows Android 向导](../../../jobs-html/docs/IM/index.html#win-api) |
 
-**下载后无法双击？** Mac 可在向导所在目录运行 `zsh -f "./【MacOS】Telegram API 配置.command"`。Windows 先确认已经解压，若执行策略拦截，请按[Windows 说明](../../../jobs-html/docs/IM/index.html#win-errors)核对来源。
+**下载后无法双击？** Mac 可在向导所在目录运行 `zsh -f "./【MacOS】Telegram API 配置.command"`。Windows 仓库里的脚本可直接使用。网页下载的包先完整解压，若执行策略拦截，请按[Windows 说明](../../../jobs-html/docs/IM/index.html#win-errors)核对来源。
 
-1. **打开 [https://my.telegram.org](https://my.telegram.org/)**。Mac 双击 `【MacOS】Telegram API 配置.command`，回车。Windows 双击 `【WindowsOS】Telegram API 配置.cmd`，回车开始，核对保存位置，再按回车。浏览器没有打开就手动点链接。已经有两项凭据时，在打开网页的提示处输入 `n` 跳到第 5 步。
-2. **在官网用自己的 Telegram 账号登录**。按网页提示在已有会话中找登录码。手机号、验证码和两步验证密码都留在官方登录界面，配置向导不需要这些信息。
-3. **进入 API development tools**。开发者站会让你管理应用。这里拿到的凭据用于调用 Telegram API，和 Xcode 里的 Team、Bundle ID 各管一件事。
+1. **打开 [Telegram 应用管理页](https://my.telegram.org/apps)**。Mac 双击 `【MacOS】Telegram API 配置.command`，回车。Windows 双击 `【WindowsOS】Telegram API 配置.cmd`，回车后选择「仅保存 API 配置，供 Mac 导入」，再按回车。浏览器没有打开就手动点链接。已经有两项凭据时，在打开网页的提示处输入 `n` 跳到第 5 步。
+2. **如需登录，在官网用自己的 Telegram 账号登录**。按网页提示在已有会话中找登录码。手机号、验证码和两步验证密码都留在官方登录界面，配置向导不需要这些信息。
+3. **确认已进入应用管理页**。如果登录后停在首页，点 **API development tools**。这里拿到的凭据用于调用 Telegram API，和 Xcode 里的 Team、Bundle ID 各管一件事。
 4. **创建自己的应用**。第一次使用时，按[官方申请说明](https://core.telegram.org/api/obtaining_api_id)填写应用标题、简称等资料并提交。已有应用可直接打开。找到同一应用下的 **App api_id** 和 **App api_hash**，先保持这个页面开着。
 5. **回终端填写两项值**。先粘贴 `api_id` 的数字，按回车，再粘贴 `api_hash` 的 32 位十六进制字符，按回车。输入时看不到字符属正常现象。Windows 还会让你确认保存。看到 `configuration.json` 的完整路径再继续。脚本只校验格式，不能代替服务端确认这一对值有效。
 6. **回到 Mac，重新生成工程、编译并运行模拟器**。如果你刚在 Mac 填完，就接着选源码。如果拿到的是 Windows 的 JSON 或之前保存的 JSON，启动 Mac 向导，在第一个提示处直接拖入文件并回车，无需再输入凭据。然后按下表操作。
 
 | 终端走到哪里 | 你要做什么 | 如何判断成功 |
 | --- | --- | --- |
-| 选择源码 | 选原来那份含 `.git` 和 `versions.json` 的 Telegram iOS 根目录。先保存并关掉这份工程的窗口，其他 Xcode 窗口可继续开着 | 核对屏幕上的源码路径和提交号，避免选错同名目录 |
+| 选择源码 | 选原来那份 Telegram-iOS 官方 Git 仓库根目录。来源或工程入口无效会反复询问，Ctrl+C 可取消。先保存并关掉这份工程的窗口，其他 Xcode 窗口可继续开着 | 核对屏幕上的源码路径和提交号，避免选错同名目录 |
 | 刷新工程 | 同意备份并重新生成。向导调用下载器的 `--refresh-project`，先体检 Python，再运行 `generateProject` | 终端提示两个构建字段已核对。看到旧的 `.xcodeproj` 还在，单凭这一点无法判断配置已经切换 |
-| 编译与安装 | 在 Apple 芯片 Mac、本文提交 `4334a025cfdf` 和对应的 Bazel 9.2.0 环境下，回车同意编译，用 fzf 选专用模拟器，确认更新同标识 App | 向导[直接用 Bazel 编译主应用](#tg-cli-simulator)，核对包标识和平台后安装、启动。看到新 App 后，在里面重新尝试登录 |
+| 编译与安装 | 在 Apple 芯片 Mac、本文提交 `4334a025cfdf` 和对应的 Bazel 9.2.0 环境下，回车同意编译，用 fzf 选专用模拟器，确认更新同标识 App | 向导[直接用 Bazel 编译主应用](#tg-cli-simulator)，显示任务计数和耗时。验包后安装并启动，自动打开所选设备的 Device Hub 或 Simulator 窗口 |
 
 **想在 Xcode 里打断点，或向导提示手动运行？** 先确认主工程已经刷新。按[模拟器一节](#tg-simulator)创建或重新生成 `Telegram/Telegram-Simulator.xcodeproj`，选 `Telegram` Scheme 和目标模拟器，按 `⌘R`。自动安装走的是上面的 Bazel 命令，不会替你更新这份调试工程。只点下载器的「打开已有工程」也不会改变应用凭据。
 
-**保管好这份配置。** Mac 向导每次在 `~/Library/Application Support/JobsDocs/Telegram-iOS/profile.XXXXXXXX/` 新建明文 JSON。Windows 默认存到 `%LOCALAPPDATA%\JobsDocs\Telegram-iOS\configuration.json`，重名时保留旧文件。导入只取两个字段，其余参数沿用模拟器模板，会替换当前构建使用的签名设置。备份位置见 [Mac 向导说明](../../../jobs-html/docs/IM/index.html#shell-api)。不要把配置、备份、`variables.bzl`、编译日志或安装包公开。跨电脑传输请用你信任的加密渠道。
+**保管好这份配置。** Mac 向导每次在 `~/Library/Application Support/JobsDocs/Telegram-iOS/profile.XXXXXXXX/` 新建明文 JSON。Windows 导出给 Mac 时默认存到 `%LOCALAPPDATA%\JobsDocs\Telegram-iOS\configuration.json`，重名时保留旧文件。导入只取两个字段，其余参数沿用模拟器模板，会替换当前构建使用的签名设置。备份位置见 [Mac 向导说明](../../../jobs-html/docs/IM/index.html#shell-api)。不要把配置、备份、`variables.bzl`、编译日志或安装包公开。跨电脑传输请用你信任的加密渠道。
 
 **重新尝试后看什么？** 仍报 `API_ID_INVALID` 就核对两项是否来自同一应用、安装的是否为刚编译的版本。如果返回了发送验证码的结果，再按[官方登录流程](https://core.telegram.org/api/auth)查看接收渠道。验证码可能发到已有登录会话，第三方客户端也可能受短信渠道限制。启动成功和登录成功要分开验证。
 

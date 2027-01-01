@@ -5,6 +5,9 @@
   const root = document.documentElement
   const { kind, repo, source, ui, articles, projects, software, features, links, translations } =
     window.site
+  // 本地从仓库直接打开独立页面。发布版的文章清单由对应版本的博客检索结果生成。
+  const local = new URL('.', location.href).pathname.endsWith('/' + encodeURIComponent('.官网') + '/')
+  const localGuides = local ? window.site.localGuides || [] : []
   const system = matchMedia('(prefers-color-scheme:dark)')
   const languages = {
     zh: '🇨🇳 简体中文',
@@ -37,6 +40,7 @@
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
   function anchor(url, html, css = '') {
+    if (/^GitHub(?:\s|<|$)/.test(html)) css = (css + ' github-mark').trim()
     const attrs = url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'
     return '<a href="' + esc(url) + '" class="' + css + '"' + attrs + '>' + html + '</a>'
   }
@@ -304,7 +308,7 @@
     )
   }
   function catalogHtml() {
-    items = articles || projects || software
+    items = articles ? [...localGuides, ...articles] : projects || software
     const groups = ['all', ...new Set(items.map((i) => i.group))]
     if (!groups.includes(category)) category = 'all'
     const cards = items.map((item, i) => {

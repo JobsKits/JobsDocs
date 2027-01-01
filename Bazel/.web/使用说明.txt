@@ -1,6 +1,6 @@
 Bazel 实战手册
 
-双击上级目录的 index.html 即可学习。演示、搜索、图解、源文和实验压缩包均已嵌入。阅读本身不需要 Bazel 或 Node.js。外部参考资料需要联网，跳转 Telegram 专题需要同时保留 JobsDocs/IM.md/index.html。
+双击上级目录的 index.html 即可学习。演示、搜索、图解、源文和实验压缩包均已嵌入。阅读本身不需要 Bazel 或 Node.js。外部参考资料需要联网，跳转 Telegram 专题需要同时保留 JobsDocs/IM/index.html。
 
 修改正文与实验
   正文以 Bazel/Bazel.md 为准。章节编号和标题锚点在 Markdown 里维护，站点基于同一份正文生成。修改章节时核对 build.mjs 中的侧栏短标题、图名和首页导航。

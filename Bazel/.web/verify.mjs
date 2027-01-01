@@ -91,7 +91,7 @@ try{
     await p.waitForFunction(()=>document.querySelector('#apps').getBoundingClientRect().top<150)
   }
   const links=await p.locator('a.im').evaluateAll(els=>els.map(el=>el.hash.slice(1)))
-  const im=load(fs.readFileSync(join(root,'../IM.md/index.html'),'utf8'))
+  const im=load(fs.readFileSync(join(root,'../IM/index.html'),'utf8'))
   const body=im.html()
   for(const link of links)assert(body.includes(link),link)
   assert.deepEqual(errors,[])

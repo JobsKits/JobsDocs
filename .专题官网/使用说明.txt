@@ -1,0 +1,30 @@
+JobsDocs 专题官网维护说明
+
+直接阅读
+  双击仓库根目录 .官网/index.html，在文档索引点「学习专题」筛选七本新手册。也可直接双击各专题的 官网/index.html。十个站点均可单独离线阅读，无需安装 Node.js。只带走单页时，跨站跳转仍需要原来的相对目录，外部参考链接需要联网。
+  macOS 先选「新建窗口」等功能，再依次点 Objective-C、Swift 和 SwiftUI。点「查看章节」会定位到正文并展开所选实现。第十六章有对照表和整套 AppKit 代码。下载区的三个 ZIP 是独立的源文件组合，请分别添加到各自的 Xcode 练习工程。
+  浏览器查找使用当前章节。“搜索”或 Command / Control + K 可查全册。FFmpeg 同时检索两版，结果附版本号。
+  子网掩码图文教程/子网掩码图解教程.html 保留原路径，自动打开同目录下的官网并带上原章节。单独拷贝旧版入口时请一起带走 官网/ 和 assets/。
+  交易所首页可切换 macOS 和 Windows，选择“脚本说明”进入各自手册。浏览器报告 Windows 时默认提供 PowerShell 示例，其余默认提供 zsh 示例。系统选项只在本页生效。“对比两条路线”可调整同额实验，章节 #jobsim-cex、#jobsim-dex 和 #jobsim 分别讲两种接法及比较标准。网页不会运行命令，也不会读写本机练习库。
+  下载 JobsExchangeLab.zip 后完整解压，先读区块链交易所 文件夹中的 README.md。Windows 双击 WindowsOS 子目录里的 .cmd，保留旁边的同名 .ps1。MacOS 双击 MacOS 子目录里的 .command。网页上复制的命令从两个子目录的上一级执行。
+
+内容来源
+  FFmpeg 里的两份手册、子网掩码图文教程 里的 Markdown 与五张本地图片、区块链交易所 里的三份 README 和两端脚本是原始资料。保持版本和章节锚点一致，更新后重新生成。勿直接编辑生成的 index.html。
+  guides.mjs 的 dir 和 file 指定另外七本手册。guide-lab.js 读取同一篇文章的对照代码，editor.js 绘制封面示例，code.js 为展开的代码着色，guides.css 控制专题排版。guide-languages.js 提供标题、导语、功能和示例按钮的界面翻译。原稿、原始配图、示例解释和代码保留原文。
+  单篇目录可以使用 .md 后缀，只放一篇原稿和它的附件。合集、官网及独立工具目录不加该后缀。调整路径时一并检查根 README、.官网/content.js 的 localGuides、blog/sync_docs.sh、.gitattributes 和 .jobs-markdown-toc/manifest.json。仓库内相对路径与博客 jobs-html/docs 下的七站路径应保持一致。
+  脚本包只读取 labs.js 的 labPlatforms 和 build.mjs 明确列出的文件。保留 MacOS 的 #manual 和 Windows 的 #manual-windows。包内主 README 将网页入口和跨篇链接换成独立下载时可用的说明，脚本与同级 README 保持原样。任何 .lab/、日志、开发依赖和临时输出均不得打包。
+  page.html.in、style.css、reader.js、viewer.js 负责页面、查阅、搜索与大图。labs.js 管理任务入口，compare.js 负责同额演练。text.js、languages.js 和主站 .官网/content.js 共同提供界面文案。正文、原始配图和命令均保留原文。
+  scene.js 使用 Three.js 0.187.0 的几何体和画布纹理生成模型，没有外部模型、字体或图片服务。Mermaid 13.0.0 在构建时生成 SVG。两项 MIT 许可随网页保留，版本见 package-lock.json。fflate 由 Three.js 附带，只在构建和测试时读写 ZIP。
+
+在本目录重建
+  需要 Node.js 22.12 或更高版本、npm 和 Chrome 或 Chromium。浏览器不在常用位置时，先将 CHROME_PATH 设为本机浏览器可执行文件。
+  npm ci --ignore-scripts
+  npm run build
+  npm test
+  也可只运行 node build.mjs mac 或同时指定多个专题，例如 node build.mjs oc swift ui。专题参数依次为 mac、oc、swift、ui、py、seo、rn、ff、ip、ex。构建仅更新选定入口，不启动博客、不执行交易命令、不发布。
+  node verify-guides.mjs 断网核对本地总入口和七个学习站。单独检查一个站点可用 node verify-guides.mjs mac。macOS 对照区逐一比对 7 项功能的 21 段代码。下载的原稿与附件须逐字节一致。
+  verify.mjs 从三个实际入口断网验证。检查旧链接、图解、章节、主题、语言、下载包文件、核心输入与错误处理。测试失败时先看报错所列页面和锚点。修改命令后另在临时目录用虚构资产或自行制作的测试媒体执行。
+
+发布和撤回
+  仓库根 README 提供本地入口。博客按原流程通过 blog/sync_docs.sh 收集静态 HTML 和资料页。本机重建不等同发布。发布须另获授权。
+  迭代或撤回时以相同版本的正文、脚本和页面配套操作。先在临时副本验证博客导航、内嵌页以及旧页面再发布。撤下教学页不清理用户已经下载的脚本、练习库、日志和浏览器偏好。

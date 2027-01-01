@@ -1,0 +1,73 @@
+IM学习研讨 · IM 与 Telegram iOS 学习页
+核验日期 2026-12-28
+
+2026-12-31 增量验收
+  .web/style.css 为两处 GitHub 文字链接提供随页打包的品牌图标。由 .web/build.mjs 重建学习页，博客静态副本逐字节一致。离线 Chrome 核对两站 375、1440 像素和明暗主题，.web/verify.mjs 通过。本次未发布。
+
+入口与边界
+  IM/index.html 由 .web/build.mjs 生成，合并两篇中文正文和三个脚本目录的 README，包含 92 个阅读小节、532 个标题、25 张 Mermaid 图和 6 张嵌入截图。
+  README.md、手册与精读均有入口。博客 docs/im/、docs/im/telegram/、docs/im/html-index-html/ 分别承接三种阅读方式。
+  单文件无账号、后端、远程埋点或登录流程。外部资料另开页面。从 telegram/Images 引入最新的终端和模拟器截图。旧截图已移除，浏览器依赖和项目记录不随网页发布。
+
+行为、默认值和状态
+  template.html.in、style.css 与 reader.js 负责页面。左上角「IM学习研讨」回到首页，默认显示「聊天页出问题了」。点「选个问题」进入 #cases。
+  顶栏「Telegram 专题」和首页「Telegram 从下载到运行」指向 #tg-source。reader.js 从 telegram.md 第一章的有序列表生成下载、Bazel、工程、模拟器、真机、登录六个入口。另有 #tg-log 报错入口。#tg-run 直达模拟器操作。全程用原有 URL 片段和 im-last 记录阅读位置，无额外存储。网页不会执行命令、申请签名或安装 App。
+  两份文档的 Telegram 章节合入「Telegram 专题」。style.css 区分「下载与运行」和「iOS 源码精读」分组，翻页顺序取自目录。旧锚点 #telegram、#intro-download、#report 和文件名索引均保留。#tg-project 可另开同级 Bazel 独立教程，单独复制 IM 页时不含这份站外内容。build.mjs 将交叉链接映射为 ../Bazel/index.html，blog/sync_docs.sh 为博客文章转换网站和正文链接。
+  workshop.js 从手册的 #cases 表格生成首页的 6 组入口。默认展示发送与重试，每组 3 个现象，组内选择不写入存储。
+  18 个入口中，#intro-ack 使用十步演示，其余 17 页各有两条可以分别展开的排查思路。点「全部问题」返回列表。
+  #case-unread 让读者比较重复通知下减一与按位置计算的差异。默认读到 51，已收到 52，未读为 1。
+  #case-socket 默认连接 11 在线，连接 12 认证后分别触发两条连接的关闭回调。#case-bytes 可在五个位置切分字节流。
+  练习只推演各题给出的条件。按钮与进度留在当前页面，重新打开会复位。部分长章节的查阅内容默认折叠，按锚点跳转时展开。
+  #tg-files 由首页「查源码文件名」、目录和正文链接进入。reader.js 从 telegram.md 的六组表格索引 31 个文件。搜索结果优先命中完整文件名及路径，回车滚动到对应行。
+  style.css 用主题色标识目标行，窄屏按行展示。文件链接跳转固定提交，复制按钮写入文件名或搜索词，权限不足选中文字。复制状态 2 秒后复位，不记录剪贴板内容。
+  章节由 URL 片段定位，可复制链接及前进后退。桌面侧栏常驻，窄屏打开目录后点选自动收起。滚动条展示本节进度。
+  快捷键 ⌘ K、Ctrl K 或放大镜搜索标题及正文。回车进入首个匹配项。图表点击放大，Esc 关闭。检索词不写入存储。
+  主题 imMode 默认 auto，可选 light 或 dark。字号 im-size 默认 17，范围 15 至 22。im-last 记录上次点击的章节锚点。
+  三项只写浏览器 localStorage。浏览器禁用存储时仍可阅读。移动文件、换浏览器或隐私模式可能无法恢复进度。
+  scene.js 使用 Three.js 绘制点阵地球、纸飞机和路径。可以拖动。六步从提交文本开始，切换会更新说明和源码入口。
+  画面离开视口、页面隐藏或设置减少动态时停止连续绘制。WebGL 不可用时用内嵌静态图，步骤按钮和正文保留。
+  #intro-ack 图 1 默认展示回执丢失过程。reader.js 挂载 ack-demo.js，ack-scene.js 用 Three.js 绘制手机、消息服务和传输过程。
+  演示共十步，进入可见区域后自动播放一次，支持暂停、上一步、下一步、按进度跳转和重播。可切换回 Mermaid 时序图并放大。
+  第 8 步「好」先到，C7 仍待确认。第 9 步找到映射后原记录变为 M81 已接受。第 10 步再次确认时气泡数量不变。
+  演示离开视口、页面切入后台或切回时序图时暂停绘制，返回时保持用户的暂停选择。当前步骤和视图不写入本地存储。
+  系统开启减少动态时默认停在第一步，主动播放时按步切换静态结果。WebGL 不可用时可逐步查看文字状态和原图。
+  回执图下的超时练习默认未选处理方式、服务端查重开启。并排显示请求未到和已保存但回执丢失两种结果，可关闭查重再试。
+  #intro-keys 解释 17、C7、M81、305 和 40 的来源与作用。style.css 在 650 像素及以下将字段与例值并排，解释换至下一行。
+  lab.js 仅演示选定版本 SequenceSpan 的区间判断。默认本地 100、pts 101、计数 2、此前无缺口，结果 gap。
+  FAQ 默认显示答案。自测可一次遮住或逐题展开。试算输入、答题开关和消息步骤仅在当前页面生效。
+  #shell 对应【MacOS】Telegram 源代码下载.command 同目录说明，#windows 对应【WindowsOS】Telegram 源代码下载目录说明，均从首页和目录进入。
+  build.mjs 的 readAttachment 只读取列出名称的非空普通附件，拒绝软链。packWindows 使用锁定的 Three.js 包附带的 fflate 压缩下载器、API 配置向导两对 .cmd 和 .ps1，以及 README.md 与 .gitignore。无需已有 ZIP，不扫描脚本旁的源码、JSON 或日志。
+  首页保留「Mac 脚本」「Windows 包」。#intro-download 和 #tg-login 提供 Mac API 配置向导和 Windows 整包。#shell-api 与 #win-api 从本地 README 载入操作说明。网页仅保存文件，不接收凭据，不启动脚本。
+  Mac 两个同名脚本目录各带 README，mergeApiGuide 将 #shell-api 合入下载器说明第 3.6 节。网页下载的两个单文件放在一起也能配合使用。两端向导均直达 https://my.telegram.org/apps，网页不保存凭据或执行安装。
+  Mac 保存私有 JSON 后可结束。选择继续时 select_source 校验源码路径和来源，无效则重问，确认后再刷新工程。run_stage 仅输出阶段、任务数和时间。启动 App 后 show_simulator 按设备标识打开 Device Hub 或 Simulator。
+  Windows 的两个 .cmd 分别调用同名 .ps1。Start-ApiSetup 默认首项为 Android，先核对源码，Initialize-AndroidBuild 体检并经确认补齐工具链，Build-AndroidApp 在私有目录编译，安装和启动限定到所选 AVD。环境变量在退出时恢复，已安装的组件、设备、配置和构建输出保留。仅导出给 Mac 不需要 Android 工程。
+  Windows 源文件按目录维护。build.mjs 只在内存中打包，blog/sync_docs.sh 从离线页提取该包，源码目录不留 ZIP。
+  两端以脚本所在目录为默认下载位置。iOS 提供研读提交和 HEAD，其他七个项目获取 HEAD。Git 只拉取一份工作树，临时检出后核验并移动。
+  已有目录覆盖默认是，n 沿用有效 Git 工作树。自动模式无法代替覆盖确认。Mac 先核对目录身份，替换失败尝试恢复，成功后优先移入废纸篓。Windows 允许在同盘备份区保留旧版，失败保留同级备份。
+  Mac 的 select_client、Windows 的 Catalog 集中维护各端入口。菜单优先使用 fzf，缺少工具时可输入编号。Git 传输显示接收进度和速度，临时网络错误有退避重试，Ctrl+C 取消。
+  Mac 可在提示中输入 d 或用 --network current 沿用现有网络。Windows 也有 -Network current。可用回环代理且允许自动判断时限时查询 Cloudflare，确认大陆出口才额外启用本机代理。保留既有环境与 Git 设置，代理选择不持久化。
+  Mac 的 offer_project 在同一目录准备 iOS 工程。版本不符可确认本次放宽检查。先体检 Python，再核对官方入口和窗口调用，保留当前 Xcode，首次生成只告知路径。已有有效工程默认回车打开。向导选择刷新时通过 --refresh-project 重新生成，避免直接打开旧配置。
+  offer_client_entry 和 Windows 的 Show-Source 按项目打开 IDE 或定位文件。Android 用 Gradle、Desktop 和 TDLib 用 CMake、Web 用 VS Code，苹果端的 Xcode 入口仅限 Mac。
+  终端日志保留在系统临时目录，原始传输凭据不写日志。README 附现行菜单、工程确认页和 Git 传输速度示例。
+
+实际验证与限制
+  verify.mjs 在本机 Chromium 内核浏览器断网运行，核对图表、锚点、脚本字节、六步导航、搜索、试算、自测、
+  主题切换、字号、目录与禁用 WebGL 的回退。在 320、390、761、768、901、1024、1440 像素宽度检查顶栏和各节横向溢出。
+  断网检查 18 个入口、17 组排查选项、6 张截图解码、点击截图放大、未读进度重复及乱序、连接关闭回调、五个字节切分点及超时重试。
+  本地博客 IM 主文、Telegram 精读、学习页入口和学习页分别核对锚点与资源，脚本文件、Windows 包及学习页与源文件一致。Bazel 跨站入口依赖同级专题，博客搜索资源由 Hugo 生成。未分发本机源代码目录。
+  断网复验桌面和手机专题入口、六条路径、七节切换、旧书签、目录分组、前后翻页与按 Bazel 标题搜索、步骤摘要、刷新和历史返回。研读 JSON 与下载脚本一致，临时目录重建的模拟器规则与实测规则逐字节一致，重复写入被拒绝。
+  隔离副本不含 Windows 包，生成离线页后脚本旁仍无 ZIP。核对 #intro-download、#tg-login、#shell-api 下载与三类附件逐字节一致，核对 #win-api 的应用管理链接和 Windows 六文件清单。博客提取的包与网页下载一致，缺下载链接时停止提取。模拟私有 JSON 未进入压缩包。符号链接和样例明文 api_hash 触发构建中止。浏览器不执行脚本。
+  Mac 隔离终端测试覆盖同级目录、网页单文件、取消、错误目录多次重试、退出码、构建进度和安装顺序。另用真实 Bazel 运行小型测试工程，实际打开已启动设备并核对 Device Hub 前台窗口。本轮没有重新编译真实 Telegram 或登录账号。
+  Windows 在 Mac 的 PowerShell 中模拟补装、工具复用、设备选择和启动、APK 检查、定向安装、取消和失败。用 Gradle 离线样例验证私有 Java 源替换。尚未在 Windows 实机完成 Telegram Android 编译、安装或验证权限。
+  已按 4334a025cfdf 提交比对文件相对路径、源码行和 31 个主搜索词。verify.mjs 使用浏览器内的模拟剪贴板验证复制内容和受限回退，未改系统剪贴板。
+  Mac 使用临时 Git 仓库实测八个项目的浅拉取、来源检查、复用、拒绝覆盖、入口选择和 fzf 菜单。无 fzf 时用数字选择 Web K，实连官方仓库取回 d738cc356470，确认 src/index.ts、appMessagesManager.ts 和 4 个递归子模块的提交，跳过打开编辑器后退出码 0。
+  真实 Mac 在脚本旁的 Telegram-iOS-latest 检出 4334a025cfdf，核对 14 个子模块，通过 Python 3.15.3 体检，使用 Xcode 27.3 放宽版本检查，调用官方 generateProject 原地生成 Telegram/Telegram.xcodeproj。退出码 0，project.pbxproj 和主 Scheme 通过格式校验。未产生第二份工作树，没有修改上游跟踪文件。
+  Windows 下载器在客户端与目标目录确认后、仓库核验前执行内置 Invoke-JobsWindowsGitHealth。安装持久保留，版本缓存和路径调整仅在当前进程。网页、博客继续使用六文件 ZIP，帮助及 API 配置不触发安装。Windows 原生安装和升级待验。
+  Windows 实施脚本用 macOS 上 PowerShell 7.7.1 和本地 Git 测试仓库检验八个项目、版本和重试逻辑，另用真实 iOS、Web K 仓库验证复用。通过 .NET 解压 Windows 包，核对启动器、编码并运行 -Help。尚未在 Windows 运行 cmd.exe、PowerShell 5.1、启动 IDE 或验证 NTFS 行为。
+  原 Telegram.xcodeproj 的 Telegram Scheme 在研读配置下查找占位开发描述文件失败。独立模拟器方案在同一份源码的 build-input/JobsSimulator/BUILD.bazel 定义，仅生成 Debug 模拟器入口。原工程、主 Scheme 和 xcodeproj.bazelrc 摘要保持不变。
+  Xcode 27.3 以 xcodebuild 构建 Telegram-Simulator.xcodeproj 的 Telegram Scheme 成功。vtool 确认 IOSSIMULATOR，simctl 将这次构建的 App 安装到 iPhone 18 Pro 模拟器并启动。第二次用 LLDB 命中 Telegram 模块 main 符号断点，恢复后复核欢迎页。单独加载二进制时 main.m:5 行断点未解析。未在图形界面按 ⌘R。
+  使用上述工具链直接构建 //Telegram:Telegram 的 arm64 模拟器调试版，在 iPhone 18 Pro 模拟器（iOS 27.3）安装并启动到 Start Messaging，重启后复验。
+  通过 PowerShell 生成模拟凭据文件，由 Mac 终端向导导入。临时工作树配合替身工具验证拒绝刷新、旧工程备份、确认刷新、两项字段匹配后才编译、选择模拟器和启动请求的顺序。测试终端与脚本日志未发现这组模拟凭据。未用真实应用凭据登录，未在 Windows 实机验证权限。
+  研读配置下的登录请求返回 400 API_ID_INVALID。#tg-login 对照实际错误、编译配置、发码请求和通用弹窗说明处理步骤。未使用真实应用凭据重试，未验证登录成功、收发或真机签名。
+  在离线 Chromium 中连续播放图 1 的十步，核对第 4、8、9 步和确认结果。已测手动跳步、暂停、重播、时序图放大、减少动态和无 WebGL 回退。
+  尚未在实体手机、Safari、Windows 或 Linux 上实测。未部署远端。页面用于走读，未连接实际聊天服务。

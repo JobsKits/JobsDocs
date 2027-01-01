@@ -63,9 +63,6 @@ all('[data-zip]').forEach(a=>{
   a.href=one('#zip').href
   a.download='lab.zip'
 })
-if(location.pathname.includes('/jobs-html/docs/')){
-  all('a.im').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace('../IM.md/','../IM/')))
-}
 all('.codebar button').forEach(button=>button.onclick=async()=>{
   const code=button.closest('.snippet').querySelector('code')
   let ok=false

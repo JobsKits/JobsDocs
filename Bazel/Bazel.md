@@ -71,7 +71,7 @@
 
 先做个小实验。把通知里的「小林：我到站了」改成「小林：我在东门」，生成署名的那一步还需要再做吗？能用终端证明自己的猜测，再去读 Telegram 的构建文件，里面那些冒号和双斜杠就有了具体含义。
 
-[打开交互演示](./index.html) · [下载配套实验](./index.html#download) · [查看 App 案例](#apps) · [回到 Telegram iOS 专题](../IM.md/index.html#tg-project)
+[打开交互演示](./index.html) · [下载配套实验](./index.html#download) · [查看 App 案例](#apps) · [回到 Telegram iOS 专题](../IM/index.html#tg-project)
 
 ## 一、<span id="why">Xcode 已经能编译，Bazel 多做了什么</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -563,13 +563,13 @@ flowchart TD
 | `bazel build //Telegram:Telegram` | 请求构建应用目标，实际产物受平台、打包和签名设置影响 |
 | Xcode 中的 `⌘R` | 用选中的 Scheme 和运行目的地构建并尝试启动。这个工程的 `Generate Bazel Dependencies` 阶段还会调用 Bazel |
 
-**自己操作时按这个顺序。** [找官方仓库和提交](../IM.md/index.html#tg-download) → [核对工具并生成工程](../IM.md/index.html#tg-build) → [按该版本的模拟器配置运行](../IM.md/index.html#tg-simulator)。上游工具可能关闭正在运行的 Xcode，直接调用前先保存工作。配套 Mac 脚本对这一版做了保留已有窗口的处理。
+**自己操作时按这个顺序。** [找官方仓库和提交](../IM/index.html#tg-download) → [核对工具并生成工程](../IM/index.html#tg-build) → [按该版本的模拟器配置运行](../IM/index.html#tg-simulator)。上游工具可能关闭正在运行的 Xcode，直接调用前先保存工作。配套 Mac 脚本对这一版做了保留已有窗口的处理。
 
 模拟器这次使用 Xcode 27.3，和版本文件不同。跳过版本比对只代表继续尝试，不代表所有 SDK 都兼容。再把下面三个阶段分开，就不容易在出错时从头重装。
 
 - Xcode 能搜到 `ChatController.swift`，说明工程和文件引用有进展。
-- 模拟器出现 `Start Messaging`，说明这个构建已经能启动。真机还要解决[签名和能力配置](../IM.md/index.html#tg-device)。
-- 点登录出现 `API_ID_INVALID`，先按[应用凭据排查](../IM.md/index.html#tg-login)。换构建工具不会给应用补发有效的 API 身份。
+- 模拟器出现 `Start Messaging`，说明这个构建已经能启动。真机还要解决[签名和能力配置](../IM/index.html#tg-device)。
+- 点登录出现 `API_ID_INVALID`，先按[应用凭据排查](../IM/index.html#tg-login)。换构建工具不会给应用补发有效的 API 身份。
 
 ### 8.3、<span id="day">第二天打开工程，改代码要重新生成吗</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

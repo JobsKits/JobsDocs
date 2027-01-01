@@ -81,7 +81,7 @@
 <div class="bottom"><a id="md" download="Bazel.md" href="data:text/markdown;charset=utf-8;base64,@@md@@">保存 Markdown ↓</a><a href="#home">回到演示 ↑</a></div>
 </aside>
 <article>@@article@@
-<footer><a href="#home">返回构建演示 ↑</a><a class="im" href="../IM.md/index.html#tg-source">继续学习 Telegram iOS ↗</a></footer>
+<footer><a href="#home">返回构建演示 ↑</a><a class="im" href="../IM/index.html#tg-source">继续学习 Telegram iOS ↗</a></footer>
 </article></div>
 </main>
 <dialog id="find" aria-label="搜索手册"><div class="dialogbar"><input id="term" type="search" placeholder="搜索章节、命令、App 名称…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索">×</button></div><div id="matches"></div></dialog>

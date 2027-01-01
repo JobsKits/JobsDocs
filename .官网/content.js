@@ -23,6 +23,7 @@ window.site = {
       "install": "安装",
       "usage": "使用",
       "software": "第三方软件",
+      "guides": "学习专题",
       "articles": "文档索引",
       "projects": "项目官网",
       "search": "搜索",
@@ -76,6 +77,7 @@ window.site = {
       "install": "安裝",
       "usage": "使用",
       "software": "第三方軟體",
+      "guides": "學習專題",
       "articles": "文件索引",
       "projects": "專案官網",
       "search": "搜尋",
@@ -129,6 +131,7 @@ window.site = {
       "install": "སྒྲིག་འཇུག",
       "usage": "བེད་སྤྱོད།",
       "software": "ཕྱོགས་གསུམ་པའི་མཉེན་ཆས།",
+      "guides": "སློབ་ཚན།",
       "articles": "ཡིག་ཆའི་དཀར་ཆག",
       "projects": "ལས་གཞིའི་དྲ་ཚིགས།",
       "search": "འཚོལ་བཤེར།",
@@ -182,6 +185,7 @@ window.site = {
       "install": "Install",
       "usage": "Usage",
       "software": "Third-party software",
+      "guides": "Study guides",
       "articles": "Document index",
       "projects": "Project sites",
       "search": "Search",
@@ -235,6 +239,7 @@ window.site = {
       "install": "インストール",
       "usage": "使い方",
       "software": "サードパーティ製ソフト",
+      "guides": "学習ガイド",
       "articles": "ドキュメント一覧",
       "projects": "プロジェクト公式サイト",
       "search": "検索",
@@ -288,6 +293,7 @@ window.site = {
       "install": "Installation",
       "usage": "Utilisation",
       "software": "Logiciels tiers",
+      "guides": "Guides pratiques",
       "articles": "Index des documents",
       "projects": "Sites des projets",
       "search": "Rechercher",
@@ -341,6 +347,7 @@ window.site = {
       "install": "Instalación",
       "usage": "Uso",
       "software": "Software de terceros",
+      "guides": "Guías de estudio",
       "articles": "Índice de documentos",
       "projects": "Sitios de proyectos",
       "search": "Buscar",
@@ -394,6 +401,7 @@ window.site = {
       "install": "Installation",
       "usage": "Nutzung",
       "software": "Drittsoftware",
+      "guides": "Lernmaterial",
       "articles": "Dokumentverzeichnis",
       "projects": "Projektseiten",
       "search": "Suchen",
@@ -447,6 +455,7 @@ window.site = {
       "install": "Установка",
       "usage": "Использование",
       "software": "Сторонние программы",
+      "guides": "Учебные материалы",
       "articles": "Указатель документов",
       "projects": "Сайты проектов",
       "search": "Поиск",
@@ -500,6 +509,7 @@ window.site = {
       "install": "설치",
       "usage": "사용법",
       "software": "타사 소프트웨어",
+      "guides": "학습 가이드",
       "articles": "문서 색인",
       "projects": "프로젝트 공식 사이트",
       "search": "검색",
@@ -542,6 +552,43 @@ window.site = {
     {
       "url": "https://jobskits.github.io/JobsDocs/blockchain/",
       "key": "chain"
+    }
+  ],
+  "localGuides": [
+    {
+      "title": "macOS 原生开发 · 交互手册",
+      "url": "../MacOSDoc/官网/index.html",
+      "group": "guides"
+    },
+    {
+      "title": "Objective-C 开发笔记 · 交互手册",
+      "url": "../iOSDoc/OCDoc/OC相关经验/官网/index.html",
+      "group": "guides"
+    },
+    {
+      "title": "Swift 语言与实践 · 交互手册",
+      "url": "../iOSDoc/SwiftDoc/Swift相关经验/官网/index.html",
+      "group": "guides"
+    },
+    {
+      "title": "SwiftUI 界面开发 · 交互手册",
+      "url": "../iOSDoc/SwiftUIDoc/SwiftUI相关经验/官网/index.html",
+      "group": "guides"
+    },
+    {
+      "title": "Python 开发手册 · 交互手册",
+      "url": "../PythonDoc/官网/index.html",
+      "group": "guides"
+    },
+    {
+      "title": "SEO 学习笔记 · 交互手册",
+      "url": "../SeoDoc/官网/index.html",
+      "group": "guides"
+    },
+    {
+      "title": "React Native 实战 · 交互手册",
+      "url": "../ReactNativeDoc/官网/index.html",
+      "group": "guides"
     }
   ],
   "articles": [
@@ -738,12 +785,12 @@ window.site = {
     {
       "title": "音视频",
       "group": "media",
-      "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/%E9%9F%B3%E8%A7%86%E9%A2%91/%E9%9F%B3%E8%A7%86%E9%A2%91/"
+      "url": "https://jobskits.github.io/JobsDocs/docs/iosdoc/ios%E9%9F%B3%E8%A7%86%E9%A2%91/%E9%9F%B3%E8%A7%86%E9%A2%91/"
     },
     {
       "title": "Swift直播项目核心技术研讨",
       "group": "media",
-      "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/%E9%9F%B3%E8%A7%86%E9%A2%91/swift%E7%9B%B4%E6%92%AD%E9%A1%B9%E7%9B%AE%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF%E7%A0%94%E8%AE%A8/"
+      "url": "https://jobskits.github.io/JobsDocs/docs/iosdoc/ios%E9%9F%B3%E8%A7%86%E9%A2%91/swift%E7%9B%B4%E6%92%AD%E9%A1%B9%E7%9B%AE%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF%E7%A0%94%E8%AE%A8/"
     },
     {
       "title": "iOS 屏幕适配专题：从初代 iPhone 到折叠屏",
@@ -861,9 +908,9 @@ window.site = {
       "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/%E6%97%B6%E9%97%B4%E6%8C%89%E7%85%A7%E5%B9%B4-%E6%9C%88%E4%BB%BD%E5%88%86%E7%BB%84/"
     },
     {
-      "title": "优秀的关于音视频处理的文献资料",
+      "title": "录制与播放的四个开源案例",
       "group": "media",
-      "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/%E4%BC%98%E7%A7%80%E7%9A%84%E5%85%B3%E4%BA%8E%E9%9F%B3%E8%A7%86%E9%A2%91%E5%A4%84%E7%90%86%E7%9A%84%E6%96%87%E7%8C%AE%E8%B5%84%E6%96%99/"
+      "url": "https://jobskits.github.io/JobsDocs/docs/iosdoc/ios%E9%9F%B3%E8%A7%86%E9%A2%91/%E5%BD%95%E5%88%B6%E4%B8%8E%E6%92%AD%E6%94%BE%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%BC%80%E6%BA%90%E6%A1%88%E4%BE%8B/"
     },
     {
       "title": "本地推送的写法（程肖斌）",
@@ -881,14 +928,9 @@ window.site = {
       "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/oc%E6%A8%A1%E5%9E%8B%E8%A7%A3%E6%9E%90%E5%8F%82%E8%A7%81jobscomment/"
     },
     {
-      "title": "git 给远程库 添加多个url地址_南宫木java的博客-CSDN博客_git 多url.html",
+      "title": "Git 给一个远程库配置多个 URL",
       "group": "build",
-      "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/%E7%BD%91%E9%A1%B5%E9%9D%99%E6%80%81%E8%B5%84%E6%96%99.htmlgit-%E7%BB%99%E8%BF%9C%E7%A8%8B%E5%BA%93%E6%B7%BB%E5%8A%A0%E5%A4%9A%E4%B8%AAurl%E5%9C%B0%E5%9D%80masonry.html/html-git-%E7%BB%99%E8%BF%9C%E7%A8%8B%E5%BA%93-%E6%B7%BB%E5%8A%A0%E5%A4%9A%E4%B8%AAurl%E5%9C%B0%E5%9D%80_%E5%8D%97%E5%AE%AB%E6%9C%A8java%E7%9A%84%E5%8D%9A%E5%AE%A2-csdn%E5%8D%9A%E5%AE%A2_git-%E5%A4%9Aurl-html/"
-    },
-    {
-      "title": "3分钟实现iOS语言本地化_国际化（图文详解） - 云+社区 - 腾讯云.html",
-      "group": "mobile",
-      "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/%E7%BD%91%E9%A1%B5%E9%9D%99%E6%80%81%E8%B5%84%E6%96%99.html3%E5%88%86%E9%92%9F%E5%AE%9E%E7%8E%B0ios%E8%AF%AD%E8%A8%80%E6%9C%AC%E5%9C%B0%E5%8C%96%E5%9B%BD%E9%99%85%E5%8C%96%E5%9B%BE%E6%96%87%E8%AF%A6%E8%A7%A3masonry.html/html-3%E5%88%86%E9%92%9F%E5%AE%9E%E7%8E%B0ios%E8%AF%AD%E8%A8%80%E6%9C%AC%E5%9C%B0%E5%8C%96_%E5%9B%BD%E9%99%85%E5%8C%96%E5%9B%BE%E6%96%87%E8%AF%A6%E8%A7%A3---%E4%BA%91+%E7%A4%BE%E5%8C%BA---%E8%85%BE%E8%AE%AF%E4%BA%91-html/"
+      "url": "https://jobskits.github.io/JobsDocs/docs/git%E7%9A%84%E4%BD%BF%E7%94%A8/git-%E7%BB%99%E4%B8%80%E4%B8%AA%E8%BF%9C%E7%A8%8B%E5%BA%93%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AA-url/"
     },
     {
       "title": "iOS-认识Mach-O _ 王立志.html",
@@ -946,9 +988,9 @@ window.site = {
       "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/yykit%E8%B0%83%E7%A0%94/"
     },
     {
-      "title": "iOS 多语言环境设置",
+      "title": "iOS 语言本地化与国际化",
       "group": "mobile",
-      "url": "https://jobskits.github.io/JobsDocs/docs/ios%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%87%E6%A1%A3%E5%92%8C%E8%B5%84%E6%96%99/ios-%E5%A4%9A%E8%AF%AD%E8%A8%80%E7%8E%AF%E5%A2%83%E8%AE%BE%E7%BD%AE/"
+      "url": "https://jobskits.github.io/JobsDocs/docs/iosdoc/ios-%E8%AF%AD%E8%A8%80%E6%9C%AC%E5%9C%B0%E5%8C%96%E4%B8%8E%E5%9B%BD%E9%99%85%E5%8C%96/"
     },
     {
       "title": "iOS 逆向专题：静态分析",
@@ -1069,16 +1111,6 @@ window.site = {
       "title": "MacOS_Web服务器学习",
       "group": "ops",
       "url": "https://jobskits.github.io/JobsDocs/docs/macos_web%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AD%A6%E4%B9%A0/"
-    },
-    {
-      "title": "graphify-out",
-      "group": "build",
-      "url": "https://jobskits.github.io/JobsDocs/docs/graphify-out/"
-    },
-    {
-      "title": "graph.html",
-      "group": "build",
-      "url": "https://jobskits.github.io/JobsDocs/docs/graphify-out/html-graph-html/"
     }
   ],
   "features": [

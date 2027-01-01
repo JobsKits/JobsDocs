@@ -933,6 +933,29 @@ get_file_title_fallback() {
     printf '%s' "$basename_no_ext"
 }
 
+# Hugo 的文章路由和磁盘目录后缀分开判断。保留迁移前的分章、README 主页和旧链接。
+uses_article_routes() {
+    local dir="$1"
+    local relative_dir="${dir#"$ROOT_DIR/"}"
+
+    if is_markdown_named_dir_segment "${dir##*/}"; then
+        return 0
+    fi
+
+    case "$relative_dir" in
+        3D@Demo|FFmpeg|Git的使用|Git的使用/Github.workflow|IM|MacOSDoc|PythonDoc|ReactNativeDoc|SeoDoc) return 0 ;;
+        iOSDoc|iOSDoc/OCDoc|iOSDoc/SwiftDoc|iOSDoc/SwiftUIDoc|iOSDoc/UIKitDoc|iOSDoc/XcodeDoc) return 0 ;;
+        iOSDoc/OCDoc/JXCategoryView|iOSDoc/OCDoc/MJExtension用法|iOSDoc/OCDoc/OC相关经验) return 0 ;;
+        iOSDoc/OCDoc/关于WMZBanner的怪异写法探究|iOSDoc/OCDoc/查找系统警告对应的编码) return 0 ;;
+        iOSDoc/SwiftDoc/Swift相关经验|iOSDoc/SwiftUIDoc/SwiftUI相关经验) return 0 ;;
+        "iOSDoc/iOS Framework 与 XCFramework 打包指南"|iOSDoc/iOS蓝牙开发实战与面试|iOSDoc/iOS逆向) return 0 ;;
+        iOSDoc/iOS音视频|iOSDoc/iOS音视频/iOS音视频|"iOSDoc/iOS音视频/直播推流:拉流@Swift5x") return 0 ;;
+        iOSDoc/其他|"iOSDoc/制作(发布)Pods组件"|区块链|区块链交易所|子网掩码图文教程) return 0 ;;
+        搭建邮件服务器|科学上网|🔥Shell脚本代码片段) return 0 ;;
+    esac
+    return 1
+}
+
 # 判断文件是否是 README.md。
 is_readme_markdown() {
     local file="$1"
@@ -942,18 +965,6 @@ is_readme_markdown() {
     filename="$(to_lower "$filename")"
 
     [[ "$filename" == "readme.md" ]]
-}
-
-# 判断文件的父目录是否是 .md 命名的包裹目录。
-is_inside_markdown_named_dir() {
-    local file="$1"
-    local parent_dir
-    local parent_name
-
-    parent_dir="$(dirname "$file")"
-    parent_name="$(basename "$parent_dir")"
-
-    is_markdown_named_dir_segment "$parent_name"
 }
 
 # 修复正文中常见的非标准 Markdown 链接写法。
@@ -1042,15 +1053,15 @@ should_skip_common_path() {
     # IM 只从这两篇正文生成文章，递归前就排除下载工具及其旁边的源码。
     case "$rel_path" in
         # 官网由 Pages 独立发布，不能把缺少配套脚本的首页嵌入博客。
-        .官网/*) return 0 ;;
-        IM.md/|IM.md/telegram/|IM.md/IM.md|IM.md/telegram/telegram.md) return 1 ;;
-        IM.md/*) return 0 ;;
+        .官网/*|.专题官网/*) return 0 ;;
+        IM/|IM/telegram/|IM/IM.md|IM/telegram/telegram.md) return 1 ;;
+        IM/*) return 0 ;;
         # Bazel 教程将实验包嵌入首页，网站工具与实验源码不用再展开成博客栏目。
         Bazel/.web/*|Bazel/lab/*) return 0 ;;
     esac
 
     case "/$lower_path/" in
-        */.git/*|*/.github/*|*/.codegraph/*|*/node_modules/*|*/vendor/*|*/pods/*|*/.dart_tool/*|*/build/*|*/deriveddata/*|*/dist/*|*/public/*|*/coverage/*|*/.cache/*)
+        */.git/*|*/.github/*|*/.codegraph/*|*/.graphify-out/*|*/graphify-out/*|*/node_modules/*|*/vendor/*|*/pods/*|*/.dart_tool/*|*/build/*|*/deriveddata/*|*/dist/*|*/public/*|*/coverage/*|*/.cache/*)
             return 0
             ;;
     esac
@@ -1124,7 +1135,11 @@ should_skip_markdown() {
     fi
 
     if [[ "$lower_filename" == "readme.md" ]]; then
-        if is_inside_markdown_named_dir "$file"; then
+        case "$rel_path" in
+            "区块链交易所/【MacOS】交易所演练.command/README.md"|"区块链交易所/【WindowsOS】交易所演练.ps1/README.md")
+                return 1 ;;
+        esac
+        if uses_article_routes "${file%/*}"; then
             return 1
         fi
 
@@ -1213,8 +1228,8 @@ collect_direct_publishable_html_files() {
     find "$dir" -maxdepth 1 -type f \( -iname "*.html" -o -iname "*.htm" \) -print0 > "$tmp_file"
 
     while IFS= read -r -d '' file; do
-        if [[ "$dir" == "$ROOT_DIR/IM.md" || "$dir" == "$ROOT_DIR/IM.md/telegram" ]]; then
-            [[ "$file" == "$ROOT_DIR/IM.md/index.html" ]] || continue
+        if [[ "$dir" == "$ROOT_DIR/IM" || "$dir" == "$ROOT_DIR/IM/telegram" ]]; then
+            [[ "$file" == "$ROOT_DIR/IM/index.html" ]] || continue
         fi
         if is_cloudflare_pages_oversized_file "$file"; then
             continue
@@ -1273,6 +1288,10 @@ collect_direct_child_directories() {
     find "$dir" -maxdepth 1 -mindepth 1 -type d -print0 > "$tmp_file"
 
     while IFS= read -r -d '' child_dir; do
+        # 图谱不能让普通文章变成目录页。
+        case "$(basename "$child_dir")" in
+            .graphify-out|graphify-out) continue ;;
+        esac
         CHILD_DIRECTORIES+=("$child_dir")
     done < "$tmp_file"
 
@@ -1285,7 +1304,7 @@ copy_assets() {
     local source_dir="$1"
     local target_dir="$2"
 
-    if [[ "$source_dir" == "$ROOT_DIR/IM.md" || "$source_dir" == "$ROOT_DIR/IM.md/telegram" || ! -d "$source_dir/assets" ]]; then
+    if [[ "$source_dir" == "$ROOT_DIR/IM" || "$source_dir" == "$ROOT_DIR/IM/telegram" || ! -d "$source_dir/assets" ]]; then
         return
     fi
 
@@ -1297,24 +1316,44 @@ copy_assets() {
 
 # 仅发布两个 Mac 入口、Windows 整包和手册插图。脚本旁的本地配置和源码不能发布。
 copy_im_attachments() {
-    local source_dir="$ROOT_DIR/IM.md/telegram"
+    local source_dir="$ROOT_DIR/IM/telegram"
     local target_dir="$1"
     local mac="【MacOS】Telegram 源代码下载.command"
     local mac_config="【MacOS】Telegram API 配置.command"
     local windows="【WindowsOS】Telegram 源代码下载.zip"
-    local file image
+    local file image archive
 
-    if [[ -L "$source_dir" || -L "$source_dir/$mac" ]]; then
+    if [[ -L "$source_dir" || -L "$source_dir/$mac" || -L "$source_dir/$mac_config" ]]; then
         log_error "IM 下载工具目录不能是符号链接。"
         return 1
     fi
-    for file in "$source_dir/$mac/$mac" "$source_dir/$mac/$mac_config" "$source_dir/$windows"; do
+    for file in "$source_dir/$mac/$mac" "$source_dir/$mac_config/$mac_config"; do
         if [[ ! -f "$file" || ! -s "$file" || -L "$file" ]]; then
             log_error "IM 下载文件缺失或不可用：$file"
             return 1
         fi
         cp "$file" "$target_dir/"
     done
+    # 复用离线页中已按六文件清单构建的下载包，源码目录无需存放 ZIP。
+    archive="$(mktemp "$target_dir/.im-windows.XXXXXXXX")" || return 1
+    if ! LC_ALL=C awk -v name="$windows" '
+        BEGIN { prefix = "class=\"download\" download=\"" name "\" href=\"data:application/octet-stream;base64," }
+        (start = index($0, prefix)) {
+            data = substr($0, start + length(prefix))
+            sub(/".*$/, "", data)
+            if (data !~ /^UEsD[A-Za-z0-9+\/=]+$/) exit 1
+            print data
+            found = 1
+        }
+        END { if (found != 1) exit 1 }
+    ' "$ROOT_DIR/IM/index.html" | base64 --decode > "$archive" ||
+        ! unzip -tqq "$archive" >/dev/null 2>&1; then
+        rm -f -- "$archive"
+        log_error "IM 离线页缺少有效的 Windows 下载包，请重新构建 IM/index.html。"
+        return 1
+    fi
+    chmod 644 "$archive"
+    mv -f "$archive" "$target_dir/$windows"
     if [[ ! -d "$source_dir/Images" || -L "$source_dir/Images" ]]; then
         return 0
     fi
@@ -1324,6 +1363,30 @@ copy_im_attachments() {
         [[ -f "$file" && ! -L "$file" ]] || continue
         cp "$file" "$target_dir/Images/"
     done
+}
+
+# 专题之间用源目录的相对路径互链，发布到静态资源区时保留层级和大小写。
+guide_title() {
+    case "$1" in
+        "$ROOT_DIR/MacOSDoc/官网/index.html") printf '%s' "macOS 原生开发" ;;
+        "$ROOT_DIR/PythonDoc/官网/index.html") printf '%s' "Python 开发手册" ;;
+        "$ROOT_DIR/SeoDoc/官网/index.html") printf '%s' "SEO 学习笔记" ;;
+        "$ROOT_DIR/ReactNativeDoc/官网/index.html") printf '%s' "React Native 实战" ;;
+        "$ROOT_DIR/iOSDoc/SwiftDoc/Swift相关经验/官网/index.html") printf '%s' "Swift 语言与实践" ;;
+        "$ROOT_DIR/iOSDoc/SwiftUIDoc/SwiftUI相关经验/官网/index.html") printf '%s' "SwiftUI 界面开发" ;;
+        "$ROOT_DIR/iOSDoc/OCDoc/OC相关经验/官网/index.html") printf '%s' "Objective-C 开发笔记" ;;
+    esac
+}
+
+html_asset_directory() {
+    local source_dir="$1"
+    local target_dir="$2"
+
+    if [[ -n "$(guide_title "$source_dir/index.html")" ]]; then
+        printf 'docs%s' "${source_dir#"$ROOT_DIR"}"
+    else
+        printf 'docs%s' "${target_dir#"$CONTENT_DIR"}"
+    fi
 }
 
 # HTML 放入专用静态目录，避免 index.html 与文档页冲突，也避免被当作 Hugo 内容。
@@ -1338,16 +1401,16 @@ copy_same_dir_html() {
         return
     fi
 
-    static_target_dir="$HTML_STATIC_DIR/docs${target_dir#$CONTENT_DIR}"
+    static_target_dir="$HTML_STATIC_DIR/$(html_asset_directory "$source_dir" "$target_dir")"
     mkdir -p "$static_target_dir"
-    if [[ "$source_dir" == "$ROOT_DIR/IM.md" ]]; then
+    if [[ "$source_dir" == "$ROOT_DIR/IM" ]]; then
         copy_im_attachments "$static_target_dir"
     fi
     for file in "${PUBLISHABLE_HTML_FILES[@]}"; do
         if [[ ! -f "$static_target_dir/$(basename "$file")" ]]; then
             cp "$file" "$static_target_dir/$(basename "$file")"
         fi
-        if [[ "$source_dir" != "$ROOT_DIR/IM.md" ]]; then
+        if [[ "$source_dir" != "$ROOT_DIR/IM" ]]; then
             copy_html_saved_resources "${file%.*}_files" "$static_target_dir/$(basename "${file%.*}")_files"
         fi
         log "Synced HTML: ${file#$ROOT_DIR/} -> ${static_target_dir#$BLOG_DIR/}/$(basename "$file")"
@@ -1390,6 +1453,7 @@ sync_direct_html_as_pages() {
     local target_dir
     local safe_filename
     local safe_asset_path
+    local page_title
 
     collect_direct_publishable_html_files "$source_dir"
     if [[ "${#PUBLISHABLE_HTML_FILES[@]}" -eq 0 ]]; then
@@ -1406,11 +1470,18 @@ sync_direct_html_as_pages() {
             return 1
         fi
         safe_filename="$(escape_yaml_string "$filename")"
-        safe_asset_path="$(escape_yaml_string "jobs-html/docs${parent_target_dir#$CONTENT_DIR}/$filename")"
+        page_title="$(guide_title "$file")"
+        page_title="${page_title:-$safe_filename}"
+        case "$file" in
+            "$ROOT_DIR/FFmpeg/官网/index.html") page_title="FFmpeg 实战手册" ;;
+            "$ROOT_DIR/子网掩码图文教程/官网/index.html") page_title="子网掩码图解与计算器" ;;
+            "$ROOT_DIR/区块链交易所/官网/index.html") page_title="交易所搭建与本机演练" ;;
+        esac
+        safe_asset_path="$(escape_yaml_string "jobs-html/$(html_asset_directory "$source_dir" "$parent_target_dir")/$filename")"
         mkdir -p "$target_dir"
         cat > "$target_dir/index.md" <<EOF
 ---
-title: "$safe_filename"
+title: "$page_title"
 draft: false
 weight: $WEIGHT_VALUE
 bookToC: false
@@ -1478,15 +1549,50 @@ write_single_markdown_body() {
 
             # 独立学习页使用静态目录的原始大小写，Hugo 文章页使用小写路由。
             im_assets = ""
-            if (!in_code_block && source_path == "Bazel/Bazel.md") {
-                gsub(/\]\(\.\.\/IM\.md\/index\.html/, "](../../jobs-html/docs/IM/index.html", line)
+            # 文章中打开官网时进入 Hugo 的内嵌页，脚本示例里的原始路径保持不变。
+            if (!in_code_block && source_path == "ReactNativeDoc/ReactNative相关经验.md") {
+                gsub(/\]\(\.\/官网\/index\.html\)/, "](../reactnativedoc/官网/html-index-html/)", line)
+                gsub(/\]\(\.\/ReactNative\.md\)/, "](../reactnative/)", line)
+            } else if (!in_code_block && source_path ~ /^(MacOSDoc|PythonDoc)\//) {
+                gsub(/\]\(\.\.\/官网\/index\.html\)/, "](../官网/html-index-html/)", line)
+                if (source_path ~ /^MacOSDoc\//) {
+                    gsub(/\]\(\.\.\/\.\.\/iOSDoc\/OCDoc\/OC相关经验\/OC相关经验\.md/, "](../../iosdoc/ocdoc/objective-c-相关经验/", line)
+                    gsub(/\]\(\.\.\/\.\.\/iOSDoc\/SwiftDoc\/Swift相关经验\/Swift相关经验\.md/, "](../../iosdoc/swiftdoc/swift相关经验/", line)
+                    gsub(/\]\(\.\.\/\.\.\/iOSDoc\/SwiftUIDoc\/SwiftUI相关经验\/SwiftUI相关经验\.md/, "](../../iosdoc/swiftuidoc/swiftui-相关经验/", line)
+                }
+            } else if (!in_code_block && source_path ~ /^(SeoDoc|iOSDoc\/(OCDoc|SwiftDoc|SwiftUIDoc)\/(OC|Swift|SwiftUI)相关经验)\//) {
+                gsub(/\]\(\.\/官网\/index\.html\)/, "](./官网/html-index-html/)", line)
+                if (source_path == "iOSDoc/SwiftDoc/Swift相关经验/Swift相关经验.md") {
+                    gsub(/\]\(\.\.\/\.\.\/SwiftUIDoc\/SwiftUI相关经验\/SwiftUI相关经验\.md/, "](../../swiftuidoc/swiftui-相关经验/", line)
+                    gsub(/\]\(\.\.\/\.\.\/\.\.\/README\.md#前言\)/, "](../../../)", line)
+                }
+            }
+            if (!in_code_block && (source_path == "Git的使用/README.md" || source_path == "Git的使用/Git的一些使用说明.md/Git的一些使用说明.md")) {
+                git_prefix = source_path == "Git的使用/README.md" ? "./" : "../"
+                gsub(/\]\(<\.\.?\/Git 给一个远程库配置多个 URL\.md\/Git 给一个远程库配置多个 URL\.md>\)/, "](" git_prefix "git-给一个远程库配置多个-url/)", line)
+            } else if (!in_code_block && source_path == "iOSDoc/iOS音视频/录制与播放的四个开源案例.md/录制与播放的四个开源案例.md") {
+                gsub(/\]\(\.\.\/iOS音视频\/iOS音视频\.md\)/, "](../音视频/)", line)
+                gsub(/\]\(\.\.\/Swift直播项目核心技术研讨\.md\/Swift直播项目核心技术研讨\.md\)/, "](../swift直播项目核心技术研讨/)", line)
+            } else if (!in_code_block && source_path == "区块链交易所/README.md") {
+                gsub(/\]\(\.\/官网\/index\.html\)/, "](./官网/html-index-html/)", line)
+                gsub(/\]\(\.\/【MacOS】交易所演练\.command\/README\.md\)/, "](./macos交易所演练.command/)", line)
+                gsub(/\]\(\.\/【WindowsOS】交易所演练\.ps1\/README\.md\)/, "](./windowsos交易所演练.ps1/)", line)
+                gsub(/\]\(\.\/【MacOS】交易所演练\.command\/【MacOS】交易所演练\.command\)/, "](../../jobs-html/docs/区块链交易所/官网/index.html#downloads)", line)
+                gsub(/\]\(\.\/【WindowsOS】交易所演练\.ps1\/【WindowsOS】交易所演练\.(cmd|ps1)\)/, "](../../jobs-html/docs/区块链交易所/官网/index.html#downloads)", line)
+                gsub(/\]\(\.\.\/区块链\/07-DeFi与交易平台\.md\)/, "](../defi-与交易平台/)", line)
+            } else if (!in_code_block && (source_path == "区块链交易所/【MacOS】交易所演练.command/README.md" || source_path == "区块链交易所/【WindowsOS】交易所演练.ps1/README.md")) {
+                gsub(/\]\(\.\.\/README\.md\)/, "](../)", line)
+                gsub(/\]\(\.\/【MacOS】交易所演练\.command\)/, "](../../../jobs-html/docs/区块链交易所/官网/index.html#downloads)", line)
+                gsub(/\]\(\.\/【WindowsOS】交易所演练\.(cmd|ps1)\)/, "](../../../jobs-html/docs/区块链交易所/官网/index.html#downloads)", line)
+            } else if (!in_code_block && source_path == "Bazel/Bazel.md") {
+                gsub(/\]\(\.\.\/IM\/index\.html/, "](../../jobs-html/docs/IM/index.html", line)
                 gsub(/\]\(\.\/index\.html/, "](../../jobs-html/docs/Bazel/index.html", line)
-            } else if (!in_code_block && source_path == "IM.md/IM.md") {
+            } else if (!in_code_block && source_path == "IM/IM.md") {
                 im_assets = "../../jobs-html/docs/IM/"
                 gsub(/\]\(\.\/telegram\/telegram\.md/, "](./telegram/", line)
                 gsub(/\]\((\.\/)?telegram\/Images\//, "](../../jobs-html/docs/IM/Images/", line)
                 gsub(/src="(\.\/)?telegram\/Images\//, "src=\"../../jobs-html/docs/IM/Images/", line)
-            } else if (!in_code_block && source_path == "IM.md/telegram/telegram.md") {
+            } else if (!in_code_block && source_path == "IM/telegram/telegram.md") {
                 im_assets = "../../../jobs-html/docs/IM/"
                 gsub(/\]\(\.\.\/\.\.\/Bazel\/Bazel\.md\)/, "](../../bazel/)", line)
                 gsub(/\]\(\.\.\/\.\.\/Bazel\/index\.html\)/, "](../../../jobs-html/docs/Bazel/index.html)", line)
@@ -1497,10 +1603,11 @@ write_single_markdown_body() {
             }
             if (im_assets != "") {
                 gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/【MacOS】Telegram%20源代码下载\.command\)/, "](" im_assets "【MacOS】Telegram%20源代码下载.command)", line)
-                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/【MacOS】Telegram%20API%20配置\.command\)/, "](" im_assets "【MacOS】Telegram%20API%20配置.command)", line)
+                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20API%20配置\.command\/【MacOS】Telegram%20API%20配置\.command\)/, "](" im_assets "【MacOS】Telegram%20API%20配置.command)", line)
+                gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20API%20配置\.command\/README\.md(#shell-api)?\)/, "](" im_assets "index.html#shell-api)", line)
                 gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/README\.md\)/, "](" im_assets "index.html#shell)", line)
                 gsub(/\]\(\.\/(telegram\/)?【MacOS】Telegram%20源代码下载\.command\/README\.md#/, "](" im_assets "index.html#", line)
-                gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\.zip\)/, "](" im_assets "【WindowsOS】Telegram%20源代码下载.zip)", line)
+                gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\/\)/, "](" im_assets "【WindowsOS】Telegram%20源代码下载.zip)", line)
                 gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\/README\.md\)/, "](" im_assets "index.html#windows)", line)
                 gsub(/\]\(\.\/(telegram\/)?【WindowsOS】Telegram%20源代码下载\/README\.md#/, "](" im_assets "index.html#", line)
             }
@@ -1745,7 +1852,7 @@ get_markdown_named_main_target_dir() {
     printf '%s/%s' "$visible_parent_target_dir" "$page_dirname"
 }
 
-# 同步 .md 包裹目录里的直属 Markdown。
+# 为目录里的直属 Markdown 分别生成文章。
 # 如果有 README.md，则 README.md 成为这个包裹目录的主页面。
 # 其他 Markdown 会成为主页面下面的下一级页面。
 sync_markdown_named_leaf_directory() {
@@ -1856,13 +1963,13 @@ sync_direct_pdfs_as_pages() {
 # jobsdocs-v17-descendant-markdown-start
 # 判断目录树下面是否存在任何可发布 Markdown。
 # 用于处理这种通用结构：
-#   A.md/
+#   A/
 #     B.md/
 #       B.md
 #     C.md/
 #       C.md
 #
-# 即使 A.md 自己没有直属 Markdown，它也应该作为可展开节点保留下来。
+# 即使 A 自己没有直属 Markdown，它也应该作为可展开节点保留下来。
 dir_has_publishable_markdown_descendant() {
     local dir="$1"
     local file
@@ -1889,7 +1996,7 @@ dir_has_publishable_markdown_descendant() {
 # 核心规则：
 # 1. 根目录下的一级目录可以作为分类标题。
 # 2. 非一级目录如果没有直属 Markdown，不生成标题，而是把目录名合并进后续内容标题。
-# 3. *.md 结尾且直属有 Markdown 的目录是包裹目录。
+# 3. 单篇目录和保留原有文章路由的专题按文章独立生成。
 # 4. 包裹目录如果有 README.md，README.md 是主页面。
 # 5. 已经生成页面的目录，仍然继续扫描它下面的子目录，形成下一级标题。
 process_directory() {
@@ -1927,7 +2034,7 @@ process_directory() {
     fi
 
     if [[ "$has_markdown" == "true" ]]; then
-        if is_markdown_named_dir_segment "$(basename "$source_dir")"; then
+        if uses_article_routes "$source_dir"; then
             sync_markdown_named_leaf_directory "$source_dir" "$visible_parent_target_dir" "$transparent_prefix"
             next_visible_parent_target_dir="$(get_markdown_named_main_target_dir "$source_dir" "$visible_parent_target_dir" "$transparent_prefix")"
             next_transparent_prefix=""
@@ -1951,7 +2058,7 @@ process_directory() {
         return
     fi
 
-    if [[ "$is_top_level" == "true" ]] || dir_has_publishable_html "$source_dir" || { is_markdown_named_dir_segment "$(basename "$source_dir")" && dir_has_publishable_markdown_descendant "$source_dir"; }; then
+    if [[ "$is_top_level" == "true" ]] || dir_has_publishable_html "$source_dir" || { uses_article_routes "$source_dir" && dir_has_publishable_markdown_descendant "$source_dir"; }; then
         dir_title="$(join_title_prefix "$transparent_prefix" "$(get_dir_title "$source_dir")")"
         section_target_dir="$visible_parent_target_dir/$(make_safe_path_segment "$dir_title")"
 

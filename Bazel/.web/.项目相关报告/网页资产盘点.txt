@@ -1,9 +1,9 @@
 Bazel 实战手册 · 本地核对 2026-12-27
 
 入口与内容
-  JobsDocs/README.md 提供 Markdown、网页、实验源文件入口。IM.md 的 Telegram 专题从 #tg-project 链接到此页。
+  JobsDocs/README.md 提供 Markdown、网页、实验源文件入口。IM/telegram/telegram.md从 #tg-project 链接到此页。
   Bazel.md 为正文来源。index.html 包含 11 章、38 个小节、3 张预渲染 Mermaid 图和 24 个可复制的代码块。构建入口为 .web/build.mjs，页面结构见 template.html.in，排版与交互见 style.css 和 reader.js。
-  #demo 为首页演示，#download 为源码包，#start 为安装与实验，#telegram 为真实工程，#apps 为采用情况，#trouble 为问题排查。文内 IM 章节本机相对路径为 ../IM.md/index.html，博客静态路径为 ../IM/index.html。
+  #demo 为首页演示，#download 为源码包，#start 为安装与实验，#telegram 为真实工程，#apps 为采用情况，#trouble 为问题排查。文内 IM 章节本机和博客均使用 ../IM/index.html。
   #shared-cache 对照独立输出目录和共享磁盘缓存，#line-ios 说明 LINE iOS 迁移与回退的条件并链接日文原文，#line-today 按 Bazel 9.4.0 和上游 Apple 规则文档复核。三节沿用正文目录、搜索和复制，无独立偏好或后台任务。
   #china、#world 通过九个案例链接到原始材料和相应小节。#lyft-paths 用通知实验解释多条依赖路径，#telegram-extension 从构建开关追到通知扩展。#douyin-jojo、#toutiao-index、#tencent-boundaries、#spotify-release 分别讨论旧工程接入、索引、组件边界和发版对照。沿用现有导航和搜索，无新增存储。6.4 的 filegroup 只在读者实验副本中追加，下载包保持原始状态。
   本地博客生成 docs/bazel/ 文章及 docs/bazel/html-index-html/ 内嵌页，独立版为 jobs-html/docs/Bazel/index.html。同步规则保留静态入口并跳过开发目录和实验目录。外部链接仅供读者主动访问。
@@ -16,6 +16,7 @@ Bazel 实战手册 · 本地核对 2026-12-27
   首页和第三章可保存相同的 lab.zip，侧栏保存 Bazel.md。构建仅打包九个列明的真实文件，拒绝符号链接。单页离线学习不依赖 IM，跨专题阅读需保留两个入口。
 
 实际核验
+  2026-12-31 目录迁移后重新生成页面，通过 8 档屏宽、6 个 IM 回链、章节定位、模拟、下载及偏好回归。
   macOS ARM64 的 Bazel 9.2.0 在隔离副本执行 build、run、test、query、cquery、aquery、mod graph、info，预期失败与还原通过。实测 LF 改 CRLF 仅重做 body，改正文重做 body 和 preview。另验证了自行追加的 brief 目标。
   7.4 的终端片段经 zsh -n 和 9.2.0、9.4.0 两个官方二进制的独立副本验证。A 执行三条规则，B 列出三条子命令但三次均命中磁盘缓存，B 改正文后执行两条。9.4.0 另复核了 5.1 的换行和正文修改及反向依赖。未测试跨机远程缓存、LINE 内部工程或第 9.4 节各规则的组合兼容性。
   .web/verify.mjs 使用离线 Chromium，核对 320 至 1920 像素八档视口、目录、主题、站内搜索、图解、复制、模拟状态、下载内容。下载包与 lab/ 逐个比对，另将网页下载包解压后用严格锁文件模式完成构建、增量、运行、预期失败和还原。

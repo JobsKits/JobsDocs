@@ -1,0 +1,3 @@
+# 图谱和兼容旧目录都不参与文档与代码扫描。
+.graphify-out/
+graphify-out/

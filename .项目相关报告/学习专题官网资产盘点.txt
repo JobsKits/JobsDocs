@@ -1,0 +1,29 @@
+JobsDocs 学习专题官网与目录迁移
+本地验收日期 2026-12-31
+
+入口和内容
+  根 README 导航与 .官网/index.html 的「学习专题」提供七个入口。通过 .官网/app.js 和 content.js 的 localGuides 调用。本站目录筛选只用于仓库内的本地入口，发布版仍由对应博客索引提供导航。
+  下表中的站点均从所列目录的 官网/index.html 进入。「单元」包含前言。页面使用章节锚点，弹层、代码折叠和内嵌容器不另计页面。七站共 127 个阅读单元。
+  目录                              单元    小节    代码与图源    配套资料
+  MacOSDoc                           18      66       64        三份源码压缩包、UTF-8 样本、窗口截图、三张图
+  iOSDoc/OCDoc/OC相关经验              30      37       95        指针、复制与回调示例
+  iOSDoc/SwiftDoc/Swift相关经验        5     124      331        语法、问答与六张图
+  iOSDoc/SwiftUIDoc/SwiftUI相关经验   23     125       51        状态、绑定与布局示例
+  PythonDoc                          33     137      118        复制、去重与路径示例
+  SeoDoc                              7       1        4        原始配图、页面源码示例
+  ReactNativeDoc                     11      31       10        清单练习、原有 ReactNative.md 下载
+
+源文件与行为
+  .专题官网/guides.mjs 维护原稿路径，build.mjs 生成独立离线 HTML。页面复用 page.html.in、style.css、reader.js、viewer.js；guides.css 处理窄屏和代码。默认进入第一章，前言可从编号 00 打开。目录、全文检索、上下章和 URL 片段共用文章定位，查到代码可展开。code.js 在展开时着色，复制读取文本。
+  guide-lab.js 默认取第一个示例。macOS 从新建窗口和 Objective-C 开始，功能菜单的七个动作分别读取第十六章同组的三段代码，切换时保持动作。图形可点击、触摸或用左右键切换，scene.js 和 editor.js 使用 Three.js 0.187.0 生成几何体与画布纹理。仅在内容变化时重绘，不可见时暂停，无 WebGL 时显示可切换的二维预览。Mermaid 13.0.0 在生成时渲染。依赖与许可见 lockfile 和 HTML。网页展示代码，不执行原生程序。
+  主题和语言默认跟随系统，手动选择复用 JobsKits.site.theme 和 JobsKits.site.language。无服务端数据库。禁用 localStorage 时选项限本页有效。搜索词、折叠状态和示例选择仅存于当前页面。十种界面语言复用主站词典与 guide-languages.js，正文、章节、示例解释及原始图表保持中文。没有进行全部语种的母语校对。
+  blog/sync_docs.sh 独立处理文章路由和目录名。专题静态副本在 jobs-html/docs 下保留源站目录及大小写。下载原稿及学习附件直接从页面取出。跨专题访问依赖原有相对目录，外部参考链接需要联网。
+
+迁移和回归
+  自维护目录移除 36 个不合规后缀，保留 60 个单篇目录，未改 Markdown 文件扩展名。另有本地 Git 子仓、第三方、缓存和发布生成物，不参与目录改名。迁移基线 657 个文件均有对应目标，迁移瞬间已核对内容和文件模式。128 份受控文档通过工作区目录与统计、隔离暂存和检出字节比对。另有署名他人的原始资料未加入过滤器。
+  verify-guides.mjs 在断网 Chrome 验收本地门户筛选、七个专题、1280 和 360 像素布局、主题、语言、目录、折叠、搜索和原稿与附件下载。对照区全部 21 段代码与相应正文相同。另用 320 像素视口禁用 WebGL 和持久化，逐站切换十种语言，测试触摸点击、方向键、模拟剪贴板、站外链接新页隔离。macOS 用 initWithNumber 检验检索展开。
+  原有三个专题通过 verify.mjs，Bazel 通过八档屏宽及 IM 回链回归。门户用临时 Git 索引导出。独立副本执行原有 blog/install.command --ci，Hugo 0.173.1 生成 239 页，检查七个内嵌入口、42 条跨站路径和七个跨页锚点。使用临时 Dart Sass 环境。未推送、未部署。
+
+示例代码
+  LineDesk-OC.zip、LineDesk-Swift.zip、LineDesk.zip 分别提供 Objective-C + AppKit、Swift + AppKit、SwiftUI 源文件，各自建一个 macOS target。三份源码本机均编译链接通过。两个 AppKit 版本验证独立窗口、切换预览、输入和文件边界，未实测完整沙盒选择器、跨系统安装或公证流程。
+  React Native 出门清单做了 TypeScript 严格检查、10 个数据检查点和 React Native for Web 交互检查。未做 iOS 或 Android 原生实机验证。原有手册内容按原文收录，未逐条复验旧示例或平台规则。

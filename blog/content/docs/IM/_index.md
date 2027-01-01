@@ -4507,7 +4507,7 @@ Matrix Rust SDK 的官方仓库提供跨语言绑定入口，具体支持和集�
 **先按电脑系统下载工具，再选你想读的客户端。** 比如你用 Windows 电脑准备 iOS 面试，先拿 Windows 工具包，再从里面选 iOS。两套工具都用 Git 下载源码。
 
 - **Mac** 下载 [zsh 脚本](../../jobs-html/docs/IM/【MacOS】Telegram%20源代码下载.command)，双击 `【MacOS】Telegram 源代码下载.command`，回车进入 [**fzf**](https://github.com/junegunn/fzf) 菜单。用 ↑ ↓ 选择、回车确认、← 返回、Esc 取消。浏览器保存的文件若缺少执行权限，在文件所在目录执行 `zsh "./【MacOS】Telegram 源代码下载.command"`。[查看 Mac 菜单与运行流程](../../jobs-html/docs/IM/index.html#shell)
-- **Windows** 下载 [Windows 工具包](../../jobs-html/docs/IM/【WindowsOS】Telegram%20源代码下载.zip)，完整解压，双击 `【WindowsOS】Telegram 源代码下载.cmd`。让它和同名 `.ps1` 留在一起。运行后才通过 Git 获取所选源码。[查看 Windows 菜单与运行流程](../../jobs-html/docs/IM/index.html#windows)
+- **Windows** 打开 [Windows 工具包](../../jobs-html/docs/IM/【WindowsOS】Telegram%20源代码下载.zip)，双击 `【WindowsOS】Telegram 源代码下载.cmd`。仓库里可直接用。网页下载的包先完整解压，让启动器和同名 `.ps1` 留在一起。运行后才通过 Git 获取所选源码。[查看 Windows 菜单与运行流程](../../jobs-html/docs/IM/index.html#windows)
 
 **想和文章对着看源码**，在 Mac 上选 iOS 的「下载报告对应版本」，在 Windows 上选 `ios 4334a025cfdf`。脚本默认把这次提交的主仓代码放到脚本旁的 `Telegram-iOS-4334a025cfdf`，先不拉旧历史和外部子模块。Mac 问是否生成工程，Windows 问是否递归获取子模块，想先读代码就在这一步输入 `n` 回车。下载和阅读都用不到 Python、Bazel 或 Telegram 账号。
 
@@ -4522,12 +4522,12 @@ Matrix Rust SDK 的官方仓库提供跨语言绑定入口，具体支持和集�
 
 **App 已经打开，为什么点 Continue 还会报错？** 如果在 `auth.sendCode` 的错误分支看到 `API_ID_INVALID`，先核对这个安装包用了哪份应用配置。研读版在本机填了占位值。要试登录，按这六步换成自己的应用身份。
 
-1. **打开 [my.telegram.org](https://my.telegram.org/)**。Mac 下载 [API 配置向导](../../jobs-html/docs/IM/【MacOS】Telegram%20API%20配置.command)，和上面的 Mac 下载脚本放在一起，双击向导后回车。Windows 在上面的工具包里双击 `【WindowsOS】Telegram API 配置.cmd`，按提示确认打开官网。
-2. **在浏览器登录自己的 Telegram 账号**。验证码和密码只填在官网。
-3. **进入 API development tools**。这里管理的是你编译的客户端用来访问 Telegram 的应用身份。
+1. **打开 [Telegram 应用管理页](https://my.telegram.org/apps)**。Mac 下载 [API 配置向导](../../jobs-html/docs/IM/【MacOS】Telegram%20API%20配置.command)，和上面的 Mac 下载脚本放在一起，双击向导后回车。Windows 在上面的工具包里双击 `【WindowsOS】Telegram API 配置.cmd`，选择「仅保存 API 配置，供 Mac 导入」。要在 Windows 本机运行，请选 [Android 模拟器](../../jobs-html/docs/IM/index.html#win-api)。
+2. **如需登录，在浏览器里完成**。验证码和密码只填在官网。
+3. **确认已进入应用管理页**。如果登录后停在首页，点 **API development tools**。这里管理的是你编译的客户端用来访问 Telegram 的应用身份。
 4. **创建应用或打开已有应用**，找到同一应用的 `api_id` 和 `api_hash`。[官方申请步骤](https://core.telegram.org/api/obtaining_api_id)
 5. **回终端分两次粘贴**。每项按回车，屏幕会隐藏输入。向导把这两个值写进仓库外的私有 `configuration.json`。用 Windows 准备的文件，安全传到自己的 Mac 后，在 Mac 向导首个提示处直接拖入。
-6. **在 Mac 重新生成、编译、运行**。指定原来的 iOS 源码根目录，确认刷新工程。支持自动构建时，选择专用模拟器并确认安装。重新打开原来安装的 App 仍会用旧凭据。
+6. **在 Mac 重新生成、编译、运行**。选择继续，指定原来的 iOS 源码根目录。目录无效会重新询问，通过后再确认刷新工程。支持自动构建时，选择专用模拟器并确认安装。重新打开原来安装的 App 仍会用旧凭据。
 
 [跟着登录实战做一遍](./telegram/#tg-login) · [Mac 向导和备份位置](../../jobs-html/docs/IM/index.html#shell-api) · [Windows 配置与传递](../../jobs-html/docs/IM/index.html#win-api)
 

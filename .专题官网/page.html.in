@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans" data-site="@@kind@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@title@@ · JobsDocs</title>
+<meta name="description" content="@@desc@@">
+<script>
+try{
+  const mode=localStorage.getItem('JobsKits.site.theme')
+  document.documentElement.dataset.mode=['dark','light'].includes(mode)?mode:'system'
+}catch{}
+</script>
+<style>@@css@@</style>
+</head>
+<body id="home">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>JobsDocs</a>
+    <nav id="nav">
+      <a href="#lab" data-t="lab"></a>
+      <a href="#guide" data-t="guideLabel"></a>
+      <a href="#downloads" data-t="resources"></a>
+    </nav>
+    <div class="actions">
+      <button id="find" data-label="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span data-t="search"></span><kbd>⌘ K</kbd></button>
+      <button id="theme" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span data-t="theme"></span></button>
+      <button id="language" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M4 8q3 6 8 7M12 5Q10 13 3 16M12 21l5-13 5 13M14 17h6"/></svg><span data-t="language"></span></button>
+      <button id="hamburger" aria-expanded="false" aria-controls="nav" data-label="menu"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    </div>
+  </div>
+  <div id="prefs" hidden></div>
+  <div id="progress"></div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap lead">
+      <div class="maincopy">
+        <div class="eyebrow" id="kicker"></div>
+        <h1 data-t="title">@@title@@</h1>
+        <p data-t="intro">@@desc@@</p>
+        <div class="ctas">
+          <a class="primary" href="#lab"><span data-t="lab"></span> <span>↓</span></a>
+          <a class="secondary" id="begin" href="#guide"><span data-t="read"></span> <span>→</span></a>
+        </div>
+      </div>
+      <div class="stage">
+        <button class="model" type="button" data-label="switchStep">
+          <canvas aria-hidden="true"></canvas>
+          <span id="fallback" hidden></span>
+        </button>
+        <div id="stepper"><button id="back" data-label="prev">←</button>
+          <div aria-live="polite"><strong id="stageLabel"></strong><span id="formula"></span></div>
+          <button id="forward" data-label="next">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <section id="lab">
+      <div class="heading"><span>01</span><h2 data-t="lab"></h2></div>
+      <div id="tools"></div>
+      <nav id="shortcuts" data-label="quick"></nav>
+    </section>
+    <section id="guide">
+      <div class="heading"><span>02</span><h2 data-t="guideLabel"></h2><small data-t="originalLabel"></small><div id="versions" data-label="version"></div></div>
+      <div class="reader">
+        <aside><button id="tocToggle" data-t="contents" aria-expanded="false" aria-controls="toc"></button><nav id="toc" data-label="contents"></nav></aside>
+        <div id="article">@@html@@
+          <div class="pager"></div>
+        </div>
+      </div>
+    </section>
+    <section id="downloads">
+      <div class="heading"><span>03</span><h2 data-t="resources"></h2></div>
+      <div id="files"></div>
+      <details id="storage"><summary data-t="storage"></summary>
+        <p data-t="storageText"></p><p id="db"></p>
+        <p><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js 0.187.0</a> · <a href="https://mermaid.js.org/" target="_blank" rel="noopener noreferrer">Mermaid 13.0.0</a> · HTML / CSS / JavaScript</p>
+      </details>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><span>JobsDocs</span><a href="https://github.com/JobsKits/JobsDocs" target="_blank" rel="noopener noreferrer" class="github-mark">GitHub ↗</a></div></footer>
+<div id="jump"><button data-label="top">↑</button><button data-label="bottom">↓</button></div>
+<dialog id="finder">
+  <div class="query"><input type="search" data-label="match" autocomplete="off"><button class="exit" data-label="close">×</button></div>
+  <small id="total" aria-live="polite"></small><div id="hits"></div>
+</dialog>
+<dialog id="viewer">
+  <div class="controls"><button data-label="zoomOut">−</button><button data-label="zoomIn">+</button><button data-t="reset"></button><button class="exit" data-label="close">×</button></div>
+  <div id="viewport" tabindex="0"></div>
+</dialog>
+<script type="application/json" id="data">@@data@@</script>
+<script>@@runtime@@</script>
+<!-- @@licenses@@ -->
+</body>
+</html>

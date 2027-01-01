@@ -1,0 +1,21 @@
+{
+  "name": "jobsdocs-guides",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs && node verify-guides.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "1.2.0",
+    "esbuild": "0.28.2",
+    "markdown-it": "15.1.1",
+    "mermaid": "13.0.0",
+    "playwright-core": "1.66.1",
+    "sanitize-html": "2.19.0",
+    "three": "0.187.0"
+  }
+}

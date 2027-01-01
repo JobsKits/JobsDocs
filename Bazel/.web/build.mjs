@@ -73,7 +73,7 @@ async function build(){
     const a=$(el),url=a.attr('href')
     if(url.startsWith('https://'))a.attr({target:'_blank',rel:'noopener noreferrer'})
     else if(url.startsWith('./index.html'))a.attr('href',url.slice(12)||'#home')
-    else if(url.startsWith('../IM.md/'))a.addClass('im')
+    else if(url.startsWith('../IM/'))a.addClass('im')
     else if(!url.startsWith('#'))throw Error('链接 '+url)
   })
   $('table').wrap('<div class="table-wrap" tabindex="0"></div>')
