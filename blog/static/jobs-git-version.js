@@ -1,1 +1,1 @@
-window.JOBS_DOCS_GIT_VERSION = "5d6674c";
+window.JOBS_DOCS_GIT_VERSION = "7af962c";

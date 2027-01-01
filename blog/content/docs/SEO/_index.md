@@ -1,9 +1,9 @@
 ---
 title: "SEO"
-date: 2026-12-22T14:45:43+08:00
+date: 2027-01-01T12:53:07+08:00
 draft: false
-weight: 900
-summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 基本概念.名词解释 - 一些工具 - SEO.原理 - 域名和SEO的关系 - 服务器和SEO的关系 - SEO.内容 - 养网站（蜘蛛池）： - 服务器vs搜索引擎vs访客 - 判断来源 ## 🔥 前言 > 当前总行数：447（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 基本概念."
+weight: 420
+summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 基本概念.名词解释 - 一些工具 - SEO.原理 - 域名和SEO的关系 - 服务器和SEO的关系 - SEO.内容 - 养网站（蜘蛛池）： - 服务器vs搜索引擎vs访客 - 判断来源 ## 🔥 前言 > 当前总行数：448（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） 打开SEO交互官"
 bookCollapseSection: false
 ---
 
@@ -39,7 +39,9 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：447（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：448（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[打开SEO交互官网](./官网/html-index-html/)
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">基本概念.名词解释 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

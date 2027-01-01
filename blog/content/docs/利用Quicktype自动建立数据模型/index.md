@@ -2,7 +2,7 @@
 title: "利用Quicktype自动建立数据模型"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1260
+weight: 580
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、安装 - 1、手动安装 - 2、脚本安装 - 二、在.zshrc里面配置全局函数 - 使用方式 ## 🔥 前言 > 当前总行数：354（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 一、安装 🔼 🔽 > quicktype@网页端 > ``shell > quicktype --v"
 bookCollapseSection: false
 ---

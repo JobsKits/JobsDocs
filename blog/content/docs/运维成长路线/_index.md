@@ -2,7 +2,7 @@
 title: "运维成长路线"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1100
+weight: 590
 summary: "🔥 前言 > 当前总行数：407（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） ## 1、服务器系统 🔼 🔽 提纲 单片机 = single-chip microcomputer = 单晶片 = 单片微型计算机 = 微控制器单元 = microcontroller unit 单片机的基本构成、工作原理 快懂百科/单片机 资料来源 类UNIX"
 bookCollapseSection: false
 ---

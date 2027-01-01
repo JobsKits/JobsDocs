@@ -1,8 +1,8 @@
 ---
 title: "telegram"
-date: 2026-12-27T11:16:03+08:00
+date: 2027-01-01T12:53:07+08:00
 draft: false
-weight: 1040
+weight: 820
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - Telegram 源码文件索引 - 01 启动与会话列表 - 02 点击发送与入队 - 03 本地存储与列表 - 04 网络与确认回写 - 05 补差与已读 - 06 工程如何生成 - 一、Telegram iOS 专题 · 从下载到运行 - 1.1、从 Telegram 官网找到源码地址 - 1.1.1、对"
 bookCollapseSection: false
 ---
@@ -35,6 +35,8 @@ bookCollapseSection: false
   - [1.6、用自己的 Apple 团队在真机运行](#tg-device)
   - [1.7、能启动，为什么登录失败](#tg-login)
 - [二、先认清谁管哪件事](#tg-map)
+  - [2.1、熟悉的 iOS 框架去哪了？](#tg-frameworks)
+  - [2.2、第一版就有这套架构吗？哪些能力值得自己做？](#tg-build-or-reuse)
 - [三、按下发送，为什么气泡能立刻出现](#tg-send)
   - [3.1、先顺着回调找到真正的入队点](#tg-entry)
   - [3.2、一条消息为什么有好几个编号](#tg-identities)
@@ -69,7 +71,7 @@ bookCollapseSection: false
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：513（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：537（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 你在 Xcode 里打开聊天页，想找发送成功后那句 `reloadData()`。顺着「发送」一路搜下去，却先看见有人往数据库写了一条待发消息。页面为什么会动？发完马上返回，原来的聊天页都释放了，又是谁在等网络回调？
 
@@ -79,6 +81,7 @@ bookCollapseSection: false
 - 退出页面还在发。跟着[待发队列](#tg-outbox)找找工作由谁接走，顺便对照[把任务放在控制器里会怎样](../#case-relaunch)。
 - 明明有了服务器编号，杀掉 App 再进来，为什么还留着本地编号？[看第 5 条和第 8 条之间的空白](#tg-deferred)，比一开始啃完所有同步代码更容易理解。
 - 电脑读完了，手机还有红点。看[读到哪儿这件事怎么传回来](#tg-read)，再去[把三次通知故意弄乱](../#case-unread)。
+- 聊天页搜不到熟悉的布局约束。[对照常用框架找源码](#tg-frameworks)，再看[第一版、Swift 重写和自研成本](#tg-build-or-reuse)。
 
 本文只跟普通用户间的单条短文本云端私聊，排除定时、机器人、付费、媒体组和秘密聊天。源码链接固定到 [**GitHub**](https://github.com) 官方仓库的 [`4334a025cfdf`](https://github.com/TelegramMessenger/Telegram-iOS/tree/4334a025cfdfcbf10ed5d98d5f07914797e7c19f)。文内区分协议承诺、这份客户端源码能证明的行为和需要实测的问题。[模拟器实测](#tg-simulator)到了未登录欢迎页，另跑过[区间判断实验](#tg-pts)。下文的收发路径来自源码走读。没有用真实账号收发，也没有执行上游的整套测试或观察服务端内部实现。
 
@@ -622,6 +625,46 @@ flowchart TD
 再从回调往前找。谁提供值？在哪里用 `start` 或 `startStandalone` 开始订阅？长期订阅由谁持有、何时释放？遇到 `|>` 就把左边的结果交给右边继续处理，`mapToSignal` 可以接着启动另一段异步工作，`deliverOnMainQueue` 让后面的回调在主队列执行。仓库中有 [`SSignalKit` 与 `SwiftSignalKit`](https://github.com/TelegramMessenger/Telegram-iOS/tree/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/SSignalKit)，这条 Swift 路径主要用后者。
 
 如果搜资料时跳到了 <u>[**TDLib**](https://core.telegram.org/tdlib)</u>，先回到 `TelegramCore` 和 `Postbox`。TDLib 是供开发者构建自有客户端的跨平台库。本文要找的 iOS 主应用发送逻辑就在前面两个目录里。<u>[**Gateway API**](https://core.telegram.org/gateway)</u> 用于企业用户验证，<u>[**Bot API**](https://core.telegram.org/bots/api)</u> 用于机器人，都不在这次普通私聊的发送路径上。
+
+### 2.1、<span id="tg-frameworks">熟悉的 iOS 框架去哪了？</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在这版主应用和业务模块中，没有找到 [**SnapKit**](https://github.com/SnapKit/SnapKit)、[**Masonry**](https://github.com/SnapKit/Masonry) 的依赖或调用。那键盘弹起时，谁在移动输入框？
+
+打开 [`ChatControllerNode.swift`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Sources/ChatControllerNode.swift#L2198-L2202)。在系统键盘分支，键盘高度和原来的底部留白取较大值，记为 `insets.bottom`。再看[计算输入框位置的地方](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Sources/ChatControllerNode.swift#L2742-L2745)，容器高度要减去这个值、输入栏高度和其他间距。举个例子，底部留白为 `34 pt`，键盘高度变成 `300 pt`，其余条件不变，输入框就上移 `266 pt`。顺着[更新位置的调用](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Sources/ChatControllerNode.swift#L3375-L3389)，跟进 [`updateFrame`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/Display/Source/ContainedViewLayoutTransition.swift#L276-L299)，即时和动画两条分支都会设置 `node.frame`，动画分支还会从原来的位置过渡到新位置。
+
+**这份 iOS 客户端自己管理消息状态、同步和界面更新，同时复用系统组件和开源库。** 下面按开发任务对照 `4334a025cfdf` 中的实现。两边工具的职责范围有差异，不能直接互换。
+
+| 要解决的问题 | iOS 项目里常见的选择 | 在 Telegram 里顺着哪里读 |
+| --- | --- | --- |
+| 输入框和气泡怎么摆 | SnapKit、Masonry | 聊天页直接计算 `CGRect`。文本气泡用 [`asyncLayoutContent`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift#L210-L215) 测量内容，再根据[文字尺寸和内边距](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift#L764-L769)定位 |
+| 列表怎样增删和滚动 | `UITableView`、`UICollectionView` | [`ChatHistoryListNode.swift`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Sources/ChatHistoryListNode.swift#L1048-L1057) 按配置选择 `CoreList` 或 `ListViewImpl`，先看[新旧消息如何比较](#tg-history) |
+| 谁负责导航和动画 | [**UIKit**](https://developer.apple.com/documentation/uikit) 的导航控制器和视图动画 | [`NavigationController`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/Display/Source/Navigation/NavigationController.swift#L154) 继承 `UINavigationController`。组件动画看 [`ComponentFlow` 的 `setFrame`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/ComponentFlow/Source/Base/Transition.swift#L232-L260) |
+| 待发列表变化怎么通知 | [**RxSwift**](https://github.com/ReactiveX/RxSwift)、[**ReactiveCocoa**](https://github.com/ReactiveCocoa/ReactiveCocoa) | `SwiftSignalKit` 提供 [`Signal`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/SSignalKit/SwiftSignalKit/Source/Signal.swift#L63)。[账号订阅待发编号](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramCore/Sources/Account/Account.swift#L1559-L1563)，聊天页另行订阅会话历史 |
+| 一条消息怎样发到服务器 | 常见 HTTP 项目用 [**Alamofire**](https://github.com/Alamofire/Alamofire)、[**AFNetworking**](https://github.com/AFNetworking/AFNetworking) 或 [**Moya**](https://github.com/Moya/Moya) | `TelegramApi` 描述接口。`TelegramCore` 调用 [`messages.sendMessage`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramCore/Sources/State/PendingMessageManager.swift#L1923)，由 [`Network` 选择引擎](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramCore/Sources/Network/Network.swift#L734-L753)传输 MTProto 请求 |
+| 消息怎样落盘 | [**FMDB**](https://github.com/ccgus/fmdb)、[**GRDB**](https://github.com/groue/GRDB.swift)、[**Realm**](https://github.com/realm/realm-swift) | `Postbox` 管理消息、索引和事务。它的 [`SqliteValueBox`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/Postbox/Sources/SqliteValueBox.swift#L1-L3) 使用 [**SQLCipher**](https://www.zetetic.net/sqlcipher/) |
+| 头像和媒体怎样读取 | [**Kingfisher**](https://github.com/onevcat/Kingfisher)、[**SDWebImage**](https://github.com/SDWebImage/SDWebImage) | [`TelegramEngine.Resources`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramCore/Sources/TelegramEngine/Resources/TelegramEngineResources.swift#L525-L546) 把读取交给 `MediaBox`，还能按字节范围取数据。图片解码和显示要继续往上层找 |
+| 谁组织工程和依赖 | [**CocoaPods**](https://cocoapods.org/)、[**Swift Package Manager**](https://www.swift.org/documentation/package-manager/) | [Bazel 的构建目标](#tg-project)同时描述源码、资源和依赖。想知道某个库是否接入，先看对应目标的 `deps` |
+
+**`asyncLayout` 一定在后台运行吗？** 打开 [`ChatListItem.swift`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/ChatListUI/Sources/Node/ChatListItem.swift#L645-L657)，看它返回的两样东西。`nodeLayout` 给出尺寸，`apply` 留到更新节点时执行。这里把测量和应用结果拆开了。要判断测量在哪个线程跑，还要看调用方怎样调度。
+
+**仓库里有文件，主应用就用了吗？** 主应用[打包的启动页](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/Telegram/BUILD#L2056-L2058)来自 [`LaunchScreen.xib`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/Telegram/BUILD#L366-L371)。搜到的 `Main.storyboard` 可以追到 [`CoreListDemo` 的工程配置](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Components/CoreList/CoreListDemo.xcodeproj/project.pbxproj#L226)。这两个文件都解释不了聊天页的输入框怎样跟随键盘。
+
+同样的方法也能找到实际使用的开源库。打开 [`TelegramUI/BUILD`](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/BUILD#L84-L100)，能看到 [**AsyncDisplayKit（Texture）**](https://github.com/TextureGroup/Texture)、[**Lottie**](https://github.com/airbnb/lottie-ios) 和 [**FFmpeg**](https://ffmpeg.org/) 的封装 `FFMpegBinding`。再回到调用处，[聊天标题面板](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Sources/ChatControllerTitlePanelNodeContainer.swift#L1-L5)继承了 `ASDisplayNode`，[录音裁剪](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramUI/Sources/ManagedAudioRecorder.swift#L508-L514)调用了 `FFMpegOpusTrimmer.trim`。实时通话另看 [`TgVoipWebrtc` 的依赖](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TgVoipWebrtc/BUILD#L370-L376)，那里接入了 [**WebRTC**](https://webrtc.org/)。
+
+### 2.2、<span id="tg-build-or-reuse">第一版就有这套架构吗？哪些能力值得自己做？</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+[Telegram 官方 FAQ](https://telegram.org/faq#q-how-old-is-telegram) 记载，**2013 年 8 月 14 日**首发 iOS 版，同年 10 月 20 日推出 [**Android**](https://developer.android.com/) Alpha 版。五年后，团队在 [2018 年 10 月 1 日发布的 iOS 5.0 公告](https://telegram.org/blog/telegram-5-ios)中介绍，他们花了约两年用 <u>[**Swift**](https://www.swift.org/)</u> 重写客户端。读今天的源码，要把首发时已有的能力和后来重写、积累的实现分开看。
+
+早期团队怎么分工？[官方介绍](https://telegram.org/faq#q-who-are-the-people-behind-telegram)提到，Pavel Durov 提供资金和方向上的支持，Nikolai Durov 开发了 MTProto 协议。仅凭今天仓库里的模块数量，推算不出首版有多少工程师。
+
+**自研的成本里，还有长期维护的人手。** 比如输入“我到站了”，点发送后立刻退出聊天页。只要账号还在运行，[待发管理器](#tg-outbox)仍能接手，回到聊天页再通过[历史订阅](#tg-history)看到结果。这种设计让发送任务可以独立于页面运行。团队也得有人长期处理[回包丢失与重试](#tg-retry)、[重启后编号映射](#tg-deferred)和[多端补差](#tg-difference)。如果卡在长列表滚动，就分别测量布局、图片解码和列表更新的耗时，再决定是否投入人手重写。
+
+**QQ 和微信也自己做框架吗？** 两个团队都公开过具体例子。
+
+- [**QQ**](https://im.qq.com/) 团队在[手机 QQ 架构回顾第 3.2、3.3 节](https://cloud.tencent.com/developer/article/2418076)中介绍，用 [**C++**](https://www.iso.org/standard/83626.html) 开发 NT 跨平台内核，统一消息、关系链、富媒体收发和网络传输等逻辑。先在桌面端验证，再接入 iOS 和 Android。迁移旧聊天记录时，还要支持中断后继续导入、控制耗电和发热。
+- [**微信**](https://weixin.qq.com/) 团队开源了跨平台网络组件 [**Mars**](https://github.com/Tencent/mars) 和数据库框架 [**WCDB**](https://github.com/Tencent/wcdb)。WCDB 基于 SQLite 和 SQLCipher。可以对照上面的 `Postbox`，看看应用团队怎样在成熟的存储引擎上实现自己需要的能力。
+
+**拿 JobsIM 做个取舍练习。** 保留熟悉的 SnapKit 或 Masonry，把时间花在验证“断网发一条，退出页面，恢复网络后再进来”上。能不能找回待发记录？重试后会不会出现两个气泡？服务器确认后原来的气泡怎样更新？带着这三个问题读下一章，再决定哪些模块需要自己维护。
 
 ## 三、<span id="tg-send">按下发送，为什么气泡能立刻出现</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

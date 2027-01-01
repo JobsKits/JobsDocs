@@ -1,9 +1,9 @@
 ---
 title: "Git的使用"
-date: 2026-12-22T14:45:43+08:00
+date: 2027-01-01T12:53:07+08:00
 draft: false
-weight: 1110
-summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、知识地图 - 二、故障发生时先看哪一层 - 三、先止损，再修复 - 四、知识来源与可信度 - 五、维护规则 - 六、当前审计范围 --- ## 🔥 前言 > 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） > 本目录不只记录命令，还要回答“Git 正在修改哪一层状态、为什"
+weight: 290
+summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、知识地图 - 二、故障发生时先看哪一层 - 三、先止损，再修复 - 四、知识来源与可信度 - 五、维护规则 - 六、当前审计范围 --- ## 🔥 前言 > 当前总行数：54（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入） > 本目录不只记录命令，还要回答“Git 正在修改哪一层状态、为什"
 bookCollapseSection: false
 ---
 
@@ -30,7 +30,7 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：54（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 本目录不只记录命令，还要回答“Git 正在修改哪一层状态、为什么失败、怎样止损、怎样恢复、什么时候不该执行某条命令”。遇到临时故障时，先从故障手册按错误类型分流，再回到专题文档理解原理。
 
@@ -41,12 +41,13 @@ bookCollapseSection: false
 | 故障急救 | [Git 故障诊断与恢复手册](./Git故障诊断与恢复.md/Git故障诊断与恢复.md) | 无法 Commit、Fetch、Pull、Push，锁、Hook、签名、认证、子模块、引用和对象恢复。 |
 | 核心与日常 | [Git 核心原理与日常工作流](./Git核心原理与日常工作流.md/Git核心原理与日常工作流.md) | 对象、快照、索引、分支、合并、撤销、远端、忽略规则、属性、跨平台文件名和标签。 |
 | 日常与进阶 | [Git 的一些使用说明](./Git的一些使用说明.md/Git的一些使用说明.md) | 远端、配置层级、rebase、cherry-pick、历史改写、stash 恢复和无共同历史合并。 |
+| 多地址推送 | [Git 给一个远程库配置多个 URL](./git-给一个远程库配置多个-url/) | 指定抓取地址、配置多个推送目标、逐库核对提交和处理分叉。 |
 | 治理与高级工具 | [Git 仓库治理与高级工具](./Git仓库治理与高级工具.md/Git仓库治理与高级工具.md) | revisions、worktree、stash、rerere、bisect、Hook、签名、大仓库、LFS、备份、维护与泄漏治理。 |
 | 子模块 | [Git 子模块使用](./Git子模块使用.md/Git子模块使用.md) | gitlink、`.gitmodules`、克隆、更新、改 URL、改路径、删除和常见错位。 |
 | GitHub SSH | [通过 SSH 连接 GitHub](./通过SSH连接到GitHub/通过SSH连接到GitHub.md) | Ed25519 密钥、macOS Keychain、多账号、Host Key 校验和连接排错。 |
-| GitHub Actions | [GitHub Actions 工作流](./Github.workflow.md/Github.workflow.md) | Workflow、Event、Job、Step、Runner、权限、Token、Mermaid 自动生成和安全边界。 |
-| GitHub Pages | [手动开启官网发布](./Github.workflow.md/手动设置GitHub%20Pages.md) | 选择仓库、设置发布来源、手动运行、推送自动发布、核对站点和排查 404。 |
-| Mermaid 样例 | [Mermaid 输入样例](./Github.workflow.md/mermaid.md) | 供工作流验证 Markdown 内 Mermaid 图块的解析与输出。 |
+| GitHub Actions | [GitHub Actions 工作流](./Github.workflow/Github.workflow.md) | Workflow、Event、Job、Step、Runner、权限、Token、Mermaid 自动生成和安全边界。 |
+| GitHub Pages | [手动开启官网发布](./Github.workflow/手动设置GitHub%20Pages.md) | 选择仓库、设置发布来源、手动运行、推送自动发布、核对站点和排查 404。 |
+| Mermaid 样例 | [Mermaid 输入样例](./Github.workflow/mermaid.md) | 供工作流验证 Markdown 内 Mermaid 图块的解析与输出。 |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、故障发生时先看哪一层 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -2,7 +2,7 @@
 title: "MacOS_Web服务器学习"
 date: 2026-12-22T14:45:43+08:00
 draft: false
-weight: 1010
+weight: 460
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、参考资料与安装路径 - 二、tomcat - 1、tomcat的安装 - 2、tomcat的开启/关闭/重启 - 三、httpd - 1、httpd的安装 - 2、httpdhttpd的启动 - 3、httpd的停止 - 4、httpd的重启 - 5、httpd的相关备注和说明 - 5.1、默认占用系统8"
 bookCollapseSection: false
 ---

@@ -1,8 +1,8 @@
 ---
 title: "Git 的一些使用说明"
-date: 2026-12-22T14:45:43+08:00
+date: 2027-01-01T12:53:07+08:00
 draft: false
-weight: 1200
+weight: 390
 summary: "📚 目录（点击展开 / 收起） - 🔥 前言 - 一、高频观察命令 - 1.1、仓库、分支与状态 - 1.2、远端 - 1.3、子模块远端 - 二、配置文件与优先级 - 2.1、配置层级 - 2.2、仓库配置示例 - 三、rebase - 3.1、模型 - 3.2、价值与代价 - 3.3、常用命令 - 3.4、发布后的安全推送 - 四、cherry-pick"
 bookCollapseSection: false
 ---
@@ -52,7 +52,7 @@ bookCollapseSection: false
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：180（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：181（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 面向已经会使用 `add`、`commit`、`fetch`、`pull` 和 `push` 的开发者，集中说明远端、配置、rebase、cherry-pick、历史改写、stash 恢复和无共同历史合并。临时故障先看 [Git 故障诊断与恢复手册](../Git故障诊断与恢复.md/Git故障诊断与恢复.md)。
 
@@ -74,6 +74,7 @@ git worktree list
 git remote
 git remote -v
 git remote get-url --all origin
+git remote get-url --push --all origin
 git remote show origin
 git remote show -n origin
 git config --get-all remote.origin.url
@@ -81,7 +82,7 @@ git config --get-all remote.origin.fetch
 ```
 
 - `git remote show origin` 会联系远端并展示跟踪关系、HEAD 分支和 stale 引用；`-n` 不查询远端，只使用本地缓存。
-- 一个远端可以配置多个 Fetch URL 或 Push URL，排错时用 `--all` / `--get-all`，不要只看第一条。
+- `git fetch origin` 只读第一条 `url`。推送使用全部 `pushurl`，未配置时使用全部 `url`。追加第一条 `pushurl` 前，先确认原地址是否也要接收更新。配置示例及逐库核验见 [Git 给一个远程库配置多个 URL](../git-给一个远程库配置多个-url/)。
 
 修改远端：
 

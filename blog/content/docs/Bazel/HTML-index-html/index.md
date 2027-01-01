@@ -1,7 +1,7 @@
 ---
 title: "index.html"
 draft: false
-weight: 700
+weight: 410
 bookToC: false
 jobsHtmlAsset: "jobs-html/docs/Bazel/index.html"
 ---
